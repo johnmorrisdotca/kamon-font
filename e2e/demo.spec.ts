@@ -70,23 +70,38 @@ test("the full fonts are downloadable and the first grid page fetches only its s
 });
 
 test("the grid and type tester have stable screenshots", async ({ page }) => {
+  test.skip(process.platform !== "linux", "Screenshot baselines use the Linux browser image from CI.");
   await ready(page);
-  await page.getByRole("searchbox").fill("mitsuba-aoi");
+  await page.getByRole("searchbox").fill("aoi");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expect(page.getByRole("region", { name: "Crest catalogue" })).toHaveScreenshot("crest-grid.png");
+  const tester = page.getByRole("region", { name: "Type a crest name" });
   await page.getByRole("textbox", { name: "Crest IDs, separated by spaces" }).fill("mitsuba-aoi asa-no-ha kikyo");
-  await expect(page.getByRole("img", { name: "Three hollyhock leaves", exact: true })).toBeVisible();
+  const crests = tester.getByRole("img");
+  await expect(crests).toHaveCount(3);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await expect(page.getByRole("region", { name: "Type a crest name" })).toHaveScreenshot("type-tester.png");
+  expect(
+    await crests.evaluateAll((images) =>
+      images.map((image) => {
+        const text = document.createRange();
+        text.selectNodeContents(image);
+        const widthInEm = image.getBoundingClientRect().width / parseFloat(getComputedStyle(image).fontSize);
+        return { widthInEm, lines: text.getClientRects().length };
+      }),
+    ),
+  ).toEqual(Array.from({ length: 3 }, () => ({ widthInEm: 1, lines: 1 })));
+  await expect(tester).toHaveScreenshot("type-tester.png");
 });
 
-test("English and Japanese demos have no axe violations", async ({ page }) => {
+test("English and Japanese demos have no axe violations in either theme", async ({ page }) => {
   for (const lang of ["en", "ja"]) {
-    await page.goto(`/?lang=${lang}&theme=light`);
-    await expect(page.locator("html")).toHaveAttribute("lang", lang);
-    await expect(page.locator(".crest-card").first()).toBeVisible();
-    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-    expect(violations).toEqual([]);
+    for (const theme of ["light", "dark"]) {
+      await page.goto(`/?lang=${lang}&theme=${theme}`);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator(".crest-card").first()).toBeVisible();
+      const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      expect(violations, `${lang} ${theme}`).toEqual([]);
+    }
   }
 });
 

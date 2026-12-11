@@ -28,7 +28,8 @@ test("the web font agrees pixel by pixel with one SVG from every family and a sa
   await page.goto("/?lang=en&theme=light");
   const errors = await page.evaluate(
     async ({ samples, drawingRatio, ascentRatio }) => {
-      const size = 200;
+      // Use enough pixels to distinguish an outline error from edge antialiasing.
+      const size = 400;
       const drawing = size * drawingRatio;
       const margin = (size - drawing) / 2;
       const canvas = document.createElement("canvas");
@@ -56,7 +57,9 @@ test("the web font agrees pixel by pixel with one SVG from every family and a sa
       ctx.fillStyle = "black";
       for (const { id, svg, character } of samples) {
         const image = new Image();
-        image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        // Rasterize the SVG at its final size so the reference edges are sampled once.
+        const sizedSvg = svg.replace("<svg ", `<svg width="${drawing}" height="${drawing}" `);
+        image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sizedSvg)}`;
         await image.decode();
         const reference = pixels(() => ctx.drawImage(image, margin, margin, drawing, drawing));
         ctx.font = sliced;
@@ -77,6 +80,8 @@ test("the web font agrees pixel by pixel with one SVG from every family and a sa
   );
   const htmlLength = new Set(MANIFEST.filter(({ id }) => id in codepoints).map(({ family }) => family)).size;
   expect(families.size).toBe(htmlLength);
+  const largestDifference = Math.max(...errors.map(({ slice, full }) => Math.max(slice, full)));
+  console.log(`Largest mean alpha difference from the source SVG: ${(largestDifference * 100).toFixed(3)}%.`);
   for (const { id, slice, full, ligature } of errors) {
     expect.soft(slice, `${id} sliced SVG difference`).toBeLessThan(0.009);
     expect.soft(full, `${id} full SVG difference`).toBeLessThan(0.009);

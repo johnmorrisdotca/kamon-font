@@ -90,18 +90,20 @@ The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the t
 
 1 em を1,000単位に分け、文字サイズの1,000分の1単位で輪郭を記録します。家紋の文字幅はどれも1 em で、元の正方形の図柄の周りに50単位の余白があります。線の太さや重なり、穴のある図柄も、フォントで使える閉じた輪郭に変換しています。
 
-| File / ファイル | Bytes / バイト |
+| File / ファイル | Approximate size / およそのサイズ |
 | --- | ---: |
-| Desktop OTF / パソコン用 OTF | 1,395,896 |
-| Full WOFF2 / 全家紋入り WOFF2 | 733,232 |
-| Largest family WOFF2 / 最大の分割 WOFF2 | 37,844 |
-| Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 5,641 |
+| Desktop OTF / パソコン用 OTF | 1.40 MB |
+| Full WOFF2 / 全家紋入り WOFF2 | 0.73 MB |
+| Largest family WOFF2 / 最大の分割 WOFF2 | 38 KB |
+| Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 5.6 KB |
+
+The build prints exact byte counts. / ビルド時に正確なバイト数を表示します。
 
 ## Development / 開発
 
-Use Node 24 or later and pnpm 10.34.10. `pnpm check` runs Biome, strict TypeScript, the build, Vitest with a coverage floor, and the packed-package check. Playwright checks the demo with screenshots, axe and pixel comparisons with the source SVGs.
+Use Node 24 or later and pnpm 10.34.10. `pnpm check` runs Biome, strict TypeScript, the build, Vitest with a coverage floor, and the packed-package check. Playwright checks the demo with axe and pixel comparisons with the source SVGs. Screenshot comparisons use the Linux browser image pinned in CI.
 
-Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` で書式、型、ビルド、テスト、配布パッケージを確認します。Playwright では、画面の見た目、axe によるアクセシビリティ、元の SVG との表示の一致を確認します。
+Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` で書式、型、ビルド、テスト、配布パッケージを確認します。Playwright では、axe によるアクセシビリティや元の SVG との表示の一致を確認します。スクリーンショットの比較には、CI で指定した Linux のブラウザーイメージを使います。
 
 ```sh
 pnpm install --frozen-lockfile
