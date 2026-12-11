@@ -1,5 +1,210 @@
-# Kamon Font
+# Kamon Font 家紋フォント
 
-Every crest from [@johnmorrisdotca/kamon-crests](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests) as a font. Install it to type crests in desktop apps, or load it on the web in small slices.
+Kamon Font puts the 1,112 Japanese family crests from [Kamon Crests 1.17.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.17.0) in an installable OpenType font. The web package includes one small font per crest family and a full font for typing crest IDs.
 
-Work in progress.
+Kamon Font は、日本の家紋1,112点を収録した OpenType フォントです。パソコンにインストールできます。ウェブ用には、家紋の種類ごとに分けたフォントと、ID の入力に使える全家紋入りのフォントがあります。
+
+## Install on your computer
+
+Download **KamonCrests.otf** from the [demo](https://johnmorrisdotca.github.io/kamon-font/) or use `fonts/KamonCrests.otf` from the npm package. Select **Kamon Crests** in your app's font menu. Search the demo for a crest and copy its character to paste into the app.
+
+デモから **KamonCrests.otf** をダウンロードするか、npm パッケージ内の `fonts/KamonCrests.otf` を使います。アプリのフォント一覧で **Kamon Crests** を選びます。デモで家紋を探して文字をコピーし、アプリに貼り付けてください。
+
+| System / OS | Install / インストール |
+| --- | --- |
+| macOS | Open the OTF in Font Book and choose **Install**. / OTF を Font Book で開いて「インストール」を選びます。 [Font Book guide](https://support.apple.com/guide/font-book/install-and-validate-fonts-fntbk1000/mac) |
+| Windows | Right-click the OTF and choose **Install**. Open the app again if it was running. / OTF を右クリックして「インストール」を選びます。アプリを開いていた場合は、開き直してください。 [Windows font guide](https://support.microsoft.com/en-us/windows/experience/personalization/manage-fonts-in-windows) |
+| Linux | Install the OTF with your desktop's font viewer, or put it in `~/.local/share/fonts/` and run `fc-cache -f`. / フォントビューアから OTF をインストールするか、`~/.local/share/fonts/` に置いて `fc-cache -f` を実行します。 |
+
+| App / アプリ | Use crests / 家紋の使い方 |
+| --- | --- |
+| TextEdit | In a rich-text document, select a text run, choose **Kamon Crests** and enable ligatures in the Fonts panel's Typography options. / リッチテキスト書類で文字列を選び、フォントを **Kamon Crests** にします。「フォント」パネルの「タイポグラフィ」で合字を有効にします。 [TextEdit formatting](https://support.apple.com/guide/textedit/format-with-fonts-and-styles-txte2be20f33/mac) |
+| Word | Use **Kamon Crests** for the selected text in desktop Word. For IDs, set **Font → Advanced → Ligatures** to **Standard Only** where available. / デスクトップ版 Word で文字列を選び、フォントを **Kamon Crests** にします。ID を使う場合は、設定がある版で「フォント」→「詳細設定」→「合字」を「標準のみ」にします。 [Word font guide](https://support.microsoft.com/en-us/word/add-a-font) |
+| Keynote | On Mac, select **Kamon Crests** for your text box. Paste the character from the demo or choose **Use All** under **Ligatures** in the font's advanced options to type IDs. / Mac 版では、テキストボックスのフォントを **Kamon Crests** にします。デモから家紋の文字を貼り付けるか、フォントの詳細設定で「合字」を「すべてを使用」にして ID を入力します。 [Keynote guide](https://support.apple.com/guide/keynote/adjust-character-spacing-tand7ac3366f/mac) |
+| Figma | Choose the locally installed font in the desktop app, or use Figma's font installer for the browser app. You can paste a character or enable standard ligatures in the text style. / デスクトップアプリではインストール済みのフォントを選びます。ブラウザー版では Figma のフォントインストーラーを使います。家紋の文字を貼り付けるか、テキストの設定で標準合字を有効にします。 [Figma OpenType guide](https://help.figma.com/hc/en-us/articles/4913951097367-Use-OpenType-features) |
+| Canva | If your account supports Brand Kit font uploads, upload the OTF to Brand Kit, choose it for the text box and paste the character from the demo. / ブランドキットにフォントを追加できるアカウントでは、OTF を追加して、テキストボックスでフォントを選びます。デモから家紋の文字を貼り付けてください。 [Canva font guide](https://www.canva.com/help/upload-fonts/) |
+
+Typing uses the standard OpenType `liga` feature. Use the exact lowercase ID, including hyphens, as one run of text. The full font has blank letter, digit and hyphen glyphs that let the shaper match the ID. For ordinary text, choose your text font again. Pasting a crest character works independently of the app's ligature setting.
+
+入力には OpenType の標準合字 `liga` を使います。小文字とハイフンを含め、ID をそのまま入力してください。合字に使う文字・数字・ハイフンは、単独では空白になります。通常の文章は別のフォントで入力します。家紋の文字を貼り付ける方法は、合字の設定に関係なく使えます。
+
+## Use on the web
+
+ウェブでは、CSS を読み込んで家紋の文字だけに `Kamon Crests` を指定します。
+
+```sh
+npm install @johnmorrisdotca/kamon-font
+```
+
+```js
+import "@johnmorrisdotca/kamon-font";
+// import "@johnmorrisdotca/kamon-font/index.css";
+import { codepoints } from "@johnmorrisdotca/kamon-font/codepoints";
+
+const { character, codepoint } = codepoints["mitsuba-aoi"];
+// character: U+E000; codepoint: 57344
+```
+
+```html
+<span class="crest" role="img" aria-label="Three hollyhock leaves">&#xE000;</span>
+```
+
+```css
+.crest {
+  font-family: "Kamon Crests";
+}
+```
+
+The CSS uses `unicode-range` to load only the crest families present on the page. The `/codepoints` export has `CrestId` and `CrestCodepoint` types and the `codepoints` object. The same data is in `/characters.json`. For a JSON map of IDs to numbers, use `/codepoints.json`. Assignments start at U+E000 in Unicode's Private Use Area and stay reserved even if a crest leaves the catalogue.
+
+読み込まれるのは、ページにある家紋のフォントだけです。`/codepoints` から TypeScript の型と、文字・コードポイントの一覧を利用できます。同じデータは `/characters.json` に、ID と番号の対応は `/codepoints.json` にあります。コードポイントは私用領域の U+E000 から順に割り当て、家紋が一覧から外れても再利用しません。
+
+### Web ligatures / ウェブでの合字
+
+Load the full WOFF2 when you want typed IDs. Keep the ID in an uninterrupted text run and enable standard ligatures. / ID を入力して表示する場合は、全家紋入りの WOFF2 を読み込みます。ID は途中で要素を分けず、標準合字を有効にします。
+
+```js
+import "@johnmorrisdotca/kamon-font/ligatures.css";
+```
+
+```html
+<span class="crest-name" role="img" aria-label="Three hollyhock leaves">mitsuba-aoi</span>
+```
+
+```css
+.crest-name {
+  font-family: "Kamon Crests Names";
+  font-variant-ligatures: common-ligatures;
+}
+```
+
+### Accessibility / アクセシビリティ
+
+Screen readers may skip the private-use character or pronounce it as an unfamiliar character. Wrap a meaningful crest in `role="img"` with its name in `aria-label`. Use `aria-hidden="true"` for a purely decorative copy beside the same visible name.
+
+スクリーンリーダーは私用領域の文字を読み飛ばしたり、別の文字として読んだりすることがあります。家紋には `role="img"` を指定し、`aria-label` に名前を付けてください。同じ名前がすぐ横に書いてあり、家紋が飾りとして添えられているだけなら、`aria-hidden="true"` を使います。
+
+## The font / フォントの仕様
+
+The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the text size. Each crest advances one em and keeps a 50-unit margin around the original square drawing. An ascender of 800 and a descender of −200 keep the drawing centered in the line box. The build expands strokes, combines overlaps, and converts SVG fills to closed nonzero outlines. The source for every shape is the pinned, published Kamon Crests package.
+
+1 em を1,000単位に分け、文字サイズの1,000分の1単位で輪郭を記録します。家紋の文字幅はどれも1 em で、元の正方形の図柄の周りに50単位の余白があります。線の太さや重なり、穴のある図柄も、フォントで使える閉じた輪郭に変換しています。
+
+| File / ファイル | Approximate size / およそのサイズ |
+| --- | ---: |
+| Desktop OTF / パソコン用 OTF | 1.40 MB |
+| Full WOFF2 / 全家紋入り WOFF2 | 0.73 MB |
+| Largest family WOFF2 / 最大の分割 WOFF2 | 38 KB |
+| Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 5.6 KB |
+
+The build prints exact byte counts. / ビルド時に正確なバイト数を表示します。
+
+## Development / 開発
+
+Use Node 24 or later and pnpm 10.34.10. `pnpm check` runs Biome, strict TypeScript, the build, Vitest with a coverage floor, and the packed-package check. Playwright checks the demo with axe and pixel comparisons with the source SVGs. Screenshot comparisons use the Linux browser image pinned in CI.
+
+Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` で書式、型、ビルド、テスト、配布パッケージを確認します。Playwright では、axe によるアクセシビリティや元の SVG との表示の一致を確認します。スクリーンショットの比較には、CI で指定した Linux のブラウザーイメージを使います。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+pnpm dev          # http://127.0.0.1:9002
+pnpm test:demo    # Playwright on 9003
+```
+
+When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.17.0 build has zero skips.
+
+元の家紋パッケージを更新したら、`pnpm assign:codepoints` で新しい家紋にコードポイントを割り当てます。変換できない家紋があれば、その理由を `skipped.json` に記録します。1.17.0 ではすべて変換できています。
+
+## The name
+
+Kamon (家紋, かもん) means a Japanese family crest. / 家紋（かもん）は、家を表すしるしです。
+
+## The family / ファミリー
+
+<!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
+Kamon Font is one of forty-four packages, each made for the same site, each at
+[github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). The code of every one is MIT.
+
+**Games — board**
+
+- [Domino](https://github.com/johnmorrisdotca/domino) (ドミノ), [demo](https://johnmorrisdotca.github.io/domino/): dominoes and Mexican Train.
+- [Gunjin](https://github.com/johnmorrisdotca/gunjin) (軍人), [demo](https://johnmorrisdotca.github.io/gunjin/): hidden-rank strategy games.
+- [Narabe](https://github.com/johnmorrisdotca/narabe) (並べ), [demo](https://johnmorrisdotca.github.io/narabe/): abstract board games, one engine.
+- [Sugoroku](https://github.com/johnmorrisdotca/sugoroku) (双六), [demo](https://johnmorrisdotca.github.io/sugoroku/): backgammon and its variants.
+- [Tenka](https://github.com/johnmorrisdotca/tenka) (天下), [demo](https://johnmorrisdotca.github.io/tenka/): world conquest on a real map.
+
+**Games — cards & tiles**
+
+- [Fuda Cards](https://github.com/johnmorrisdotca/fuda-cards) (札), [demo](https://johnmorrisdotca.github.io/fuda-cards/): collectible card frames.
+- [Hitotsu](https://github.com/johnmorrisdotca/hitotsu) (一つ), [demo](https://johnmorrisdotca.github.io/hitotsu/): a colour-card shedding game.
+- [Jarajara](https://github.com/johnmorrisdotca/jarajara) (ジャラジャラ), [demo](https://johnmorrisdotca.github.io/jarajara/): mahjong tiles as SVG.
+- [Kumimoji](https://github.com/johnmorrisdotca/kumimoji) (組み文字), [demo](https://johnmorrisdotca.github.io/kumimoji/): a crossword tile race.
+- [Toranpu](https://github.com/johnmorrisdotca/toranpu) (トランプ), [demo](https://johnmorrisdotca.github.io/toranpu/): playing cards and solitaires.
+
+**Games — puzzles**
+
+- [Houseki](https://github.com/johnmorrisdotca/houseki) (宝石), [demo](https://johnmorrisdotca.github.io/houseki/): gem matching puzzles.
+- [Jirai](https://github.com/johnmorrisdotca/jirai) (地雷), [demo](https://johnmorrisdotca.github.io/jirai/): minesweeper with no guessing.
+- [Karakuri](https://github.com/johnmorrisdotca/karakuri) (からくり), [demo](https://johnmorrisdotca.github.io/karakuri/): eight hyper-casual puzzles.
+- [Kazu](https://github.com/johnmorrisdotca/kazu) (数), [demo](https://johnmorrisdotca.github.io/kazu/): Sudoku and other number puzzles.
+- [Kyuubu](https://github.com/johnmorrisdotca/kyuubu) (キューブ), [demo](https://johnmorrisdotca.github.io/kyuubu/): a turning cube, 2×2 to 7×7.
+- [Meikyuu](https://github.com/johnmorrisdotca/meikyuu) (迷宮), [demo](https://johnmorrisdotca.github.io/meikyuu/): mazes on many grids.
+- [Suido](https://github.com/johnmorrisdotca/suido) (水道), [demo](https://johnmorrisdotca.github.io/suido/): a pipe puzzle.
+- [Tobiishi](https://github.com/johnmorrisdotca/tobiishi) (飛び石), [demo](https://johnmorrisdotca.github.io/tobiishi/): peg solitaire.
+- [Tsunagi](https://github.com/johnmorrisdotca/tsunagi) (繋ぎ), [demo](https://johnmorrisdotca.github.io/tsunagi/): a line-joining logic puzzle.
+
+**Games — dice & random**
+
+- [Korokoro](https://github.com/johnmorrisdotca/korokoro) (コロコロ), [demo](https://johnmorrisdotca.github.io/korokoro/): dice and their odds.
+- [Tane](https://github.com/johnmorrisdotca/tane) (種), [demo](https://johnmorrisdotca.github.io/tane/): seeded random numbers.
+
+**Language**
+
+- [Bushu](https://github.com/johnmorrisdotca/bushu) (部首), [demo](https://johnmorrisdotca.github.io/bushu/): find a kanji by its parts.
+- [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し), [demo](https://johnmorrisdotca.github.io/hikidashi/): small Japanese text tools.
+- [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書), [demo](https://johnmorrisdotca.github.io/jisho/): Japanese words and kanji.
+- [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉), [demo](https://johnmorrisdotca.github.io/kotoba/): word lists and word-game rules.
+- [Nanori](https://github.com/johnmorrisdotca/nanori) (名乗り), [demo](https://johnmorrisdotca.github.io/nanori/): Japanese names for test data.
+
+**Space Program X**
+
+- [Chikyu Earth](https://github.com/johnmorrisdotca/chikyu-earth) (地球), [demo](https://johnmorrisdotca.github.io/chikyu-earth/): a line-drawn globe.
+- [Hoshi Stars](https://github.com/johnmorrisdotca/hoshi-stars) (星), [demo](https://johnmorrisdotca.github.io/hoshi-stars/): stars, constellations and sky maps.
+- [Uchusen Rockets](https://github.com/johnmorrisdotca/uchusen-rockets) (宇宙船), [demo](https://johnmorrisdotca.github.io/uchusen-rockets/): rockets as drawings and 3D.
+- [Wakusei Planets](https://github.com/johnmorrisdotca/wakusei-planets) (惑星), [demo](https://johnmorrisdotca.github.io/wakusei-planets/): the Sun, planets and moons.
+
+**Geography & data**
+
+- [address-plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): addresses in seven countries.
+- [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
+- [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computers, phones and consoles, drawn.
+- [Hata](https://github.com/johnmorrisdotca/hata) (旗), [demo](https://johnmorrisdotca.github.io/hata/): flags as SVG.
+- [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦), [demo](https://johnmorrisdotca.github.io/koyomi-calendars/): calendar icons and months as SVG.
+- [Kuni](https://github.com/johnmorrisdotca/kuni) (国), [demo](https://johnmorrisdotca.github.io/kuni/): countries and their regions.
+
+**Sports**
+
+- [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具), [demo](https://johnmorrisdotca.github.io/dougu-sports/): sports emblems and gear as SVG.
+- [Kyogijo Stadiums](https://github.com/johnmorrisdotca/kyogijo-stadiums) (競技場), [demo](https://johnmorrisdotca.github.io/kyogijo-stadiums/): sports venues drawn to scale.
+- [Meigen Sports](https://github.com/johnmorrisdotca/meigen-sports) (名言), [demo](https://johnmorrisdotca.github.io/meigen-sports/): sports quotations and history.
+- [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手), [demo](https://johnmorrisdotca.github.io/senshu-jerseys/): sports jerseys and kits as SVG.
+- [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦), [demo](https://johnmorrisdotca.github.io/taisen-brackets/): tournament brackets as SVG.
+
+**Emblems & heraldry**
+
+- [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (家紋), [demo](https://johnmorrisdotca.github.io/kamon-crests/): Japanese family crests as SVG.
+
+**Developer tools**
+
+- [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ), [demo](https://spxis.github.io/rest-in-pieces/): seeded test data and REST APIs.
+
+
+**This package is Kamon Font.** The demos of all forty-four share one header and footer, so each links the rest.
+<!-- family:end -->
+
+## Licence / ライセンス
+
+MIT. The drawings come from Kamon Crests, which credits the 1892 crest book in the National Diet Library and its other sources. See [NOTICE.md](NOTICE.md).
+
+MIT ライセンスです。家紋の図柄には Kamon Crests を使っています。1892年の紋帳などの出典は [NOTICE.md](NOTICE.md) をご覧ください。

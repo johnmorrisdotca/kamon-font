@@ -1,0 +1,98 @@
+{
+  "name": "@johnmorrisdotca/kamon-font",
+  "version": "0.1.0",
+  "description": "Japanese family crests as an installable OpenType font and sliced web fonts",
+  "type": "module",
+  "license": "MIT",
+  "author": "John Morris <john@johnmorris.ca>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmorrisdotca/kamon-font.git"
+  },
+  "homepage": "https://johnmorrisdotca.github.io/kamon-font/",
+  "bugs": "https://github.com/johnmorrisdotca/kamon-font/issues",
+  "keywords": [
+    "kamon",
+    "family crest",
+    "japanese",
+    "font",
+    "opentype",
+    "woff2"
+  ],
+  "packageManager": "pnpm@10.34.10",
+  "files": [
+    "dist/codepoints.*",
+    "fonts",
+    "codepoints.json",
+    "css.d.ts",
+    "NOTICE.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./css.d.ts",
+      "default": "./fonts/index.css"
+    },
+    "./index.css": {
+      "types": "./css.d.ts",
+      "default": "./fonts/index.css"
+    },
+    "./ligatures.css": {
+      "types": "./css.d.ts",
+      "default": "./fonts/ligatures.css"
+    },
+    "./codepoints": {
+      "types": "./dist/codepoints.d.ts",
+      "import": "./dist/codepoints.js"
+    },
+    "./codepoints.json": "./codepoints.json",
+    "./fonts/KamonCrests.otf": "./fonts/KamonCrests.otf",
+    "./fonts/KamonCrests.woff2": "./fonts/KamonCrests.woff2",
+    "./package.json": "./package.json",
+    "./characters.json": "./dist/codepoints.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build:fonts": "node scripts/build-fonts.ts",
+    "build": "pnpm build:fonts && tsc -p tsconfig.build.json",
+    "build:demo": "pnpm build && vite build",
+    "dev": "pnpm build && vite --host 127.0.0.1 --port 9002 --strictPort",
+    "lint": "biome check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:demo": "pnpm build && playwright test",
+    "test:package": "pnpm build && node scripts/test-package.ts",
+    "check": "pnpm lint && pnpm build:demo && pnpm typecheck && pnpm test:coverage && node scripts/family-readme.ts --check && node scripts/test-package.ts",
+    "readme:family": "node scripts/family-readme.ts",
+    "assign:codepoints": "node scripts/build-fonts.ts --assign"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kamon-crests": "1.17.0",
+    "@johnmorrisdotca/kazoku-ui": "1.3.3",
+    "@playwright/test": "1.65.2",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "24.19.4",
+    "@types/opentype.js": "1.3.10",
+    "@vitest/coverage-v8": "5.1.2",
+    "canvaskit-wasm": "0.42.0",
+    "harfbuzzjs": "1.6.4",
+    "opentype.js": "2.0.0",
+    "saxes": "6.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "wawoff2": "2.0.1"
+  }
+}
