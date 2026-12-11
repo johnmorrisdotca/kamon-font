@@ -21,16 +21,26 @@
   ],
   "packageManager": "pnpm@10.34.10",
   "files": [
-    "dist",
+    "dist/codepoints.*",
     "fonts",
     "codepoints.json",
+    "css.d.ts",
     "NOTICE.md",
     "CHANGELOG.md"
   ],
   "exports": {
-    ".": "./fonts/index.css",
-    "./index.css": "./fonts/index.css",
-    "./ligatures.css": "./fonts/ligatures.css",
+    ".": {
+      "types": "./css.d.ts",
+      "default": "./fonts/index.css"
+    },
+    "./index.css": {
+      "types": "./css.d.ts",
+      "default": "./fonts/index.css"
+    },
+    "./ligatures.css": {
+      "types": "./css.d.ts",
+      "default": "./fonts/ligatures.css"
+    },
     "./codepoints": {
       "types": "./dist/codepoints.d.ts",
       "import": "./dist/codepoints.js"
@@ -38,7 +48,8 @@
     "./codepoints.json": "./codepoints.json",
     "./fonts/KamonCrests.otf": "./fonts/KamonCrests.otf",
     "./fonts/KamonCrests.woff2": "./fonts/KamonCrests.woff2",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./characters.json": "./dist/codepoints.json"
   },
   "sideEffects": [
     "**/*.css"
@@ -55,9 +66,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:demo": "playwright test",
-    "test:package": "node scripts/test-package.ts",
-    "check": "pnpm lint && pnpm typecheck && pnpm build:demo && pnpm test:coverage && pnpm test:package"
+    "test:demo": "pnpm build && playwright test",
+    "test:package": "pnpm build && node scripts/test-package.ts",
+    "check": "pnpm lint && pnpm build:demo && pnpm typecheck && pnpm test:coverage && node scripts/family-readme.ts --check && node scripts/test-package.ts",
+    "readme:family": "node scripts/family-readme.ts",
+    "assign:codepoints": "node scripts/build-fonts.ts --assign"
   },
   "publishConfig": {
     "access": "public",
@@ -69,7 +82,8 @@
     "@johnmorrisdotca/kamon-crests": "1.17.0",
     "@johnmorrisdotca/kazoku-ui": "1.3.3",
     "@playwright/test": "1.65.2",
-    "@types/node": "26.6.11",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "24.19.4",
     "@types/opentype.js": "1.3.10",
     "@vitest/coverage-v8": "5.1.2",
     "canvaskit-wasm": "0.42.0",
