@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- family head -->
+  </head>
+  <body>
+    <!-- family header -->
+    <main>
+      <div class="intro-grid">
+        <section class="tester fam-felt" aria-labelledby="tester-title">
+          <h2 id="tester-title" data-say="testerTitle">Type a crest name</h2>
+          <label for="names" data-say="testerLabel">Crest IDs, separated by spaces</label>
+          <input id="names" type="text" placeholder="mitsuba-aoi" spellcheck="false" autocomplete="off" maxlength="480" />
+          <div id="type-result" class="type-result" aria-live="polite">
+            <p data-say="previewPlaceholder">Crests appear here as you type.</p>
+          </div>
+        </section>
+        <section class="downloads" aria-labelledby="download-title">
+          <h2 id="download-title" data-say="downloadTitle">Download the font</h2>
+          <p data-say="downloadText">Install the OTF on your computer, or use the WOFF2 on a website.</p>
+          <div class="download-links">
+            <a class="fam-button" id="otf" download="KamonCrests.otf" href="../fonts/KamonCrests.otf" data-say="otfLabel">Desktop · OTF</a>
+            <a class="fam-button" id="woff2" download="KamonCrests.woff2" href="../fonts/KamonCrests.woff2" data-say="woffLabel">Web · WOFF2</a>
+          </div>
+          <a class="guide" href="https://github.com/johnmorrisdotca/kamon-font#install-on-your-computer" data-say="guide">Installation and usage</a>
+        </section>
+      </div>
+      <section class="catalogue" aria-labelledby="catalogue-title">
+        <h2 id="catalogue-title" data-say="catalogueTitle">Crest catalogue</h2>
+        <div class="catalogue-controls">
+          <div class="search-field">
+            <label for="search" data-say="searchLabel">Search crests</label>
+            <input id="search" type="search" data-say-placeholder="searchPlaceholder" placeholder="Name, reading or ID" autocomplete="off" />
+          </div>
+          <fieldset class="copy-options">
+            <legend data-say="copyAs">Click a crest to copy</legend>
+            <div class="copy-buttons">
+              <label><input type="radio" name="copy" value="character" checked /> <span data-say="character">Character</span></label>
+              <label><input type="radio" name="copy" value="codepoint" /> <span data-say="codepoint">Codepoint</span></label>
+              <label><input type="radio" name="copy" value="css" /> <span data-say="css">CSS snippet</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="catalogue-status">
+          <p id="result-count" role="status"></p>
+          <p id="copy-status" role="status"></p>
+        </div>
+        <ul class="crest-grid" id="crest-grid"></ul>
+        <nav class="pagination" id="pagination" aria-label="Catalogue pages" data-say-label="paginationLabel">
+          <button class="fam-button" id="previous" type="button" data-say="previous">Previous</button>
+          <span id="page-number"></span>
+          <button class="fam-button" id="next" type="button" data-say="next">Next</button>
+        </nav>
+      </section>
+    </main>
+    <!-- family footer -->
+    <!-- family script -->
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
