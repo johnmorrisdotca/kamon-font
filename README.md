@@ -20,7 +20,7 @@ Download **KamonCrests.otf** from the [demo](https://johnmorrisdotca.github.io/k
 | --- | --- |
 | TextEdit | In a rich-text document, select a text run, choose **Kamon Crests** and enable ligatures in the Fonts panel's Typography options. / リッチテキスト書類で文字列を選び、フォントを **Kamon Crests** にします。「フォント」パネルの「タイポグラフィ」で合字を有効にします。 [TextEdit formatting](https://support.apple.com/guide/textedit/format-with-fonts-and-styles-txte2be20f33/mac) |
 | Word | Use **Kamon Crests** for the selected text in desktop Word. For IDs, set **Font → Advanced → Ligatures** to **Standard Only** where available. / デスクトップ版 Word で文字列を選び、フォントを **Kamon Crests** にします。ID を使う場合は、設定がある版で「フォント」→「詳細設定」→「合字」を「標準のみ」にします。 [Word font guide](https://support.microsoft.com/en-us/word/add-a-font) |
-| Keynote | On Mac, select **Kamon Crests** for your text box. Paste the character from the demo. / Mac 版では、テキストボックスのフォントを **Kamon Crests** にして、デモから家紋の文字を貼り付けます。 |
+| Keynote | On Mac, select **Kamon Crests** for your text box. Paste the character from the demo or choose **Use All** under **Ligatures** in the font's advanced options to type IDs. / Mac 版では、テキストボックスのフォントを **Kamon Crests** にします。デモから家紋の文字を貼り付けるか、フォントの詳細設定で「合字」を「すべてを使用」にして ID を入力します。 [Keynote guide](https://support.apple.com/guide/keynote/adjust-character-spacing-tand7ac3366f/mac) |
 | Figma | Choose the locally installed font in the desktop app, or use Figma's font installer for the browser app. You can paste a character or enable standard ligatures in the text style. / デスクトップアプリではインストール済みのフォントを選びます。ブラウザー版では Figma のフォントインストーラーを使います。家紋の文字を貼り付けるか、テキストの設定で標準合字を有効にします。 [Figma OpenType guide](https://help.figma.com/hc/en-us/articles/4913951097367-Use-OpenType-features) |
 | Canva | If your account supports Brand Kit font uploads, upload the OTF to Brand Kit, choose it for the text box and paste the character from the demo. / ブランドキットにフォントを追加できるアカウントでは、OTF を追加して、テキストボックスでフォントを選びます。デモから家紋の文字を貼り付けてください。 [Canva font guide](https://www.canva.com/help/upload-fonts/) |
 
@@ -86,16 +86,16 @@ Screen readers may skip the private-use character or pronounce it as an unfamili
 
 ## The font / フォントの仕様
 
-The font uses an em square of 1,000 units. Each crest advances one em and keeps a 50-unit margin around the original square drawing. An ascender of 800 and a descender of −200 keep the drawing centered in the line box. The build expands strokes, combines overlaps, and converts SVG fills to closed nonzero outlines. The source for every shape is the pinned, published Kamon Crests package.
+The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the text size. Each crest advances one em and keeps a 50-unit margin around the original square drawing. An ascender of 800 and a descender of −200 keep the drawing centered in the line box. The build expands strokes, combines overlaps, and converts SVG fills to closed nonzero outlines. The source for every shape is the pinned, published Kamon Crests package.
 
-1 em は1,000単位です。家紋の文字幅はどれも1 em で、元の正方形の図柄の周りに50単位の余白があります。線の太さや重なり、穴のある図柄も、フォントで使える閉じた輪郭に変換しています。
+1 em を1,000単位に分け、文字サイズの1,000分の1単位で輪郭を記録します。家紋の文字幅はどれも1 em で、元の正方形の図柄の周りに50単位の余白があります。線の太さや重なり、穴のある図柄も、フォントで使える閉じた輪郭に変換しています。
 
 | File / ファイル | Bytes / バイト |
 | --- | ---: |
-| Desktop OTF / パソコン用 OTF | 1,175,488 |
-| Full WOFF2 / 全家紋入り WOFF2 | 665,364 |
-| Largest family WOFF2 / 最大の分割 WOFF2 | 34,404 |
-| Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 5,002 |
+| Desktop OTF / パソコン用 OTF | 1,395,896 |
+| Full WOFF2 / 全家紋入り WOFF2 | 733,232 |
+| Largest family WOFF2 / 最大の分割 WOFF2 | 37,844 |
+| Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 5,641 |
 
 ## Development / 開発
 

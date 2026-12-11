@@ -39,6 +39,13 @@ test("an inherited round stroke becomes a closed outline with the right bounds",
   expect(contains(path, 99, 260)).toBe(false);
 });
 
+test("an open arc closes for filling and keeps its open ends when stroked", () => {
+  const path = outline(kit, svg('<path d="M50 100A50 50 0 0 1 150 100" stroke="black" stroke-width="10"/>'));
+  expect(contains(path, 500, 400)).toBe(true);
+  expect(contains(path, 500, 540)).toBe(true);
+  expect(contains(path, 500, 290)).toBe(false);
+});
+
 test("basic SVG geometry and curves survive font serialization", () => {
   const path = outline(
     kit,

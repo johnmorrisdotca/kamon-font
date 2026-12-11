@@ -90,7 +90,7 @@ export function outline(kit: CanvasKit, svg: string): Path {
   const parser = new SaxesParser();
   const styles: Record<string, string>[] = [];
   let merged = new kit.Path();
-  let viewBox: readonly number[] = [];
+  let viewBox: [x: number, y: number, size: number] | undefined;
 
   function union(path: SkPath): void {
     if (path.isEmpty()) return;
@@ -116,13 +116,19 @@ export function outline(kit: CanvasKit, svg: string): Path {
 
     if (name === "svg") {
       if (styles.length !== 1) throw new Error("Unexpected nested SVG");
-      viewBox =
+      const dimensions =
         attributes.viewBox
           ?.trim()
           .split(/[\s,]+/)
           .map((value) => number(value)) ?? [];
+      const [x, y, width, height] = dimensions;
+      if (x === undefined || y === undefined || width === undefined || width <= 0 || width !== height || dimensions.length !== 4) {
+        throw new Error("The crest does not have a square SVG viewBox");
+      }
+      viewBox = [x, y, width];
       return;
     }
+    if (!viewBox) throw new Error("The crest does not have a square SVG viewBox");
     if (name === "g") return;
 
     const path = shape(kit, name, attributes);
@@ -132,7 +138,18 @@ export function outline(kit: CanvasKit, svg: string): Path {
         const rule = style["fill-rule"] ?? "nonzero";
         if (rule !== "nonzero" && rule !== "evenodd") throw new Error(`Unsupported fill rule: ${rule}`);
         path.setFillType(rule === "evenodd" ? kit.FillType.EvenOdd : kit.FillType.Winding);
-        union(path);
+        if (attributes.d && /[Aa]/.test(attributes.d)) {
+          // Close SVG fill contours and approximate their rational arcs before
+          // PathOps, which can lose openings where conics nearly coincide.
+          const cubic = cubicFill(kit, path, viewBox[2] / (2 * DRAWING_SIZE));
+          try {
+            union(cubic);
+          } finally {
+            cubic.delete();
+          }
+        } else {
+          union(path);
+        }
       }
 
       const width = number(style["stroke-width"], 1);
@@ -162,10 +179,8 @@ export function outline(kit: CanvasKit, svg: string): Path {
 
   try {
     parser.write(svg).close();
-    const [x, y, width, height] = viewBox;
-    if (x === undefined || y === undefined || width === undefined || width <= 0 || width !== height || viewBox.length !== 4) {
-      throw new Error("The crest does not have a square SVG viewBox");
-    }
+    if (!viewBox) throw new Error("The crest does not have a square SVG viewBox");
+    const [x, y, width] = viewBox;
     if (merged.isEmpty()) throw new Error("The crest has no filled outline");
 
     const builder = new kit.PathBuilder(merged);
@@ -258,29 +273,28 @@ function interpolate(start: Point, end: Point, fraction: number): Point {
   return [start[0] + fraction * (end[0] - start[0]), start[1] + fraction * (end[1] - start[1])];
 }
 
-function addConic(edges: Edge[], start: Point, control: Point, end: Point, weight: number): void {
+function addConic(edges: Edge[], start: Point, control: Point, end: Point, weight: number, tolerance: number): void {
   if (weight <= 0) throw new Error("Invalid SVG conic weight");
 
   // Match the conic's endpoints, tangents and midpoint. Split high-curvature
   // conics in homogeneous coordinates before approximating them with a cubic.
   const leg = Math.max(Math.hypot(control[0] - start[0], control[1] - start[1]), Math.hypot(control[0] - end[0], control[1] - end[1]));
-  if (leg * (1 - weight) ** 2 > 80) {
+  if (leg * (1 - weight) ** 2 > tolerance) {
     const fraction = weight / (1 + weight);
     const left = interpolate(start, control, fraction);
     const right = interpolate(end, control, fraction);
     const middle = interpolate(left, right, 0.5);
     const halfWeight = Math.sqrt((1 + weight) / 2);
-    addConic(edges, start, left, middle, halfWeight);
-    addConic(edges, middle, right, end, halfWeight);
+    addConic(edges, start, left, middle, halfWeight, tolerance);
+    addConic(edges, middle, right, end, halfWeight, tolerance);
     return;
   }
   const fraction = (4 * weight) / (3 * (1 + weight));
   edges.push({ start, end, controls: [interpolate(start, control, fraction), interpolate(end, control, fraction)] });
 }
 
-function toFontPath(kit: CanvasKit, ink: SkPath): Path {
+function* cubicContours(kit: CanvasKit, ink: SkPath, conicTolerance: number): Generator<Edge[]> {
   const commands = ink.toCmds();
-  const path = new opentype.Path();
   let index = 0;
   let edges: Edge[] = [];
   let point: Point = [0, 0];
@@ -290,15 +304,12 @@ function toFontPath(kit: CanvasKit, ink: SkPath): Path {
     return value;
   };
   const readPoint = (): Point => [next(), next()];
-  function close(): void {
-    addContour(path, ink, edges);
-    edges = [];
-  }
   while (index < commands.length) {
     const verb = next();
     switch (verb) {
       case kit.MOVE_VERB:
-        close();
+        if (edges.length) yield edges;
+        edges = [];
         point = readPoint();
         break;
       case kit.LINE_VERB: {
@@ -324,7 +335,7 @@ function toFontPath(kit: CanvasKit, ink: SkPath): Path {
       case kit.CONIC_VERB: {
         const control = readPoint();
         const end = readPoint();
-        addConic(edges, point, control, end, next());
+        addConic(edges, point, control, end, next(), conicTolerance);
         point = end;
         break;
       }
@@ -336,13 +347,39 @@ function toFontPath(kit: CanvasKit, ink: SkPath): Path {
         break;
       }
       case kit.CLOSE_VERB:
-        close();
+        if (edges.length) yield edges;
+        edges = [];
         break;
       default:
         throw new Error(`Unsupported outline verb: ${verb}`);
     }
   }
-  close();
+  if (edges.length) yield edges;
+}
+
+function cubicFill(kit: CanvasKit, original: SkPath, conicTolerance: number): SkPath {
+  const builder = new kit.PathBuilder();
+  try {
+    builder.setFillType(original.getFillType());
+    for (const edges of cubicContours(kit, original, conicTolerance)) {
+      const first = edges[0];
+      if (!first) continue;
+      builder.moveTo(...first.start);
+      for (const { end, controls } of edges) {
+        if (controls) builder.cubicTo(...controls[0], ...controls[1], ...end);
+        else builder.lineTo(...end);
+      }
+      builder.close();
+    }
+    return builder.detach();
+  } finally {
+    builder.delete();
+  }
+}
+
+function toFontPath(kit: CanvasKit, ink: SkPath): Path {
+  const path = new opentype.Path();
+  for (const edges of cubicContours(kit, ink, 80)) addContour(path, ink, edges);
   if (!path.commands.length) throw new Error("The crest has no outline at font resolution");
   return path;
 }

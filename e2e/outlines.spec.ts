@@ -15,6 +15,10 @@ test("the web font agrees pixel by pixel with one SVG from every family and a sa
   for (const entry of MANIFEST.filter((_, index) => index % 41 === 0)) {
     if (entry.id in codepoints) ids.add(entry.id);
   }
+  // Closely spaced arcs in these crests previously lost openings in the outline union.
+  for (const id of ["kinoshita-guruma", "tomoe-shichiyo", "itakura-tomoe"]) {
+    if (id in codepoints) ids.add(id);
+  }
   const samples = await Promise.all(
     [...ids].map(async (id) => {
       const svg = await readFile(new URL(import.meta.resolve(`@johnmorrisdotca/kamon-crests/svg/${id}.svg`)), "utf8");
