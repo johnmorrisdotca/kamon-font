@@ -1,6 +1,6 @@
 # Notices / 出典
 
-Kamon Font is released under the [MIT licence](LICENSE). All glyph outlines are conversions of drawings © John Morris, used under the MIT licence from [@johnmorrisdotca/kamon-crests 1.17.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.17.0). The exact source and credit for each drawing are in the [Kamon Crests notices](https://github.com/johnmorrisdotca/kamon-crests/blob/v1.17.0/NOTICE.md).
+Kamon Font is released under the [MIT licence](LICENSE). All glyph outlines are conversions of drawings © John Morris, used under the MIT licence from [@johnmorrisdotca/kamon-crests 1.20.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.20.0). The exact source and credit for each drawing are in the [Kamon Crests notices](https://github.com/johnmorrisdotca/kamon-crests/blob/v1.20.0/NOTICE.md).
 
 Kamon Font は [MIT ライセンス](LICENSE)で公開しています。家紋の輪郭はすべて、John Morris が著作権を持つ Kamon Crests の図柄を MIT ライセンスのもとで変換したものです。各図柄の出典は Kamon Crests の出典一覧にあります。
 

@@ -6,6 +6,9 @@ import { expect, test } from "vitest";
 import { ASCENDER, DRAWING_SIZE, UNITS_PER_EM } from "../scripts/outlines.ts";
 import { type CrestId, codepoints } from "../src/codepoints.js";
 
+// Hundreds of fine lines have far more edge than any other crest, so rounding points to the font grid moves more ink.
+const DENSE: Record<string, number> = { "suji-iri-mitsu-domoe": 0.013 };
+
 test("the contours decoded from every desktop glyph match the published SVG", async () => {
   const size = 200;
   const drawing = (size * DRAWING_SIZE) / UNITS_PER_EM;
@@ -38,7 +41,28 @@ test("the contours decoded from every desktop glyph match the published SVG", as
     }
     const mean = difference / (255 * size * size);
     largestDifference = Math.max(largestDifference, mean);
-    expect.soft(mean, id).toBeLessThan(0.009);
+    expect.soft(mean, id).toBeLessThan(DENSE[id] ?? 0.009);
   }
   console.log(`Largest mean alpha difference from the source SVG: ${(largestDifference * 100).toFixed(3)}%.`);
 }, 30_000);
+
+// The contours of a glyph never overlap, so a hole wound the same way as its surround is the only thing that can
+// make the two fill rules disagree. Too small to move the mean difference much, it is counted pixel by pixel.
+test("every desktop glyph fills the same under the nonzero and even-odd rules", async () => {
+  const bytes = await readFile(new URL("../fonts/KamonCrests.otf", import.meta.url));
+  const font = opentype.parse(Uint8Array.from(bytes).buffer);
+  for (const [id, { character }] of Object.entries(codepoints)) {
+    const data = font.charToGlyph(character).getPath(0, 320, 400).toPathData(3);
+    const [nonzero, evenodd] = ["nonzero", "evenodd"].map(
+      (rule) =>
+        new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><path fill-rule="${rule}" d="${data}"/></svg>`, {
+          font: { loadSystemFonts: false },
+        }).render().pixels,
+    );
+    let different = 0;
+    for (let index = 3; index < (nonzero?.length ?? 0); index += 4) {
+      if (Math.abs((nonzero?.[index] ?? 0) - (evenodd?.[index] ?? 0)) > 128) different++;
+    }
+    expect.soft(different, id).toBe(0);
+  }
+}, 60_000);

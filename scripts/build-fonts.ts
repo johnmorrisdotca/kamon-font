@@ -1,7 +1,6 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { MANIFEST } from "@johnmorrisdotca/kamon-crests/manifest";
 import { compress } from "wawoff2";
-import { writeCharacters } from "./characters.ts";
 import { assignCodepoints, mapFile, readCodepoints, unicodeRange, validateCodepoints } from "./codepoint-map.ts";
 import { type CrestOutline, FONT_FAMILY, makeFont } from "./font.ts";
 import { initCanvasKit, outline } from "./outlines.ts";
@@ -83,7 +82,8 @@ if (process.argv.includes("--assign")) {
     sizes.push(bytes.length);
   }
   await writeFile(new URL("index.css", output), `${css.join("\n\n")}\n`);
-  await writeCharacters(crests);
+  const characters = Object.fromEntries(crests.map(({ id, codepoint }) => [id, { codepoint, character: String.fromCodePoint(codepoint) }]));
+  await writeFile(new URL("../src/codepoints.json", import.meta.url), `${JSON.stringify(characters, null, 2)}\n`);
 
   const average = Math.round(sizes.reduce((total, size) => total + size, 0) / sizes.length);
   console.log(`${crests.length} crests, ${seenSkips.size} skipped. OTF ${otf.length} B; WOFF2 ${woff2.length} B.`);

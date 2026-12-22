@@ -1,10 +1,10 @@
 # Kamon Font 家紋フォント
 
-Kamon Font puts the 1,112 Japanese family crests from [Kamon Crests 1.17.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.17.0) in an installable OpenType font. The web package includes one small font per crest family and a full font for typing crest IDs.
+Kamon Font puts the 1,248 Japanese family crests from [Kamon Crests 1.20.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.20.0) in an installable OpenType font. The web package includes one small font per crest family and a full font for typing crest IDs.
 
-Kamon Font は、Kamon Crests 1.17.0 にある日本の家紋1,112点を、パソコンにインストールできる OpenType フォントに収録しています。ウェブ用パッケージには、家紋の種類ごとに分けた小さなフォントと、家紋の ID を入力するための全家紋入りのフォントがあります。
+Kamon Font は、Kamon Crests 1.20.0 にある日本の家紋1,248点を、パソコンにインストールできる OpenType フォントに収録しています。ウェブ用パッケージには、家紋の種類ごとに分けた小さなフォントと、家紋の ID を入力するための全家紋入りのフォントがあります。
 
-![Crest catalogue showing glyphs, names and IDs in the search results for aoi](https://raw.githubusercontent.com/johnmorrisdotca/kamon-font/592722ff61d434a3d55ca59c875fffc0eebe81e8/e2e/demo.spec.ts-snapshots/crest-grid-chromium-linux.png)
+![Crest catalogue showing glyphs, names and IDs in the search results for aoi](https://raw.githubusercontent.com/johnmorrisdotca/kamon-font/e0f0edf/e2e/demo.spec.ts-snapshots/crest-grid-chromium-linux.png)
 
 ## Guides / ガイド
 
@@ -15,7 +15,7 @@ Kamon Font は、Kamon Crests 1.17.0 にある日本の家紋1,112点を、パ�
 | [Search by motif / 題材で探す](#search-by-motif--題材で探す) | Find crests by motif and count them by tag.<br>家紋を題材から探し、タグごとに数えます。 |
 | [Web ligatures / ウェブでの合字](#web-ligatures--ウェブでの合字) | Display crests by typing their IDs.<br>家紋の ID を入力して表示します。 |
 | [Accessibility / アクセシビリティ](#accessibility--アクセシビリティ) | Label meaningful crests and hide decorative copies from screen readers.<br>意味のある家紋には名前を付け、飾りとして添えた家紋はスクリーンリーダーから隠します。 |
-| [Development / 開発](#development--開発) | Build the font and refresh codepoint assignments and motif tags.<br>フォントをビルドし、コードポイントの割り当てと題材のタグを更新します。 |
+| [Development / 開発](#development--開発) | Build the font and refresh codepoint assignments.<br>フォントをビルドし、コードポイントの割り当てを更新します。 |
 
 ## Install on your computer / パソコンにインストール
 
@@ -76,9 +76,20 @@ CSS は `unicode-range` を使って、ページにある家紋の種類に対�
 
 ### Search by motif / 題材で探す
 
-Search the demo for “bird”, “鳥” or “geometric shape” to find crests by motif. The `/codepoints` export includes `TAGS` for English and Japanese names and readings, and each glyph has its tag IDs in `tags`. The same IDs are in `/characters.json`. Use `facets().tags` for glyph counts by tag, or pass a list of glyphs to `facets()` to count within that list.
+Search the demo for “bird”, “鳥” or “geometric shape” to find crests by motif. The tags and the search come from [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests), which uses the same crest IDs as this font. Install the version the font is built from, 1.20.0, to search from your own code:
 
-デモでは「bird」「鳥」「geometric shape」などの語で、家紋を題材から探せます。`/codepoints` が公開する `TAGS` には、タグの英語名と日本語名、読みが入っています。家紋ごとのタグ ID は `tags` にあり、同じ ID が `/characters.json` にも入っています。タグごとの家紋の数は `facets().tags` で確認できます。`facets()` に家紋の一覧を渡すと、その一覧の中で数えます。
+デモでは「bird」「鳥」「geometric shape」などの語で、家紋を題材から探せます。タグと検索機能は [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) のもので、家紋の ID はこのフォントと共通です。自分のコードで検索するには、フォントの元になっている 1.20.0 をインストールします。
+
+```ts
+import { findCrests } from "@johnmorrisdotca/kamon-crests/search";
+import { type CrestId, codepoints } from "@johnmorrisdotca/kamon-font/codepoints";
+
+const birds = findCrests({ tag: "bird" }).map(({ id }) => codepoints[id as CrestId].character);
+```
+
+`TAGS` in `@johnmorrisdotca/kamon-crests/manifest` lists the tag names, and `facets().tags` from the search entry counts the crests under each tag.
+
+タグの名前は `@johnmorrisdotca/kamon-crests/manifest` の `TAGS` にあります。タグごとの家紋の数は、検索機能の `facets().tags` で確認できます。
 
 ### Web ligatures / ウェブでの合字
 
@@ -115,10 +126,10 @@ The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the t
 
 | File / ファイル | Approximate size / およそのサイズ |
 | --- | ---: |
-| Desktop OTF / パソコン用 OTF | 1.40 MB |
-| Full WOFF2 / 全家紋入り WOFF2 | 0.73 MB |
-| Largest family WOFF2 / 最大の分割 WOFF2 | 38 KB |
-| Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 5.6 KB |
+| Desktop OTF / パソコン用 OTF | 1.67 MB |
+| Full WOFF2 / 全家紋入り WOFF2 | 0.89 MB |
+| Largest family WOFF2 / 最大の分割 WOFF2 | 43 KB |
+| Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 6.7 KB |
 
 The build prints exact byte counts.
 
@@ -137,13 +148,9 @@ pnpm dev          # http://127.0.0.1:9002
 pnpm test:demo    # Playwright on 9003
 ```
 
-When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.17.0 build has zero skips.
+When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.20.0 build has zero skips.
 
-バージョンを固定した家紋パッケージを更新したら、`pnpm assign:codepoints` を実行し、新しい割り当てをコミットします。`skipped.json` には、変換できない家紋ごとにその理由が記録されます。1.17.0 のビルドでは、変換できなかった家紋はありません。
-
-To refresh the tag snapshot, run `pnpm import:crest-tags /path/to/kamon-crests` with a tagged Kamon Crests checkout whose catalogue data has been generated.
-
-タグの一覧を更新するには、タグのデータがあり、家紋一覧のデータも生成済みの Kamon Crests の作業コピーを指定して、`pnpm import:crest-tags /path/to/kamon-crests` を実行します。
+バージョンを固定した家紋パッケージを更新したら、`pnpm assign:codepoints` を実行し、新しい割り当てをコミットします。`skipped.json` には、変換できない家紋ごとにその理由が記録されます。1.20.0 のビルドでは、変換できなかった家紋はありません。
 
 ## The name / 名前について
 
@@ -154,7 +161,7 @@ Kamon (家紋, かもん) means a Japanese family crest.
 ## The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
-Kamon Font is one of forty-four packages, each made for the same site, each at
+Kamon Font is one of forty-five packages, each made for the same site, each at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). The code of every one is MIT.
 
 **Games — board**
@@ -211,6 +218,7 @@ Kamon Font is one of forty-four packages, each made for the same site, each at
 - [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
 - [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computers, phones and consoles, drawn.
 - [Hata](https://github.com/johnmorrisdotca/hata) (旗), [demo](https://johnmorrisdotca.github.io/hata/): flags as SVG.
+- [Kinshu](https://github.com/johnmorrisdotca/kinshu) (金種), [demo](https://johnmorrisdotca.github.io/kinshu/): currencies, cash and exchange rates.
 - [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦), [demo](https://johnmorrisdotca.github.io/koyomi-calendars/): calendar icons and months as SVG.
 - [Kuni](https://github.com/johnmorrisdotca/kuni) (国), [demo](https://johnmorrisdotca.github.io/kuni/): countries and their regions.
 
@@ -231,7 +239,7 @@ Kamon Font is one of forty-four packages, each made for the same site, each at
 - [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ), [demo](https://spxis.github.io/rest-in-pieces/): seeded test data and REST APIs.
 
 
-**This package is Kamon Font.** The demos of all forty-four share one header and footer, so each links the rest.
+**This package is Kamon Font.** The demos of all forty-five share one header and footer, so each links the rest.
 <!-- family:end -->
 
 ## Licence / ライセンス
