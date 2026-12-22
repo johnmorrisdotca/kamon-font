@@ -46,6 +46,24 @@ test("an open arc closes for filling and keeps its open ends when stroked", () =
   expect(contains(path, 500, 290)).toBe(false);
 });
 
+test("a hole that touches the shape around it only at its points keeps one point clear of it", () => {
+  const corners = "M100 4l27.71 48h-55.42zM183.14 52l-27.71 48-27.72-48zM183.14 148h-55.43l27.72-48z";
+  const others = "M100 196l-27.71-48h55.42zM16.86 148l27.71-48 27.72 48zM16.86 52h55.43l-27.72 48z";
+  const path = outline(kit, svg(`<path d="${corners}${others}"/>`));
+  expect(path.commands.filter(({ type }) => type === "M")).toHaveLength(2);
+  expect(path.commands.filter(({ type }) => type === "L")).toHaveLength(19);
+  expect(contains(path, 500, 300)).toBe(false);
+});
+
+test("a round hole that touches its surround at every point gains one on a curve", () => {
+  const hole = "M100 40A60 60 0 0 1 100 160A60 60 0 0 1 100 40Z";
+  const path = outline(kit, svg(`<path fill-rule="evenodd" d="M40 40H160V160H40Z${hole}"/>`));
+  const contours = path.toPathData(0).split("Z").filter(Boolean);
+  expect(contours).toHaveLength(2);
+  expect(contains(path, 500, 300)).toBe(false);
+  expect(contains(path, 250, 540)).toBe(true);
+});
+
 test("basic SVG geometry and curves survive font serialization", () => {
   const path = outline(
     kit,

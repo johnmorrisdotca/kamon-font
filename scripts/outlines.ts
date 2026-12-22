@@ -217,7 +217,9 @@ function cubicArea(start: Point, [a, b]: [Point, Point], end: Point): number {
 }
 
 function orient(ink: SkPath, edges: readonly Edge[]): boolean | undefined {
-  for (const { start, end, controls } of edges) {
+  // Probe long edges first: beside a tiny one, both probes can cross a neighbouring boundary and reverse the answer.
+  const span = ({ start, end }: Edge) => Math.hypot(end[0] - start[0], end[1] - start[1]);
+  for (const { start, end, controls } of edges.toSorted((a, b) => span(b) - span(a))) {
     const a = controls?.[0] ?? start;
     const b = controls?.[1] ?? end;
     const x = (start[0] + 3 * a[0] + 3 * b[0] + end[0]) / 8;
@@ -237,18 +239,27 @@ function orient(ink: SkPath, edges: readonly Edge[]): boolean | undefined {
   return undefined;
 }
 
-function addContour(path: Path, ink: SkPath, edges: Edge[]): void {
+// Twenty times the signed area of the contour as the font stores it.
+function contourArea(edges: readonly Edge[]): number {
   const first = edges[0];
   const last = edges.at(-1);
-  if (!first || !last) return;
-  const area =
+  if (!first || !last) return 0;
+  return (
     edges.reduce(
       (sum, { start, end, controls }) =>
         sum +
         (controls ? cubicArea(round(start), [round(controls[0]), round(controls[1])], round(end)) : 10 * cross(round(start), round(end))),
       0,
     ) +
-    10 * cross(round(last.end), round(first.start));
+    10 * cross(round(last.end), round(first.start))
+  );
+}
+
+function addContour(path: Path, ink: SkPath, edges: Edge[]): void {
+  const first = edges[0];
+  const last = edges.at(-1);
+  if (!first || !last) return;
+  const area = contourArea(edges);
   if (area === 0) return;
 
   // Type 2 outlines keep ink to the left in the font's y-up coordinates.
@@ -377,9 +388,66 @@ function cubicFill(kit: CanvasKit, original: SkPath, conicTolerance: number): Sk
   }
 }
 
+function segmentDistance([x, y]: Point, [ax, ay]: Point, [bx, by]: Point): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const along = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(x - ax - along * dx, y - ay - along * dy);
+}
+
+function split({ start, end, controls }: Edge): [Edge, Edge] {
+  if (!controls) {
+    const middle = interpolate(start, end, 0.5);
+    return [
+      { start, end: middle },
+      { start: middle, end },
+    ];
+  }
+  const a = interpolate(start, controls[0], 0.5);
+  const between = interpolate(controls[0], controls[1], 0.5);
+  const d = interpolate(controls[1], end, 0.5);
+  const b = interpolate(a, between, 0.5);
+  const c = interpolate(between, d, 0.5);
+  const middle = interpolate(b, c, 0.5);
+  return [
+    { start, end: middle, controls: [a, b] },
+    { start: middle, end, controls: [c, d] },
+  ];
+}
+
+function flatten({ start, end, controls }: Edge): [Point, Point][] {
+  if (!controls) return [[round(start), round(end)]];
+  const [a, b] = [round(controls[0]), round(controls[1])];
+  const at = (t: number): Point => {
+    const ab = interpolate(a, b, t);
+    return interpolate(interpolate(interpolate(round(start), a, t), ab, t), interpolate(ab, interpolate(b, round(end), t), t), t);
+  };
+  return Array.from({ length: 16 }, (_, index) => [at(index / 16), at((index + 1) / 16)]);
+}
+
+// CoreText takes a contour's direction from its nesting, not from the font, and reads the nesting off its
+// on-curve points. A hole whose points all touch the contour around it is filled, so give it one that does not.
+function markNesting(contours: Edge[][]): void {
+  const boundaries = contours.map((edges) => edges.flatMap(flatten));
+  contours.forEach((edges, contour) => {
+    const clear = (point: Point) =>
+      boundaries.every((segments, other) => other === contour || segments.every(([a, b]) => segmentDistance(round(point), a, b) > 1));
+    if (edges.some(({ start }) => clear(start))) return;
+    for (const [index, edge] of edges.entries()) {
+      const halves = split(edge);
+      if (clear(halves[0].end)) {
+        edges.splice(index, 1, ...halves);
+        return;
+      }
+    }
+  });
+}
+
 function toFontPath(kit: CanvasKit, ink: SkPath): Path {
   const path = new opentype.Path();
-  for (const edges of cubicContours(kit, ink, 80)) addContour(path, ink, edges);
+  const contours = [...cubicContours(kit, ink, 80)].filter((edges) => contourArea(edges) !== 0);
+  markNesting(contours);
+  for (const edges of contours) addContour(path, ink, edges);
   if (!path.commands.length) throw new Error("The crest has no outline at font resolution");
   return path;
 }
