@@ -2,33 +2,35 @@
 
 Kamon Font puts the 1,112 Japanese family crests from [Kamon Crests 1.17.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.17.0) in an installable OpenType font. The web package includes one small font per crest family and a full font for typing crest IDs.
 
-Kamon Font は、日本の家紋1,112点を収録した OpenType フォントです。パソコンにインストールできます。ウェブ用には、家紋の種類ごとに分けたフォントと、ID の入力に使える全家紋入りのフォントがあります。
+Kamon Font は、Kamon Crests 1.17.0 にある日本の家紋1,112点を、パソコンにインストールできる OpenType フォントに収録しています。ウェブ用パッケージには、家紋の種類ごとに分けた小さなフォントと、家紋の ID を入力するための全家紋入りのフォントがあります。
 
-## Install on your computer
+![Crest catalogue showing glyphs, names and IDs in the search results for aoi](e2e/demo.spec.ts-snapshots/crest-grid-chromium-linux.png)
+
+## Install on your computer / パソコンにインストール
 
 Download **KamonCrests.otf** from the [demo](https://johnmorrisdotca.github.io/kamon-font/) or use `fonts/KamonCrests.otf` from the npm package. Select **Kamon Crests** in your app's font menu. Search the demo for a crest and copy its character to paste into the app.
 
 デモから **KamonCrests.otf** をダウンロードするか、npm パッケージ内の `fonts/KamonCrests.otf` を使います。アプリのフォント一覧で **Kamon Crests** を選びます。デモで家紋を探して文字をコピーし、アプリに貼り付けてください。
 
-| System / OS | Install / インストール |
+| System / システム | Install / インストール |
 | --- | --- |
-| macOS | Open the OTF in Font Book and choose **Install**. / OTF を Font Book で開いて「インストール」を選びます。 [Font Book guide](https://support.apple.com/guide/font-book/install-and-validate-fonts-fntbk1000/mac) |
-| Windows | Right-click the OTF and choose **Install**. Open the app again if it was running. / OTF を右クリックして「インストール」を選びます。アプリを開いていた場合は、開き直してください。 [Windows font guide](https://support.microsoft.com/en-us/windows/experience/personalization/manage-fonts-in-windows) |
-| Linux | Install the OTF with your desktop's font viewer, or put it in `~/.local/share/fonts/` and run `fc-cache -f`. / フォントビューアから OTF をインストールするか、`~/.local/share/fonts/` に置いて `fc-cache -f` を実行します。 |
+| macOS | Open the OTF in Font Book and choose **Install**. [Font Book guide](https://support.apple.com/guide/font-book/install-and-validate-fonts-fntbk1000/mac)<br>OTF を Font Book で開いて「インストール」を選びます。 |
+| Windows | Right-click the OTF and choose **Install**. Open the app again if it was running. [Windows font guide](https://support.microsoft.com/en-us/windows/experience/personalization/manage-fonts-in-windows)<br>OTF を右クリックして「インストール」を選びます。アプリを開いていた場合は、開き直してください。 |
+| Linux | Install the OTF with your desktop's font viewer, or put it in `~/.local/share/fonts/` and run `fc-cache -f`.<br>パソコンのフォントビューアーで OTF をインストールするか、`~/.local/share/fonts/` に置いて `fc-cache -f` を実行します。 |
 
 | App / アプリ | Use crests / 家紋の使い方 |
 | --- | --- |
-| TextEdit | In a rich-text document, select a text run, choose **Kamon Crests** and enable ligatures in the Fonts panel's Typography options. / リッチテキスト書類で文字列を選び、フォントを **Kamon Crests** にします。「フォント」パネルの「タイポグラフィ」で合字を有効にします。 [TextEdit formatting](https://support.apple.com/guide/textedit/format-with-fonts-and-styles-txte2be20f33/mac) |
-| Word | Use **Kamon Crests** for the selected text in desktop Word. For IDs, set **Font → Advanced → Ligatures** to **Standard Only** where available. / デスクトップ版 Word で文字列を選び、フォントを **Kamon Crests** にします。ID を使う場合は、設定がある版で「フォント」→「詳細設定」→「合字」を「標準のみ」にします。 [Word font guide](https://support.microsoft.com/en-us/word/add-a-font) |
-| Keynote | On Mac, select **Kamon Crests** for your text box. Paste the character from the demo or choose **Use All** under **Ligatures** in the font's advanced options to type IDs. / Mac 版では、テキストボックスのフォントを **Kamon Crests** にします。デモから家紋の文字を貼り付けるか、フォントの詳細設定で「合字」を「すべてを使用」にして ID を入力します。 [Keynote guide](https://support.apple.com/guide/keynote/adjust-character-spacing-tand7ac3366f/mac) |
-| Figma | Choose the locally installed font in the desktop app, or use Figma's font installer for the browser app. You can paste a character or enable standard ligatures in the text style. / デスクトップアプリではインストール済みのフォントを選びます。ブラウザー版では Figma のフォントインストーラーを使います。家紋の文字を貼り付けるか、テキストの設定で標準合字を有効にします。 [Figma OpenType guide](https://help.figma.com/hc/en-us/articles/4913951097367-Use-OpenType-features) |
-| Canva | If your account supports Brand Kit font uploads, upload the OTF to Brand Kit, choose it for the text box and paste the character from the demo. / ブランドキットにフォントを追加できるアカウントでは、OTF を追加して、テキストボックスでフォントを選びます。デモから家紋の文字を貼り付けてください。 [Canva font guide](https://www.canva.com/help/upload-fonts/) |
+| TextEdit | In a rich-text document, select a text run, choose **Kamon Crests** and enable ligatures in the Fonts panel's Typography options. [TextEdit formatting](https://support.apple.com/guide/textedit/format-with-fonts-and-styles-txte2be20f33/mac)<br>リッチテキスト書類で文字列を選び、フォントを **Kamon Crests** にします。「フォント」パネルの「タイポグラフィ」で合字を有効にします。 |
+| Word | Use **Kamon Crests** for the selected text in desktop Word. For IDs, set **Font → Advanced → Ligatures** to **Standard Only** where available. [Word font guide](https://support.microsoft.com/en-us/word/add-a-font)<br>デスクトップ版 Word で文字列を選び、フォントを **Kamon Crests** にします。ID を使う場合は、設定がある版で「フォント」→「詳細設定」→「合字」を「標準のみ」にします。 |
+| Keynote | On Mac, select **Kamon Crests** for your text box. Paste the character from the demo or choose **Use All** under **Ligatures** in the font's advanced options to type IDs. [Keynote guide](https://support.apple.com/guide/keynote/adjust-character-spacing-tand7ac3366f/mac)<br>Mac 版では、テキストボックスのフォントを **Kamon Crests** にします。デモから家紋の文字を貼り付けるか、フォントの詳細設定で「合字」を「すべてを使用」にして ID を入力します。 |
+| Figma | Choose the locally installed font in the desktop app, or use Figma's font installer for the browser app. You can paste a character or enable standard ligatures in the text style. [Figma OpenType guide](https://help.figma.com/hc/en-us/articles/4913951097367-Use-OpenType-features)<br>デスクトップアプリではインストール済みのフォントを選びます。ブラウザー版では Figma のフォントインストーラーを使います。家紋の文字を貼り付けるか、テキストスタイルで標準合字を有効にします。 |
+| Canva | If your account supports Brand Kit font uploads, upload the OTF to Brand Kit, choose it for the text box and paste the character from the demo. [Canva font guide](https://www.canva.com/help/upload-fonts/)<br>ブランドキットにフォントをアップロードできるアカウントでは、OTF をアップロードして、テキストボックスでフォントを選びます。デモから家紋の文字を貼り付けてください。 |
 
 Typing uses the standard OpenType `liga` feature. Use the exact lowercase ID, including hyphens, as one run of text. The full font has blank letter, digit and hyphen glyphs that let the shaper match the ID. For ordinary text, choose your text font again. Pasting a crest character works independently of the app's ligature setting.
 
-入力には OpenType の標準合字 `liga` を使います。小文字とハイフンを含め、ID をそのまま入力してください。合字に使う文字・数字・ハイフンは、単独では空白になります。通常の文章は別のフォントで入力します。家紋の文字を貼り付ける方法は、合字の設定に関係なく使えます。
+ID の入力には OpenType の標準合字 `liga` を使います。小文字で、ハイフンも含めて、ID を途中で区切らずにそのまま入力してください。文字を組み合わせて表示する処理で ID を認識できるよう、全家紋入りのフォントには、空白で表示される英字、数字、ハイフンの字形が入っています。通常の文章を入力するときは、元の本文用フォントに戻します。家紋の文字を貼り付ける方法は、アプリの合字の設定に関係なく使えます。
 
-## Use on the web
+## Use on the web / ウェブで使う
 
 ウェブでは、CSS を読み込んで家紋の文字だけに `Kamon Crests` を指定します。
 
@@ -126,7 +128,7 @@ To refresh the tag snapshot, run `pnpm import:crest-tags /path/to/kamon-crests` 
 
 タグの一覧を更新するには、家紋データを生成した Kamon Crests の作業コピーを指定して、`pnpm import:crest-tags /path/to/kamon-crests` を実行します。
 
-## The name
+## The name / 名前について
 
 Kamon (家紋, かもん) means a Japanese family crest. / 家紋（かもん）は、家を表すしるしです。
 
