@@ -122,7 +122,7 @@ function renderPreview(): void {
 }
 
 search.addEventListener("input", () => {
-  matches = findCrests({ text: search.value });
+  matches = findCrests(search.value);
   page = 0;
   copyStatus.replaceChildren();
   renderGrid();

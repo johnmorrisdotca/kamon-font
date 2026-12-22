@@ -22,7 +22,6 @@
   "packageManager": "pnpm@10.34.10",
   "files": [
     "dist/codepoints.*",
-    "dist/tags.json",
     "fonts",
     "codepoints.json",
     "css.d.ts",
@@ -71,8 +70,7 @@
     "test:package": "pnpm build && node scripts/test-package.ts",
     "check": "pnpm lint && pnpm build:demo && pnpm typecheck && pnpm test:coverage && node scripts/family-readme.ts --check && node scripts/test-package.ts",
     "readme:family": "node scripts/family-readme.ts",
-    "assign:codepoints": "node scripts/build-fonts.ts --assign",
-    "import:crest-tags": "node scripts/import-crest-tags.ts"
+    "assign:codepoints": "node scripts/build-fonts.ts --assign"
   },
   "publishConfig": {
     "access": "public",

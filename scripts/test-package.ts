@@ -36,15 +36,12 @@ try {
   const source = `
     import assert from "node:assert/strict";
     import { readFile } from "node:fs/promises";
-    import { TAGS, codepoints, facets } from "${metadata.name}/codepoints";
+    import { codepoints } from "${metadata.name}/codepoints";
     import numbers from "${metadata.name}/codepoints.json" with { type: "json" };
     import characters from "${metadata.name}/characters.json" with { type: "json" };
     const first = codepoints["mitsuba-aoi"];
     assert.equal(first.codepoint, numbers["mitsuba-aoi"]);
     assert.equal(first.character, String.fromCodePoint(first.codepoint));
-    assert(first.tags.includes("plant"));
-    assert(TAGS.some(({ id }) => id === "bird"));
-    assert.equal(facets([first]).tags.plant, 1);
     assert.deepEqual(characters, codepoints);
     const read = (path) => readFile(new URL(import.meta.resolve(path)));
     assert.equal((await read("${metadata.name}/fonts/KamonCrests.otf")).subarray(0,4).toString(), "OTTO");
@@ -55,12 +52,11 @@ try {
   execFileSync(process.execPath, ["node-check.mjs"], { cwd: scratch, stdio: "inherit" });
   await writeFile(
     join(scratch, "check.ts"),
-    `import { type CrestId, type CrestCodepoint, type CrestTag, TAGS, codepoints } from "${metadata.name}/codepoints";
+    `import { type CrestId, type CrestCodepoint, codepoints } from "${metadata.name}/codepoints";
 import "${metadata.name}";
 import "${metadata.name}/ligatures.css";
 const id: CrestId = "mitsuba-aoi";
 export const first: CrestCodepoint = codepoints[id];
-export const bird: CrestTag | undefined = TAGS.find(({ id }) => id === "bird");
 // @ts-expect-error An unknown id is outside the catalogue.
 export const missing = codepoints["not-a-crest"];
 `,

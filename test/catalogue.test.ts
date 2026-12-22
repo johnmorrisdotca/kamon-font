@@ -1,14 +1,27 @@
 import { expect, test } from "vitest";
-import { catalogue, copyText, searchKey } from "../demo/catalogue.ts";
+import { catalogue, copyText, findCrests } from "../demo/catalogue.ts";
 
-test("search matches English, kanji, kana and different romanisation styles", () => {
-  const first = catalogue.find(({ id }) => id === "mitsuba-aoi");
-  expect(first?.search).toContain(searchKey("ＭＩＴＳＵＢＡ　ＡＯＩ"));
-  expect(first?.search).toContain(searchKey("ミツバアオイ"));
-  expect(first?.search).toContain(searchKey("三つ葉葵"));
-  expect(first?.search).toContain(searchKey("Three hollyhock leaves"));
-  expect(searchKey("chō")).toBe(searchKey("cho"));
-  expect(searchKey("ごさん")).not.toBe(searchKey("こさん"));
+test.each(["mitsuba-aoi", "ＭＩＴＳＵＢＡ　ＡＯＩ", "ミツバアオイ", "三つ葉葵", "Three hollyhock leaves"])(
+  "search finds a crest by %s",
+  (text) => {
+    expect(findCrests(text)[0]?.id).toBe("mitsuba-aoi");
+  },
+);
+
+test.each([
+  ["Bird", "fukura-suzume"],
+  ["鳥", "fukura-suzume"],
+  ["とり", "fukura-suzume"],
+  ["avian", "fukura-suzume"],
+  ["geometric shape", "mitsu-uroko"],
+  ["図形", "mitsu-uroko"],
+])("search finds a crest by its kind: %s", (text, id) => {
+  expect(findCrests(text).map((crest) => crest.id)).toContain(id);
+});
+
+test("an empty search keeps every glyph and an unknown word finds none", () => {
+  expect(findCrests("")).toEqual(catalogue);
+  expect(findCrests("qzxvbletch")).toEqual([]);
 });
 
 test("copy modes return the encoded character, hex codepoint and a CSS escape", () => {

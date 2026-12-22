@@ -61,9 +61,20 @@ The CSS uses `unicode-range` to load only the crest families present on the page
 
 ### Search by motif / 題材で探す
 
-Search the demo for “bird”, “鳥” or “geometric shape” to find crests by motif. The `/codepoints` export includes `TAGS` for English and Japanese names and readings, and each glyph has its tag IDs in `tags`. The same IDs are in `/characters.json`. Use `facets().tags` for glyph counts by tag, or pass a list of glyphs to `facets()` to count within that list.
+Search the demo for “bird”, “鳥” or “geometric shape” to find crests by motif. The tags and the search come from [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests), which uses the same crest IDs as this font. Install the version the font is built from, 1.20.0, to search from your own code:
 
-デモでは「鳥」や「図形」など、家紋の題材で検索できます。`/codepoints` の `TAGS` には、タグの日本語名、英語名、読みが入っています。家紋ごとのタグ ID は `tags` にあり、`/characters.json` でも確認できます。タグごとの家紋の数は `facets().tags` で確認できます。`facets()` に家紋の一覧を渡すと、その一覧の中で数えます。
+デモでは「鳥」や「図形」など、家紋の題材で検索できます。タグと検索機能は [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) のもので、家紋の ID はこのフォントと共通です。自分のコードで検索するには、フォントの元になっている 1.20.0 をインストールします。
+
+```ts
+import { findCrests } from "@johnmorrisdotca/kamon-crests/search";
+import { type CrestId, codepoints } from "@johnmorrisdotca/kamon-font/codepoints";
+
+const birds = findCrests({ tag: "bird" }).map(({ id }) => codepoints[id as CrestId].character);
+```
+
+`TAGS` in `@johnmorrisdotca/kamon-crests/manifest` lists the tag names, and `facets().tags` from the search entry counts the crests under each tag.
+
+タグの名前は `@johnmorrisdotca/kamon-crests/manifest` の `TAGS` にあります。タグごとの家紋の数は、検索機能の `facets().tags` で確認できます。
 
 ### Web ligatures / ウェブでの合字
 
@@ -121,10 +132,6 @@ pnpm test:demo    # Playwright on 9003
 When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.20.0 build has zero skips.
 
 元の家紋パッケージを更新したら、`pnpm assign:codepoints` で新しい家紋にコードポイントを割り当てます。変換できない家紋があれば、その理由を `skipped.json` に記録します。1.20.0 ではすべて変換できています。
-
-To refresh the tag snapshot, run `pnpm import:crest-tags /path/to/kamon-crests` with a tagged Kamon Crests checkout whose catalogue data has been generated.
-
-タグの一覧を更新するには、家紋データを生成した Kamon Crests の作業コピーを指定して、`pnpm import:crest-tags /path/to/kamon-crests` を実行します。
 
 ## The name
 

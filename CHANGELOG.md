@@ -2,8 +2,8 @@
 
 ## [Unreleased]
 
-- Search the demo by motif in English and Japanese, and read tags and glyph counts from `/codepoints`.
-- デモでは、家紋の題材を日本語と英語で検索できます。`/codepoints` からタグと家紋の数を取得できます。
+- The demo now uses the Kamon Crests search, so it finds crests by motif in English and Japanese.
+- デモの検索に Kamon Crests の検索機能を使うようになりました。家紋の題材を日本語と英語で検索できます。
 
 ## [0.1.0]
 
