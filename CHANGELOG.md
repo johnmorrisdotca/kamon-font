@@ -1,5 +1,10 @@
 # Changelog / 変更履歴
 
+## [Unreleased]
+
+- The demo now uses the Kamon Crests search, so it finds crests by motif in English and Japanese.
+- デモの検索に Kamon Crests の検索機能を使うようになりました。家紋の題材を日本語と英語で検索できます。
+
 ## [0.1.0]
 
 - The first release includes all 1,248 Japanese family crests in Kamon Crests 1.20.0, as a desktop OTF, a full WOFF2 and 167 web font slices.

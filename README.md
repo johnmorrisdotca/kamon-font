@@ -59,6 +59,23 @@ The CSS uses `unicode-range` to load only the crest families present on the page
 
 読み込まれるのは、ページにある家紋のフォントだけです。`/codepoints` から TypeScript の型と、文字・コードポイントの一覧を利用できます。同じデータは `/characters.json` に、ID と番号の対応は `/codepoints.json` にあります。コードポイントは私用領域の U+E000 から順に割り当て、家紋が一覧から外れても再利用しません。
 
+### Search by motif / 題材で探す
+
+Search the demo for “bird”, “鳥” or “geometric shape” to find crests by motif. The tags and the search come from [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests), which uses the same crest IDs as this font. Install the version the font is built from, 1.20.0, to search from your own code:
+
+デモでは「鳥」や「図形」など、家紋の題材で検索できます。タグと検索機能は [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) のもので、家紋の ID はこのフォントと共通です。自分のコードで検索するには、フォントの元になっている 1.20.0 をインストールします。
+
+```ts
+import { findCrests } from "@johnmorrisdotca/kamon-crests/search";
+import { type CrestId, codepoints } from "@johnmorrisdotca/kamon-font/codepoints";
+
+const birds = findCrests({ tag: "bird" }).map(({ id }) => codepoints[id as CrestId].character);
+```
+
+`TAGS` in `@johnmorrisdotca/kamon-crests/manifest` lists the tag names, and `facets().tags` from the search entry counts the crests under each tag.
+
+タグの名前は `@johnmorrisdotca/kamon-crests/manifest` の `TAGS` にあります。タグごとの家紋の数は、検索機能の `facets().tags` で確認できます。
+
 ### Web ligatures / ウェブでの合字
 
 Load the full WOFF2 when you want typed IDs. Keep the ID in an uninterrupted text run and enable standard ligatures. / ID を入力して表示する場合は、全家紋入りの WOFF2 を読み込みます。ID は途中で要素を分けず、標準合字を有効にします。

@@ -5,7 +5,7 @@ import "@johnmorrisdotca/kazoku-ui/theme-switch/define";
 import "../fonts/index.css";
 import "../fonts/ligatures.css";
 import "./style.css";
-import { type CopyMode, type Crest, catalogue, copyText, searchKey } from "./catalogue.ts";
+import { type CopyMode, type Crest, catalogue, copyText, findCrests } from "./catalogue.ts";
 import { type Language, words } from "./words.ts";
 
 declare function familyLanguage(options: { id: string; words: typeof words; onChange: (value: Language) => void }): { lang: Language };
@@ -122,8 +122,7 @@ function renderPreview(): void {
 }
 
 search.addEventListener("input", () => {
-  const key = searchKey(search.value);
-  matches = key ? catalogue.filter((crest) => crest.search.some((term) => term.includes(key))) : catalogue;
+  matches = findCrests(search.value);
   page = 0;
   copyStatus.replaceChildren();
   renderGrid();
