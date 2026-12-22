@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 - Search the demo by motif in English and Japanese, and read tags and glyph counts from `/codepoints`.
-- デモを日英の題材名で検索できます。`/codepoints` からタグと家紋の数を取得できます。
+- デモでは、家紋の題材を日本語と英語で検索できます。`/codepoints` からタグと家紋の数を取得できます。
 
 ## [0.1.0]
 

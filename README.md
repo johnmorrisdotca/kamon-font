@@ -124,6 +124,8 @@ When updating the pinned crest package, run `pnpm assign:codepoints` and commit 
 
 To refresh the tag snapshot, run `pnpm import:crest-tags /path/to/kamon-crests` with a tagged Kamon Crests checkout whose catalogue data has been generated.
 
+タグの一覧を更新するには、家紋データを生成した Kamon Crests の作業コピーを指定して、`pnpm import:crest-tags /path/to/kamon-crests` を実行します。
+
 ## The name
 
 Kamon (家紋, かもん) means a Japanese family crest. / 家紋（かもん）は、家を表すしるしです。
