@@ -4,7 +4,18 @@ Kamon Font puts the 1,112 Japanese family crests from [Kamon Crests 1.17.0](http
 
 Kamon Font は、Kamon Crests 1.17.0 にある日本の家紋1,112点を、パソコンにインストールできる OpenType フォントに収録しています。ウェブ用パッケージには、家紋の種類ごとに分けた小さなフォントと、家紋の ID を入力するための全家紋入りのフォントがあります。
 
-![Crest catalogue showing glyphs, names and IDs in the search results for aoi](e2e/demo.spec.ts-snapshots/crest-grid-chromium-linux.png)
+![Crest catalogue showing glyphs, names and IDs in the search results for aoi](https://raw.githubusercontent.com/johnmorrisdotca/kamon-font/592722ff61d434a3d55ca59c875fffc0eebe81e8/e2e/demo.spec.ts-snapshots/crest-grid-chromium-linux.png)
+
+## Guides / ガイド
+
+| Guide / ガイド | What it covers / 内容 |
+| --- | --- |
+| [Install on your computer / パソコンにインストール](#install-on-your-computer--パソコンにインストール) | Install the OTF and insert crests in desktop apps.<br>OTF をインストールし、パソコンのアプリで家紋を入力します。 |
+| [Use on the web / ウェブで使う](#use-on-the-web--ウェブで使う) | Load the CSS and display crest characters using codepoints.<br>CSS を読み込み、コードポイントを使って家紋の文字を表示します。 |
+| [Search by motif / 題材で探す](#search-by-motif--題材で探す) | Find crests by motif and count them by tag.<br>家紋を題材から探し、タグごとに数えます。 |
+| [Web ligatures / ウェブでの合字](#web-ligatures--ウェブでの合字) | Display crests by typing their IDs.<br>家紋の ID を入力して表示します。 |
+| [Accessibility / アクセシビリティ](#accessibility--アクセシビリティ) | Label meaningful crests and hide decorative copies from screen readers.<br>意味のある家紋には名前を付け、飾りとして添えた家紋はスクリーンリーダーから隠します。 |
+| [Development / 開発](#development--開発) | Build the font and refresh codepoint assignments and motif tags.<br>フォントをビルドし、コードポイントの割り当てと題材のタグを更新します。 |
 
 ## Install on your computer / パソコンにインストール
 
@@ -31,6 +42,8 @@ Typing uses the standard OpenType `liga` feature. Use the exact lowercase ID, in
 ID の入力には OpenType の標準合字 `liga` を使います。小文字で、ハイフンも含めて、ID を途中で区切らずにそのまま入力してください。文字を組み合わせて表示する処理で ID を認識できるよう、全家紋入りのフォントには、空白で表示される英字、数字、ハイフンの字形が入っています。通常の文章を入力するときは、元の本文用フォントに戻します。家紋の文字を貼り付ける方法は、アプリの合字の設定に関係なく使えます。
 
 ## Use on the web / ウェブで使う
+
+On the web, load the CSS and apply `Kamon Crests` only to crest characters.
 
 ウェブでは、CSS を読み込んで家紋の文字だけに `Kamon Crests` を指定します。
 
@@ -59,17 +72,19 @@ const { character, codepoint } = codepoints["mitsuba-aoi"];
 
 The CSS uses `unicode-range` to load only the crest families present on the page. The `/codepoints` export has `CrestId` and `CrestCodepoint` types and the `codepoints` object. The same data is in `/characters.json`. For a JSON map of IDs to numbers, use `/codepoints.json`. Assignments start at U+E000 in Unicode's Private Use Area and stay reserved even if a crest leaves the catalogue.
 
-読み込まれるのは、ページにある家紋のフォントだけです。`/codepoints` から TypeScript の型と、文字・コードポイントの一覧を利用できます。同じデータは `/characters.json` に、ID と番号の対応は `/codepoints.json` にあります。コードポイントは私用領域の U+E000 から順に割り当て、家紋が一覧から外れても再利用しません。
+CSS は `unicode-range` を使って、ページにある家紋の種類に対応するフォントだけを読み込みます。`/codepoints` からは、`CrestId` と `CrestCodepoint` の型、および `codepoints` オブジェクトを取り出せます。同じデータは `/characters.json` にもあります。ID と数値の対応を JSON で取得するには、`/codepoints.json` を使います。コードポイントは Unicode の私用領域の U+E000 から割り当て、家紋が一覧から外れても、その家紋のために確保しておきます。
 
 ### Search by motif / 題材で探す
 
 Search the demo for “bird”, “鳥” or “geometric shape” to find crests by motif. The `/codepoints` export includes `TAGS` for English and Japanese names and readings, and each glyph has its tag IDs in `tags`. The same IDs are in `/characters.json`. Use `facets().tags` for glyph counts by tag, or pass a list of glyphs to `facets()` to count within that list.
 
-デモでは「鳥」や「図形」など、家紋の題材で検索できます。`/codepoints` の `TAGS` には、タグの日本語名、英語名、読みが入っています。家紋ごとのタグ ID は `tags` にあり、`/characters.json` でも確認できます。タグごとの家紋の数は `facets().tags` で確認できます。`facets()` に家紋の一覧を渡すと、その一覧の中で数えます。
+デモでは「bird」「鳥」「geometric shape」などの語で、家紋を題材から探せます。`/codepoints` が公開する `TAGS` には、タグの英語名と日本語名、読みが入っています。家紋ごとのタグ ID は `tags` にあり、同じ ID が `/characters.json` にも入っています。タグごとの家紋の数は `facets().tags` で確認できます。`facets()` に家紋の一覧を渡すと、その一覧の中で数えます。
 
 ### Web ligatures / ウェブでの合字
 
-Load the full WOFF2 when you want typed IDs. Keep the ID in an uninterrupted text run and enable standard ligatures. / ID を入力して表示する場合は、全家紋入りの WOFF2 を読み込みます。ID は途中で要素を分けず、標準合字を有効にします。
+Load the full WOFF2 when you want typed IDs. Keep the ID in an uninterrupted text run and enable standard ligatures.
+
+ID を入力して家紋を表示する場合は、全家紋入りの WOFF2 を読み込みます。ID を途中で区切らず一続きの文字列にして、標準合字を有効にします。
 
 ```js
 import "@johnmorrisdotca/kamon-font/ligatures.css";
@@ -90,13 +105,13 @@ import "@johnmorrisdotca/kamon-font/ligatures.css";
 
 Screen readers may skip the private-use character or pronounce it as an unfamiliar character. Wrap a meaningful crest in `role="img"` with its name in `aria-label`. Use `aria-hidden="true"` for a purely decorative copy beside the same visible name.
 
-スクリーンリーダーは私用領域の文字を読み飛ばしたり、別の文字として読んだりすることがあります。家紋には `role="img"` を指定し、`aria-label` に名前を付けてください。同じ名前がすぐ横に書いてあり、家紋が飾りとして添えられているだけなら、`aria-hidden="true"` を使います。
+スクリーンリーダーは、私用領域の文字を読み飛ばしたり、なじみのない文字として読み上げたりすることがあります。家紋そのものに意味があるときは、`role="img"` を指定した要素で囲み、`aria-label` に家紋の名前を入れてください。同じ名前がすぐ横に書いてあり、家紋が飾りとして添えられているだけなら、`aria-hidden="true"` を使います。
 
 ## The font / フォントの仕様
 
 The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the text size. Each crest advances one em and keeps a 50-unit margin around the original square drawing. An ascender of 800 and a descender of −200 keep the drawing centered in the line box. The build expands strokes, combines overlaps, and converts SVG fills to closed nonzero outlines. The source for every shape is the pinned, published Kamon Crests package.
 
-1 em を1,000単位に分け、文字サイズの1,000分の1単位で輪郭を記録します。家紋の文字幅はどれも1 em で、元の正方形の図柄の周りに50単位の余白があります。線の太さや重なり、穴のある図柄も、フォントで使える閉じた輪郭に変換しています。
+1 em を1,000単位に分け、輪郭の座標を文字サイズの1,000分の1刻みで記録します。どの家紋も送り幅は1 em で、元の正方形の図柄の周りに50単位の余白があります。アセンダーを800、ディセンダーを−200に設定し、行ボックスの中央に図柄が来るようにしています。ビルドでは、線の太さを輪郭に変え、重なりをまとめ、SVG の塗りを非ゼロ巻き数規則で扱える閉じた輪郭に変換します。すべての図柄は、バージョンを固定した公開済みの Kamon Crests パッケージから取得しています。
 
 | File / ファイル | Approximate size / およそのサイズ |
 | --- | ---: |
@@ -105,13 +120,15 @@ The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the t
 | Largest family WOFF2 / 最大の分割 WOFF2 | 38 KB |
 | Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 5.6 KB |
 
-The build prints exact byte counts. / ビルド時に正確なバイト数を表示します。
+The build prints exact byte counts.
+
+ビルド時に正確なバイト数を表示します。
 
 ## Development / 開発
 
 Use Node 24 or later and pnpm 10.34.10. `pnpm check` runs Biome, strict TypeScript, the build, Vitest with a coverage floor, and the packed-package check. Playwright checks the demo with axe and pixel comparisons with the source SVGs. Screenshot comparisons use the Linux browser image pinned in CI.
 
-Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` で書式、型、ビルド、テスト、配布パッケージを確認します。Playwright では、axe によるアクセシビリティや元の SVG との表示の一致を確認します。スクリーンショットの比較には、CI で指定した Linux のブラウザーイメージを使います。
+Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` では、上に挙げたツールでコードの書式などを確認し、TypeScript の厳格な型チェックを行います。ビルド、カバレッジの下限を設けたテスト、配布用にまとめたパッケージの検証も行います。デモのブラウザーテストでは、上記のツールでアクセシビリティを検査し、元の SVG とピクセル単位で比較します。スクリーンショットの比較には、CI でバージョンを固定した Linux のブラウザーイメージを使います。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -122,15 +139,17 @@ pnpm test:demo    # Playwright on 9003
 
 When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.17.0 build has zero skips.
 
-元の家紋パッケージを更新したら、`pnpm assign:codepoints` で新しい家紋にコードポイントを割り当てます。変換できない家紋があれば、その理由を `skipped.json` に記録します。1.17.0 ではすべて変換できています。
+バージョンを固定した家紋パッケージを更新したら、`pnpm assign:codepoints` を実行し、新しい割り当てをコミットします。`skipped.json` には、変換できない家紋ごとにその理由が記録されます。1.17.0 のビルドでは、変換できなかった家紋はありません。
 
 To refresh the tag snapshot, run `pnpm import:crest-tags /path/to/kamon-crests` with a tagged Kamon Crests checkout whose catalogue data has been generated.
 
-タグの一覧を更新するには、家紋データを生成した Kamon Crests の作業コピーを指定して、`pnpm import:crest-tags /path/to/kamon-crests` を実行します。
+タグの一覧を更新するには、タグをチェックアウトしてあり、家紋一覧のデータが生成済みの Kamon Crests の作業コピーを指定して、`pnpm import:crest-tags /path/to/kamon-crests` を実行します。
 
 ## The name / 名前について
 
-Kamon (家紋, かもん) means a Japanese family crest. / 家紋（かもん）は、家を表すしるしです。
+Kamon (家紋, かもん) means a Japanese family crest.
+
+家紋（かもん）は、日本で家を表すしるしです。
 
 ## The family / ファミリー
 
@@ -219,4 +238,4 @@ Kamon Font is one of forty-four packages, each made for the same site, each at
 
 MIT. The drawings come from Kamon Crests, which credits the 1892 crest book in the National Diet Library and its other sources. See [NOTICE.md](NOTICE.md).
 
-MIT ライセンスです。家紋の図柄には Kamon Crests を使っています。1892年の紋帳などの出典は [NOTICE.md](NOTICE.md) をご覧ください。
+MIT ライセンスです。図柄は Kamon Crests のもので、Kamon Crests では国立国会図書館にある1892年の紋帳などを出典として挙げています。[NOTICE.md](NOTICE.md) をご覧ください。
