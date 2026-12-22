@@ -1,8 +1,8 @@
 # Kamon Font 家紋フォント
 
-Kamon Font puts the 1,112 Japanese family crests from [Kamon Crests 1.17.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.17.0) in an installable OpenType font. The web package includes one small font per crest family and a full font for typing crest IDs.
+Kamon Font puts the 1,248 Japanese family crests from [Kamon Crests 1.19.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.19.0) in an installable OpenType font. The web package includes one small font per crest family and a full font for typing crest IDs.
 
-Kamon Font は、日本の家紋1,112点を収録した OpenType フォントです。パソコンにインストールできます。ウェブ用には、家紋の種類ごとに分けたフォントと、ID の入力に使える全家紋入りのフォントがあります。
+Kamon Font は、日本の家紋1,248点を収録した OpenType フォントです。パソコンにインストールできます。ウェブ用には、家紋の種類ごとに分けたフォントと、ID の入力に使える全家紋入りのフォントがあります。
 
 ## Install on your computer
 
@@ -112,9 +112,9 @@ pnpm dev          # http://127.0.0.1:9002
 pnpm test:demo    # Playwright on 9003
 ```
 
-When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.17.0 build has zero skips.
+When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.19.0 build has zero skips.
 
-元の家紋パッケージを更新したら、`pnpm assign:codepoints` で新しい家紋にコードポイントを割り当てます。変換できない家紋があれば、その理由を `skipped.json` に記録します。1.17.0 ではすべて変換できています。
+元の家紋パッケージを更新したら、`pnpm assign:codepoints` で新しい家紋にコードポイントを割り当てます。変換できない家紋があれば、その理由を `skipped.json` に記録します。1.19.0 ではすべて変換できています。
 
 ## The name
 
