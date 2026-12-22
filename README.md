@@ -39,7 +39,7 @@ Download **KamonCrests.otf** from the [demo](https://johnmorrisdotca.github.io/k
 
 Typing uses the standard OpenType `liga` feature. Use the exact lowercase ID, including hyphens, as one run of text. The full font has blank letter, digit and hyphen glyphs that let the shaper match the ID. For ordinary text, choose your text font again. Pasting a crest character works independently of the app's ligature setting.
 
-ID の入力には OpenType の標準合字 `liga` を使います。小文字で、ハイフンも含めて、ID を途中で区切らずにそのまま入力してください。文字を組み合わせて表示する処理で ID を認識できるよう、全家紋入りのフォントには、空白で表示される英字、数字、ハイフンの字形が入っています。通常の文章を入力するときは、元の本文用フォントに戻します。家紋の文字を貼り付ける方法は、アプリの合字の設定に関係なく使えます。
+ID の入力には OpenType の標準合字 `liga` を使います。小文字で、ハイフンも含めて、ID を途中で区切らずにそのまま入力してください。文字を組み合わせる処理が ID を読み取れるように、全家紋入りのフォントには、何も表示されない英字・数字・ハイフンの字形が入っています。通常の文章を入力するときは、元の本文用フォントに戻します。家紋の文字を貼り付ける方法は、アプリの合字の設定に関係なく使えます。
 
 ## Use on the web / ウェブで使う
 
@@ -111,7 +111,7 @@ Screen readers may skip the private-use character or pronounce it as an unfamili
 
 The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the text size. Each crest advances one em and keeps a 50-unit margin around the original square drawing. An ascender of 800 and a descender of −200 keep the drawing centered in the line box. The build expands strokes, combines overlaps, and converts SVG fills to closed nonzero outlines. The source for every shape is the pinned, published Kamon Crests package.
 
-1 em を1,000単位に分け、輪郭の座標を文字サイズの1,000分の1刻みで記録します。どの家紋も送り幅は1 em で、元の正方形の図柄の周りに50単位の余白があります。アセンダーを800、ディセンダーを−200に設定し、行ボックスの中央に図柄が来るようにしています。ビルドでは、線の太さを輪郭に変え、重なりをまとめ、SVG の塗りを非ゼロ巻き数規則で扱える閉じた輪郭に変換します。すべての図柄は、バージョンを固定した公開済みの Kamon Crests パッケージから取得しています。
+1 em を1,000単位に分け、輪郭の座標を文字サイズの1,000分の1刻みで記録します。どの家紋も送り幅は1 em で、元の正方形の図柄の周りに50単位の余白があります。アセンダーを800、ディセンダーを−200に設定し、行ボックスの中央に図柄が来るようにしています。ビルドでは、線を太さのある輪郭に変え、重なりをまとめ、SVG の塗りを非ゼロ巻き数規則で扱える閉じた輪郭に変換します。すべての図柄は、バージョンを固定した公開済みの Kamon Crests パッケージから取得しています。
 
 | File / ファイル | Approximate size / およそのサイズ |
 | --- | ---: |
@@ -128,7 +128,7 @@ The build prints exact byte counts.
 
 Use Node 24 or later and pnpm 10.34.10. `pnpm check` runs Biome, strict TypeScript, the build, Vitest with a coverage floor, and the packed-package check. Playwright checks the demo with axe and pixel comparisons with the source SVGs. Screenshot comparisons use the Linux browser image pinned in CI.
 
-Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` では、上に挙げたツールでコードの書式などを確認し、TypeScript の厳格な型チェックを行います。ビルド、カバレッジの下限を設けたテスト、配布用にまとめたパッケージの検証も行います。デモのブラウザーテストでは、上記のツールでアクセシビリティを検査し、元の SVG とピクセル単位で比較します。スクリーンショットの比較には、CI でバージョンを固定した Linux のブラウザーイメージを使います。
+Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` は、Biome によるコードの確認、TypeScript の厳格な型チェック、ビルド、カバレッジの下限を設けた Vitest のテスト、配布用パッケージの検証を実行します。デモは Playwright でテストします。axe でアクセシビリティを検査し、元の SVG とピクセル単位で比較します。スクリーンショットの比較には、CI でバージョンを固定した Linux のブラウザーイメージを使います。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -143,7 +143,7 @@ When updating the pinned crest package, run `pnpm assign:codepoints` and commit 
 
 To refresh the tag snapshot, run `pnpm import:crest-tags /path/to/kamon-crests` with a tagged Kamon Crests checkout whose catalogue data has been generated.
 
-タグの一覧を更新するには、タグをチェックアウトしてあり、家紋一覧のデータが生成済みの Kamon Crests の作業コピーを指定して、`pnpm import:crest-tags /path/to/kamon-crests` を実行します。
+タグの一覧を更新するには、タグのデータがあり、家紋一覧のデータも生成済みの Kamon Crests の作業コピーを指定して、`pnpm import:crest-tags /path/to/kamon-crests` を実行します。
 
 ## The name / 名前について
 
