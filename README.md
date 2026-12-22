@@ -2,33 +2,48 @@
 
 Kamon Font puts the 1,248 Japanese family crests from [Kamon Crests 1.20.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.20.0) in an installable OpenType font. The web package includes one small font per crest family and a full font for typing crest IDs.
 
-Kamon Font は、日本の家紋1,248点を収録した OpenType フォントです。パソコンにインストールできます。ウェブ用には、家紋の種類ごとに分けたフォントと、ID の入力に使える全家紋入りのフォントがあります。
+Kamon Font は、Kamon Crests 1.20.0 にある日本の家紋1,248点を、パソコンにインストールできる OpenType フォントに収録しています。ウェブ用パッケージには、家紋の種類ごとに分けた小さなフォントと、家紋の ID を入力するための全家紋入りのフォントがあります。
 
-## Install on your computer
+![Crest catalogue showing glyphs, names and IDs in the search results for aoi](https://raw.githubusercontent.com/johnmorrisdotca/kamon-font/e0f0edf/e2e/demo.spec.ts-snapshots/crest-grid-chromium-linux.png)
+
+## Guides / ガイド
+
+| Guide / ガイド | What it covers / 内容 |
+| --- | --- |
+| [Install on your computer / パソコンにインストール](#install-on-your-computer--パソコンにインストール) | Install the OTF and insert crests in desktop apps.<br>OTF をインストールし、パソコンのアプリで家紋を入力します。 |
+| [Use on the web / ウェブで使う](#use-on-the-web--ウェブで使う) | Load the CSS and display crest characters using codepoints.<br>CSS を読み込み、コードポイントを使って家紋の文字を表示します。 |
+| [Search by motif / 題材で探す](#search-by-motif--題材で探す) | Find crests by motif and count them by tag.<br>家紋を題材から探し、タグごとに数えます。 |
+| [Web ligatures / ウェブでの合字](#web-ligatures--ウェブでの合字) | Display crests by typing their IDs.<br>家紋の ID を入力して表示します。 |
+| [Accessibility / アクセシビリティ](#accessibility--アクセシビリティ) | Label meaningful crests and hide decorative copies from screen readers.<br>意味のある家紋には名前を付け、飾りとして添えた家紋はスクリーンリーダーから隠します。 |
+| [Development / 開発](#development--開発) | Build the font and refresh codepoint assignments.<br>フォントをビルドし、コードポイントの割り当てを更新します。 |
+
+## Install on your computer / パソコンにインストール
 
 Download **KamonCrests.otf** from the [demo](https://johnmorrisdotca.github.io/kamon-font/) or use `fonts/KamonCrests.otf` from the npm package. Select **Kamon Crests** in your app's font menu. Search the demo for a crest and copy its character to paste into the app.
 
 デモから **KamonCrests.otf** をダウンロードするか、npm パッケージ内の `fonts/KamonCrests.otf` を使います。アプリのフォント一覧で **Kamon Crests** を選びます。デモで家紋を探して文字をコピーし、アプリに貼り付けてください。
 
-| System / OS | Install / インストール |
+| System / システム | Install / インストール |
 | --- | --- |
-| macOS | Open the OTF in Font Book and choose **Install**. / OTF を Font Book で開いて「インストール」を選びます。 [Font Book guide](https://support.apple.com/guide/font-book/install-and-validate-fonts-fntbk1000/mac) |
-| Windows | Right-click the OTF and choose **Install**. Open the app again if it was running. / OTF を右クリックして「インストール」を選びます。アプリを開いていた場合は、開き直してください。 [Windows font guide](https://support.microsoft.com/en-us/windows/experience/personalization/manage-fonts-in-windows) |
-| Linux | Install the OTF with your desktop's font viewer, or put it in `~/.local/share/fonts/` and run `fc-cache -f`. / フォントビューアから OTF をインストールするか、`~/.local/share/fonts/` に置いて `fc-cache -f` を実行します。 |
+| macOS | Open the OTF in Font Book and choose **Install**. [Font Book guide](https://support.apple.com/guide/font-book/install-and-validate-fonts-fntbk1000/mac)<br>OTF を Font Book で開いて「インストール」を選びます。 |
+| Windows | Right-click the OTF and choose **Install**. Open the app again if it was running. [Windows font guide](https://support.microsoft.com/en-us/windows/experience/personalization/manage-fonts-in-windows)<br>OTF を右クリックして「インストール」を選びます。アプリを開いていた場合は、開き直してください。 |
+| Linux | Install the OTF with your desktop's font viewer, or put it in `~/.local/share/fonts/` and run `fc-cache -f`.<br>パソコンのフォントビューアーで OTF をインストールするか、`~/.local/share/fonts/` に置いて `fc-cache -f` を実行します。 |
 
 | App / アプリ | Use crests / 家紋の使い方 |
 | --- | --- |
-| TextEdit | In a rich-text document, select a text run, choose **Kamon Crests** and enable ligatures in the Fonts panel's Typography options. / リッチテキスト書類で文字列を選び、フォントを **Kamon Crests** にします。「フォント」パネルの「タイポグラフィ」で合字を有効にします。 [TextEdit formatting](https://support.apple.com/guide/textedit/format-with-fonts-and-styles-txte2be20f33/mac) |
-| Word | Use **Kamon Crests** for the selected text in desktop Word. For IDs, set **Font → Advanced → Ligatures** to **Standard Only** where available. / デスクトップ版 Word で文字列を選び、フォントを **Kamon Crests** にします。ID を使う場合は、設定がある版で「フォント」→「詳細設定」→「合字」を「標準のみ」にします。 [Word font guide](https://support.microsoft.com/en-us/word/add-a-font) |
-| Keynote | On Mac, select **Kamon Crests** for your text box. Paste the character from the demo or choose **Use All** under **Ligatures** in the font's advanced options to type IDs. / Mac 版では、テキストボックスのフォントを **Kamon Crests** にします。デモから家紋の文字を貼り付けるか、フォントの詳細設定で「合字」を「すべてを使用」にして ID を入力します。 [Keynote guide](https://support.apple.com/guide/keynote/adjust-character-spacing-tand7ac3366f/mac) |
-| Figma | Choose the locally installed font in the desktop app, or use Figma's font installer for the browser app. You can paste a character or enable standard ligatures in the text style. / デスクトップアプリではインストール済みのフォントを選びます。ブラウザー版では Figma のフォントインストーラーを使います。家紋の文字を貼り付けるか、テキストの設定で標準合字を有効にします。 [Figma OpenType guide](https://help.figma.com/hc/en-us/articles/4913951097367-Use-OpenType-features) |
-| Canva | If your account supports Brand Kit font uploads, upload the OTF to Brand Kit, choose it for the text box and paste the character from the demo. / ブランドキットにフォントを追加できるアカウントでは、OTF を追加して、テキストボックスでフォントを選びます。デモから家紋の文字を貼り付けてください。 [Canva font guide](https://www.canva.com/help/upload-fonts/) |
+| TextEdit | In a rich-text document, select a text run, choose **Kamon Crests** and enable ligatures in the Fonts panel's Typography options. [TextEdit formatting](https://support.apple.com/guide/textedit/format-with-fonts-and-styles-txte2be20f33/mac)<br>リッチテキスト書類で文字列を選び、フォントを **Kamon Crests** にします。「フォント」パネルの「タイポグラフィ」で合字を有効にします。 |
+| Word | Use **Kamon Crests** for the selected text in desktop Word. For IDs, set **Font → Advanced → Ligatures** to **Standard Only** where available. [Word font guide](https://support.microsoft.com/en-us/word/add-a-font)<br>デスクトップ版 Word で文字列を選び、フォントを **Kamon Crests** にします。ID を使う場合は、設定がある版で「フォント」→「詳細設定」→「合字」を「標準のみ」にします。 |
+| Keynote | On Mac, select **Kamon Crests** for your text box. Paste the character from the demo or choose **Use All** under **Ligatures** in the font's advanced options to type IDs. [Keynote guide](https://support.apple.com/guide/keynote/adjust-character-spacing-tand7ac3366f/mac)<br>Mac 版では、テキストボックスのフォントを **Kamon Crests** にします。デモから家紋の文字を貼り付けるか、フォントの詳細設定で「合字」を「すべてを使用」にして ID を入力します。 |
+| Figma | Choose the locally installed font in the desktop app, or use Figma's font installer for the browser app. You can paste a character or enable standard ligatures in the text style. [Figma OpenType guide](https://help.figma.com/hc/en-us/articles/4913951097367-Use-OpenType-features)<br>デスクトップアプリではインストール済みのフォントを選びます。ブラウザー版では Figma のフォントインストーラーを使います。家紋の文字を貼り付けるか、テキストスタイルで標準合字を有効にします。 |
+| Canva | If your account supports Brand Kit font uploads, upload the OTF to Brand Kit, choose it for the text box and paste the character from the demo. [Canva font guide](https://www.canva.com/help/upload-fonts/)<br>ブランドキットにフォントをアップロードできるアカウントでは、OTF をアップロードして、テキストボックスでフォントを選びます。デモから家紋の文字を貼り付けてください。 |
 
 Typing uses the standard OpenType `liga` feature. Use the exact lowercase ID, including hyphens, as one run of text. The full font has blank letter, digit and hyphen glyphs that let the shaper match the ID. For ordinary text, choose your text font again. Pasting a crest character works independently of the app's ligature setting.
 
-入力には OpenType の標準合字 `liga` を使います。小文字とハイフンを含め、ID をそのまま入力してください。合字に使う文字・数字・ハイフンは、単独では空白になります。通常の文章は別のフォントで入力します。家紋の文字を貼り付ける方法は、合字の設定に関係なく使えます。
+ID の入力には OpenType の標準合字 `liga` を使います。小文字で、ハイフンも含めて、ID を途中で区切らずにそのまま入力してください。文字を組み合わせる処理が ID を読み取れるように、全家紋入りのフォントには、何も表示されない英字・数字・ハイフンの字形が入っています。通常の文章を入力するときは、元の本文用フォントに戻します。家紋の文字を貼り付ける方法は、アプリの合字の設定に関係なく使えます。
 
-## Use on the web
+## Use on the web / ウェブで使う
+
+On the web, load the CSS and apply `Kamon Crests` only to crest characters.
 
 ウェブでは、CSS を読み込んで家紋の文字だけに `Kamon Crests` を指定します。
 
@@ -57,13 +72,13 @@ const { character, codepoint } = codepoints["mitsuba-aoi"];
 
 The CSS uses `unicode-range` to load only the crest families present on the page. The `/codepoints` export has `CrestId` and `CrestCodepoint` types and the `codepoints` object. The same data is in `/characters.json`. For a JSON map of IDs to numbers, use `/codepoints.json`. Assignments start at U+E000 in Unicode's Private Use Area and stay reserved even if a crest leaves the catalogue.
 
-読み込まれるのは、ページにある家紋のフォントだけです。`/codepoints` から TypeScript の型と、文字・コードポイントの一覧を利用できます。同じデータは `/characters.json` に、ID と番号の対応は `/codepoints.json` にあります。コードポイントは私用領域の U+E000 から順に割り当て、家紋が一覧から外れても再利用しません。
+CSS は `unicode-range` を使って、ページにある家紋の種類に対応するフォントだけを読み込みます。`/codepoints` からは、`CrestId` と `CrestCodepoint` の型、および `codepoints` オブジェクトを取り出せます。同じデータは `/characters.json` にもあります。ID と数値の対応を JSON で取得するには、`/codepoints.json` を使います。コードポイントは Unicode の私用領域の U+E000 から割り当て、家紋が一覧から外れても、その家紋のために確保しておきます。
 
 ### Search by motif / 題材で探す
 
 Search the demo for “bird”, “鳥” or “geometric shape” to find crests by motif. The tags and the search come from [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests), which uses the same crest IDs as this font. Install the version the font is built from, 1.20.0, to search from your own code:
 
-デモでは「鳥」や「図形」など、家紋の題材で検索できます。タグと検索機能は [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) のもので、家紋の ID はこのフォントと共通です。自分のコードで検索するには、フォントの元になっている 1.20.0 をインストールします。
+デモでは「bird」「鳥」「geometric shape」などの語で、家紋を題材から探せます。タグと検索機能は [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) のもので、家紋の ID はこのフォントと共通です。自分のコードで検索するには、フォントの元になっている 1.20.0 をインストールします。
 
 ```ts
 import { findCrests } from "@johnmorrisdotca/kamon-crests/search";
@@ -78,7 +93,9 @@ const birds = findCrests({ tag: "bird" }).map(({ id }) => codepoints[id as Crest
 
 ### Web ligatures / ウェブでの合字
 
-Load the full WOFF2 when you want typed IDs. Keep the ID in an uninterrupted text run and enable standard ligatures. / ID を入力して表示する場合は、全家紋入りの WOFF2 を読み込みます。ID は途中で要素を分けず、標準合字を有効にします。
+Load the full WOFF2 when you want typed IDs. Keep the ID in an uninterrupted text run and enable standard ligatures.
+
+ID を入力して家紋を表示する場合は、全家紋入りの WOFF2 を読み込みます。ID を途中で区切らず一続きの文字列にして、標準合字を有効にします。
 
 ```js
 import "@johnmorrisdotca/kamon-font/ligatures.css";
@@ -99,13 +116,13 @@ import "@johnmorrisdotca/kamon-font/ligatures.css";
 
 Screen readers may skip the private-use character or pronounce it as an unfamiliar character. Wrap a meaningful crest in `role="img"` with its name in `aria-label`. Use `aria-hidden="true"` for a purely decorative copy beside the same visible name.
 
-スクリーンリーダーは私用領域の文字を読み飛ばしたり、別の文字として読んだりすることがあります。家紋には `role="img"` を指定し、`aria-label` に名前を付けてください。同じ名前がすぐ横に書いてあり、家紋が飾りとして添えられているだけなら、`aria-hidden="true"` を使います。
+スクリーンリーダーは、私用領域の文字を読み飛ばしたり、なじみのない文字として読み上げたりすることがあります。家紋そのものに意味があるときは、`role="img"` を指定した要素で囲み、`aria-label` に家紋の名前を入れてください。同じ名前がすぐ横に書いてあり、家紋が飾りとして添えられているだけなら、`aria-hidden="true"` を使います。
 
 ## The font / フォントの仕様
 
 The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the text size. Each crest advances one em and keeps a 50-unit margin around the original square drawing. An ascender of 800 and a descender of −200 keep the drawing centered in the line box. The build expands strokes, combines overlaps, and converts SVG fills to closed nonzero outlines. The source for every shape is the pinned, published Kamon Crests package.
 
-1 em を1,000単位に分け、文字サイズの1,000分の1単位で輪郭を記録します。家紋の文字幅はどれも1 em で、元の正方形の図柄の周りに50単位の余白があります。線の太さや重なり、穴のある図柄も、フォントで使える閉じた輪郭に変換しています。
+1 em を1,000単位に分け、輪郭の座標を文字サイズの1,000分の1刻みで記録します。どの家紋も送り幅は1 em で、元の正方形の図柄の周りに50単位の余白があります。アセンダーを800、ディセンダーを−200に設定し、行ボックスの中央に図柄が来るようにしています。ビルドでは、線を太さのある輪郭に変え、重なりをまとめ、SVG の塗りを非ゼロ巻き数規則で扱える閉じた輪郭に変換します。すべての図柄は、バージョンを固定した公開済みの Kamon Crests パッケージから取得しています。
 
 | File / ファイル | Approximate size / およそのサイズ |
 | --- | ---: |
@@ -114,13 +131,15 @@ The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the t
 | Largest family WOFF2 / 最大の分割 WOFF2 | 43 KB |
 | Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 6.7 KB |
 
-The build prints exact byte counts. / ビルド時に正確なバイト数を表示します。
+The build prints exact byte counts.
+
+ビルド時に正確なバイト数を表示します。
 
 ## Development / 開発
 
 Use Node 24 or later and pnpm 10.34.10. `pnpm check` runs Biome, strict TypeScript, the build, Vitest with a coverage floor, and the packed-package check. Playwright checks the demo with axe and pixel comparisons with the source SVGs. Screenshot comparisons use the Linux browser image pinned in CI.
 
-Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` で書式、型、ビルド、テスト、配布パッケージを確認します。Playwright では、axe によるアクセシビリティや元の SVG との表示の一致を確認します。スクリーンショットの比較には、CI で指定した Linux のブラウザーイメージを使います。
+Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` は、Biome によるコードの確認、TypeScript の厳格な型チェック、ビルド、カバレッジの下限を設けた Vitest のテスト、配布用パッケージの検証を実行します。デモは Playwright でテストします。axe でアクセシビリティを検査し、元の SVG とピクセル単位で比較します。スクリーンショットの比較には、CI でバージョンを固定した Linux のブラウザーイメージを使います。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -131,11 +150,13 @@ pnpm test:demo    # Playwright on 9003
 
 When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.20.0 build has zero skips.
 
-元の家紋パッケージを更新したら、`pnpm assign:codepoints` で新しい家紋にコードポイントを割り当てます。変換できない家紋があれば、その理由を `skipped.json` に記録します。1.20.0 ではすべて変換できています。
+バージョンを固定した家紋パッケージを更新したら、`pnpm assign:codepoints` を実行し、新しい割り当てをコミットします。`skipped.json` には、変換できない家紋ごとにその理由が記録されます。1.20.0 のビルドでは、変換できなかった家紋はありません。
 
-## The name
+## The name / 名前について
 
-Kamon (家紋, かもん) means a Japanese family crest. / 家紋（かもん）は、家を表すしるしです。
+Kamon (家紋, かもん) means a Japanese family crest.
+
+家紋（かもん）は、日本で家を表すしるしです。
 
 ## The family / ファミリー
 
@@ -225,4 +246,4 @@ Kamon Font is one of forty-five packages, each made for the same site, each at
 
 MIT. The drawings come from Kamon Crests, which credits the 1892 crest book in the National Diet Library and its other sources. See [NOTICE.md](NOTICE.md).
 
-MIT ライセンスです。家紋の図柄には Kamon Crests を使っています。1892年の紋帳などの出典は [NOTICE.md](NOTICE.md) をご覧ください。
+MIT ライセンスです。図柄は Kamon Crests のもので、Kamon Crests では国立国会図書館にある1892年の紋帳などを出典として挙げています。[NOTICE.md](NOTICE.md) をご覧ください。
