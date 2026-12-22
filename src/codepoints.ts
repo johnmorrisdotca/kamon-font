@@ -1,7 +1,19 @@
 import data from "./codepoints.json" with { type: "json" };
 import type CodepointData from "./codepoints.json";
+import tagData from "./tags.json" with { type: "json" };
 
 export type CrestId = keyof typeof CodepointData;
+
+export interface CrestTag {
+  readonly id: string;
+  readonly en: string;
+  readonly ja: string;
+  readonly reading: string;
+  readonly parent?: string;
+  readonly search: { readonly en: readonly string[]; readonly ja: readonly string[] };
+}
+
+export const TAGS: readonly CrestTag[] = tagData;
 
 export interface CrestCodepoint {
   readonly character: string;
