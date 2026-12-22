@@ -114,6 +114,61 @@ test("each crest has closed nonzero contours within the em box", () => {
   }
 });
 
+function contourPoints(commands: readonly PathCommand[]): { onCurve: Point[]; boundary: [Point, Point][] }[] {
+  const contours: { onCurve: Point[]; boundary: [Point, Point][] }[] = [];
+  let onCurve: Point[] = [];
+  let boundary: [Point, Point][] = [];
+  let current: Point = [0, 0];
+  for (const command of commands) {
+    if (command.type === "Z") {
+      boundary.push([current, onCurve[0] ?? current]);
+      contours.push({ onCurve, boundary });
+      onCurve = [];
+      boundary = [];
+      continue;
+    }
+    const end: Point = [command.x, command.y];
+    if (command.type === "C") {
+      const from = current;
+      const at = (t: number): Point => {
+        const u = 1 - t;
+        const mix = (axis: 0 | 1, a: number, b: number) => u ** 3 * from[axis] + 3 * u * u * t * a + 3 * u * t * t * b + t ** 3 * end[axis];
+        return [mix(0, command.x1, command.x2), mix(1, command.y1, command.y2)];
+      };
+      for (let step = 0; step < 16; step++) boundary.push([at(step / 16), at((step + 1) / 16)]);
+    } else if (command.type === "L") boundary.push([current, end]);
+    onCurve.push(end);
+    current = end;
+  }
+  return contours;
+}
+
+function segmentDistance([x, y]: Point, [[ax, ay], [bx, by]]: [Point, Point]): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const along = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(x - ax - along * dx, y - ay - along * dy);
+}
+
+const area = (boundary: readonly [Point, Point][]) => Math.abs(boundary.reduce((sum, [a, b]) => sum + cross(a, b), 0)) / 2;
+
+// CoreText, so Safari and every Mac app, reads each contour's nesting from its on-curve points and fills a hole
+// whose points all touch the contour around it. The renderers on the other systems do not show this.
+test("every contour has an on-curve point clear of the other contours", () => {
+  for (const { id } of crests) {
+    const contours = contourPoints(desktop.charToGlyph(codepoints[id as CrestId].character).path.commands);
+    const touching = contours.filter(
+      ({ onCurve, boundary: own }, index) =>
+        // Slivers under 20 square units are left over from the union and too small to see either way.
+        area(own) >= 20 &&
+        !onCurve.some((point) =>
+          contours.every(({ boundary }, other) => other === index || boundary.every((segment) => segmentDistance(point, segment) > 1)),
+        ),
+    );
+    expect.soft(touching.length, id).toBe(0);
+  }
+}, 60_000);
+
 test("the real shaping engine resolves every crest ID to its encoded glyph", () => {
   const font = new ShapeFont(new Face(new Blob(bytes), 0));
   for (const { id } of crests) {

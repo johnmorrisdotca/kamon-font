@@ -1,8 +1,8 @@
 # Kamon Font 家紋フォント
 
-Kamon Font puts the 1,112 Japanese family crests from [Kamon Crests 1.17.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.17.0) in an installable OpenType font. The web package includes one small font per crest family and a full font for typing crest IDs.
+Kamon Font puts the 1,248 Japanese family crests from [Kamon Crests 1.20.0](https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests/v/1.20.0) in an installable OpenType font. The web package includes one small font per crest family and a full font for typing crest IDs.
 
-Kamon Font は、日本の家紋1,112点を収録した OpenType フォントです。パソコンにインストールできます。ウェブ用には、家紋の種類ごとに分けたフォントと、ID の入力に使える全家紋入りのフォントがあります。
+Kamon Font は、日本の家紋1,248点を収録した OpenType フォントです。パソコンにインストールできます。ウェブ用には、家紋の種類ごとに分けたフォントと、ID の入力に使える全家紋入りのフォントがあります。
 
 ## Install on your computer
 
@@ -98,10 +98,10 @@ The 1,000-unit em keeps outline coordinates on a grid of one-thousandth of the t
 
 | File / ファイル | Approximate size / およそのサイズ |
 | --- | ---: |
-| Desktop OTF / パソコン用 OTF | 1.40 MB |
-| Full WOFF2 / 全家紋入り WOFF2 | 0.73 MB |
-| Largest family WOFF2 / 最大の分割 WOFF2 | 38 KB |
-| Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 5.6 KB |
+| Desktop OTF / パソコン用 OTF | 1.67 MB |
+| Full WOFF2 / 全家紋入り WOFF2 | 0.89 MB |
+| Largest family WOFF2 / 最大の分割 WOFF2 | 43 KB |
+| Mean of 167 family WOFF2 files / 分割 WOFF2 167本の平均 | 6.7 KB |
 
 The build prints exact byte counts. / ビルド時に正確なバイト数を表示します。
 
@@ -118,9 +118,9 @@ pnpm dev          # http://127.0.0.1:9002
 pnpm test:demo    # Playwright on 9003
 ```
 
-When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.17.0 build has zero skips.
+When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.20.0 build has zero skips.
 
-元の家紋パッケージを更新したら、`pnpm assign:codepoints` で新しい家紋にコードポイントを割り当てます。変換できない家紋があれば、その理由を `skipped.json` に記録します。1.17.0 ではすべて変換できています。
+元の家紋パッケージを更新したら、`pnpm assign:codepoints` で新しい家紋にコードポイントを割り当てます。変換できない家紋があれば、その理由を `skipped.json` に記録します。1.20.0 ではすべて変換できています。
 
 To refresh the tag snapshot, run `pnpm import:crest-tags /path/to/kamon-crests` with a tagged Kamon Crests checkout whose catalogue data has been generated.
 
@@ -133,7 +133,7 @@ Kamon (家紋, かもん) means a Japanese family crest. / 家紋（かもん）
 ## The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
-Kamon Font is one of forty-four packages, each made for the same site, each at
+Kamon Font is one of forty-five packages, each made for the same site, each at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). The code of every one is MIT.
 
 **Games — board**
@@ -190,6 +190,7 @@ Kamon Font is one of forty-four packages, each made for the same site, each at
 - [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
 - [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computers, phones and consoles, drawn.
 - [Hata](https://github.com/johnmorrisdotca/hata) (旗), [demo](https://johnmorrisdotca.github.io/hata/): flags as SVG.
+- [Kinshu](https://github.com/johnmorrisdotca/kinshu) (金種), [demo](https://johnmorrisdotca.github.io/kinshu/): currencies, cash and exchange rates.
 - [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦), [demo](https://johnmorrisdotca.github.io/koyomi-calendars/): calendar icons and months as SVG.
 - [Kuni](https://github.com/johnmorrisdotca/kuni) (国), [demo](https://johnmorrisdotca.github.io/kuni/): countries and their regions.
 
@@ -210,7 +211,7 @@ Kamon Font is one of forty-four packages, each made for the same site, each at
 - [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ), [demo](https://spxis.github.io/rest-in-pieces/): seeded test data and REST APIs.
 
 
-**This package is Kamon Font.** The demos of all forty-four share one header and footer, so each links the rest.
+**This package is Kamon Font.** The demos of all forty-five share one header and footer, so each links the rest.
 <!-- family:end -->
 
 ## Licence / ライセンス

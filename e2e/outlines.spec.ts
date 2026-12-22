@@ -4,23 +4,21 @@ import { expect, test } from "@playwright/test";
 import { ASCENDER, DRAWING_SIZE, UNITS_PER_EM } from "../scripts/outlines.ts";
 import { type CrestId, codepoints } from "../src/codepoints.js";
 
-test("the web font agrees pixel by pixel with one SVG from every family and a sample of other crests", async ({ page }) => {
-  const ids = new Set<string>();
-  const families = new Set<string>();
-  for (const { family, id } of MANIFEST) {
-    if (families.has(family) || !(id in codepoints)) continue;
-    ids.add(id);
-    families.add(family);
-  }
-  for (const entry of MANIFEST.filter((_, index) => index % 41 === 0)) {
-    if (entry.id in codepoints) ids.add(entry.id);
-  }
-  // Closely spaced arcs in these crests previously lost openings in the outline union.
-  for (const id of ["kinoshita-guruma", "tomoe-shichiyo", "itakura-tomoe"]) {
-    if (id in codepoints) ids.add(id);
-  }
+// Hundreds of fine lines have far more edge than any other crest, so rounding points to the font grid moves more ink.
+const DENSE: Record<string, number> = {
+  "suji-iri-mitsu-domoe": 0.016,
+  "oikake-futatsu-kame": 0.012,
+  "kawari-kame-no-maru": 0.011,
+  "yotsu-wari-matsu": 0.01,
+  "hitotsu-ore-basho-no-maru": 0.0095,
+  "uesugi-zasa": 0.0095,
+};
+
+test("the web font agrees pixel by pixel with the SVG of every crest", async ({ page }) => {
+  test.setTimeout(900_000);
+  const ids = MANIFEST.map(({ id }) => id).filter((id) => id in codepoints);
   const samples = await Promise.all(
-    [...ids].map(async (id) => {
+    ids.map(async (id) => {
       const svg = await readFile(new URL(import.meta.resolve(`@johnmorrisdotca/kamon-crests/svg/${id}.svg`)), "utf8");
       return { id, svg, character: codepoints[id as CrestId].character };
     }),
@@ -78,13 +76,12 @@ test("the web font agrees pixel by pixel with one SVG from every family and a sa
     },
     { samples, drawingRatio: DRAWING_SIZE / UNITS_PER_EM, ascentRatio: ASCENDER / UNITS_PER_EM },
   );
-  const htmlLength = new Set(MANIFEST.filter(({ id }) => id in codepoints).map(({ family }) => family)).size;
-  expect(families.size).toBe(htmlLength);
+  expect(errors).toHaveLength(Object.keys(codepoints).length);
   const largestDifference = Math.max(...errors.map(({ slice, full }) => Math.max(slice, full)));
   console.log(`Largest mean alpha difference from the source SVG: ${(largestDifference * 100).toFixed(3)}%.`);
   for (const { id, slice, full, ligature } of errors) {
-    expect.soft(slice, `${id} sliced SVG difference`).toBeLessThan(0.009);
-    expect.soft(full, `${id} full SVG difference`).toBeLessThan(0.009);
+    expect.soft(slice, `${id} sliced SVG difference`).toBeLessThan(DENSE[id] ?? 0.009);
+    expect.soft(full, `${id} full SVG difference`).toBeLessThan(DENSE[id] ?? 0.009);
     expect.soft(ligature, `${id} ligature difference`).toBe(0);
   }
 });
