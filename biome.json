@@ -29,6 +29,6 @@
     }
   },
   "files": {
-    "includes": ["**", "!codepoints.json", "!src/codepoints.json", "!pnpm-lock.yaml"]
+    "includes": ["**", "!codepoints.json", "!src/codepoints.json", "!src/tags.json", "!scripts/crest-tags.json", "!pnpm-lock.yaml"]
   }
 }

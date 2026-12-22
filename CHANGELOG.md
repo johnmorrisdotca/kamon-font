@@ -1,5 +1,10 @@
 # Changelog / 変更履歴
 
+## [Unreleased]
+
+- Search the demo by motif in English and Japanese, and read tags and glyph counts from `/codepoints`.
+- デモを日英の題材名で検索できます。`/codepoints` からタグと家紋の数を取得できます。
+
 ## [0.1.0]
 
 - The first release includes all 1,112 Japanese family crests in Kamon Crests 1.17.0, as a desktop OTF, a full WOFF2 and 167 web font slices.

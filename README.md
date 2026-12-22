@@ -59,6 +59,12 @@ The CSS uses `unicode-range` to load only the crest families present on the page
 
 読み込まれるのは、ページにある家紋のフォントだけです。`/codepoints` から TypeScript の型と、文字・コードポイントの一覧を利用できます。同じデータは `/characters.json` に、ID と番号の対応は `/codepoints.json` にあります。コードポイントは私用領域の U+E000 から順に割り当て、家紋が一覧から外れても再利用しません。
 
+### Search by motif / 題材で探す
+
+Search the demo for “bird”, “鳥” or “geometric shape” to find crests by motif. The `/codepoints` export includes `TAGS` for English and Japanese names and readings, and each glyph has its tag IDs in `tags`. The same IDs are in `/characters.json`. Use `facets().tags` for glyph counts by tag, or pass a list of glyphs to `facets()` to count within that list.
+
+デモでは「鳥」や「図形」など、家紋の題材で検索できます。`/codepoints` の `TAGS` には、タグの日本語名、英語名、読みが入っています。家紋ごとのタグ ID は `tags` にあり、`/characters.json` でも確認できます。タグごとの家紋の数は `facets().tags` で確認できます。`facets()` に家紋の一覧を渡すと、その一覧の中で数えます。
+
 ### Web ligatures / ウェブでの合字
 
 Load the full WOFF2 when you want typed IDs. Keep the ID in an uninterrupted text run and enable standard ligatures. / ID を入力して表示する場合は、全家紋入りの WOFF2 を読み込みます。ID は途中で要素を分けず、標準合字を有効にします。
@@ -115,6 +121,8 @@ pnpm test:demo    # Playwright on 9003
 When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.17.0 build has zero skips.
 
 元の家紋パッケージを更新したら、`pnpm assign:codepoints` で新しい家紋にコードポイントを割り当てます。変換できない家紋があれば、その理由を `skipped.json` に記録します。1.17.0 ではすべて変換できています。
+
+To refresh the tag snapshot, run `pnpm import:crest-tags /path/to/kamon-crests` with a tagged Kamon Crests checkout whose catalogue data has been generated.
 
 ## The name
 

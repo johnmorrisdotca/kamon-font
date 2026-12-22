@@ -18,6 +18,15 @@ export const TAGS: readonly CrestTag[] = tagData;
 export interface CrestCodepoint {
   readonly character: string;
   readonly codepoint: number;
+  readonly tags: readonly string[];
 }
 
 export const codepoints: Readonly<Record<CrestId, CrestCodepoint>> = data;
+
+export function facets(records: readonly CrestCodepoint[] = Object.values(codepoints)): { tags: Record<string, number> } {
+  const counts = new Map<string, number>();
+  for (const { tags } of records) {
+    for (const tag of tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  return { tags: Object.fromEntries(counts) };
+}
