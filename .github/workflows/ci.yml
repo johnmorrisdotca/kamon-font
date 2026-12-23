@@ -41,7 +41,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Demo, screenshots, accessibility and comparison with the published SVGs
         env:
-          KAMON_TEST_PORT: "9003"
+          KAMON_TEST_PORT: "9301"
         run: pnpm test:demo
   package:
     runs-on: ${{ matrix.os }}

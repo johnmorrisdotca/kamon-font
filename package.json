@@ -87,7 +87,7 @@
     "build:fonts": "node scripts/build-fonts.ts",
     "build": "pnpm build:fonts && tsc -p tsconfig.build.json",
     "build:demo": "pnpm build && vite build",
-    "dev": "pnpm build && vite --host 127.0.0.1 --port 9002 --strictPort",
+    "dev": "pnpm build && vite --host 127.0.0.1 --port 9300 --strictPort",
     "lint": "biome check",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

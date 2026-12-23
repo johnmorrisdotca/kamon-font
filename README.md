@@ -144,8 +144,8 @@ Node 24 以降と pnpm 10.34.10 を使います。`pnpm check` は、Biome に�
 ```sh
 pnpm install --frozen-lockfile
 pnpm check
-pnpm dev          # http://127.0.0.1:9002
-pnpm test:demo    # Playwright on 9003
+pnpm dev          # http://127.0.0.1:9300
+pnpm test:demo    # Playwright on 9301
 ```
 
 When updating the pinned crest package, run `pnpm assign:codepoints` and commit the new assignments. `skipped.json` records the reason for any crest that cannot be converted. The 1.20.0 build has zero skips.
