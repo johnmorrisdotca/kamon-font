@@ -179,7 +179,7 @@ test("typed crests are saved from the demo as PNG, SVG and PDF, on dark paper an
 test("the crest shown large is saved at its size, in Japanese on a phone too", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "/?lang=ja&theme=dark");
-  const button = page.locator("#stage-save").getByRole("button", { name: "PDF で保存" });
+  const button = page.locator("#stage-save").getByRole("button", { name: "PDF を保存" });
   const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
   expect((await readFile((await download.path()) ?? "")).toString("latin1")).toContain("/MediaBox [0 0 168 168]");
   await expect(page.locator("#stage-save .save-status")).toHaveText("保存しました");

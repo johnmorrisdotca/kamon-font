@@ -12,7 +12,7 @@
 - リポジトリのトップページを新しくし、引用情報のファイルを加えました。
 - The demo now uses the Kamon Crests search, so it finds crests by motif in English and Japanese.
 - What you type or pick can be saved as PNG, SVG or PDF on the demo page.
-- デモのページで、入力した家紋や選んだ家紋を PNG・SVG・PDF で保存できます。
+- デモのページで、入力した家紋や選んだ家紋を PNG、SVG、PDF で保存できるようになりました。
 - デモの検索に Kamon Crests の検索機能を使うようになりました。家紋を図柄から、日本語と英語で探せます。
 - The README is in English and Japanese, with a table of its guides.
 - README を英語と日本語で書き、ガイドの一覧を加えました。
