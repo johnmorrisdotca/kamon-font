@@ -33,8 +33,8 @@ All glyph outlines are conversions of drawings © John Morris, used under the MI
 
 | What / もの | |
 | --- | --- |
-| [Demo / デモ](https://johnmorrisdotca.github.io/kamon-font/) | Search the crests, try one large and copy it.<br>家紋を探して、大きく表示し、コピーします。 |
-| [Builder / 並べるツール](https://johnmorrisdotca.github.io/kamon-font/builder.html) | A row of crests with your words, saved as SVG or PNG.<br>家紋を並べて言葉を添え、SVG か PNG で保存します。 |
+| [Demo / デモ](https://johnmorrisdotca.github.io/kamon-font/) | Search the crests, try one large, copy it and save it.<br>家紋を探して、大きく表示し、コピーや保存をします。 |
+| [Builder / 並べるツール](https://johnmorrisdotca.github.io/kamon-font/builder.html) | A row of crests with your words, saved as SVG, PNG or PDF.<br>家紋を並べて言葉を添え、SVG、PNG、PDF で保存します。 |
 | Desktop font / パソコン用フォント | `KamonCrests.otf`<br>OpenType のフォントファイルです。 |
 | Web fonts / ウェブ用フォント | One WOFF2 for each crest family, a full WOFF2 and their CSS.<br>種類ごとの WOFF2、全家紋入りの WOFF2 と、CSS です。 |
 | [Embed page / 埋め込みページ](https://johnmorrisdotca.github.io/kamon-font/embed.html) | Your choice inside an iframe.<br>選んだ家紋を iframe の中に表示します。 |

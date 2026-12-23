@@ -9,7 +9,9 @@ import "./builder.css";
 import { byId, type Crest, catalogue, findCrests } from "./catalogue.ts";
 import { type Choice, choiceQuery, crestCss, htmlSnippet, MOST_CRESTS, type NamedCrest, type Place, readChoice, START } from "./choice.ts";
 import { choiceRow, copy, element, readable } from "./controls.ts";
-import { drawSvg } from "./draw.ts";
+import { pictureOf } from "./draw.ts";
+import { type Picture, svgOf } from "./picture.ts";
+import { type Format, save } from "./save.ts";
 import { INKS, type Language, PAPERS, type Word, words } from "./words.ts";
 
 declare function familyLanguage(options: { id: string; words: typeof words; onChange: (value: Language) => void }): { lang: Language };
@@ -27,7 +29,8 @@ const next = element<HTMLButtonElement>("next");
 let state: Choice = readChoice(location.search, (id) => byId.has(id));
 let matches = catalogue;
 let page = 0;
-let svg = "";
+let picture: Picture | null = null;
+const saved = element("save-status");
 let drawing = 0;
 let lang = familyLanguage({
   id: "kamon-font",
@@ -35,6 +38,7 @@ let lang = familyLanguage({
   onChange(value) {
     lang = value;
     status.replaceChildren();
+    saved.textContent = "";
     render();
     renderAdd();
   },
@@ -48,6 +52,7 @@ const named = (): NamedCrest[] =>
 function set(change: Partial<Choice>): void {
   state = { ...state, ...change };
   status.replaceChildren();
+  saved.textContent = "";
   render();
   const address = new URL(location.href);
   const kept = new URLSearchParams(choiceQuery(state));
@@ -100,7 +105,7 @@ function render(): void {
         ? say("builderFull").replace("{most}", String(MOST_CRESTS))
         : "";
   element<HTMLAnchorElement>("open-embed").href = `embed.html?${choiceQuery(state)}`;
-  for (const id of ["save-svg", "save-png", "copy-character", "copy-css", "copy-html"])
+  for (const id of ["save-svg", "save-png", "save-pdf", "copy-character", "copy-css", "copy-html"])
     element<HTMLButtonElement>(id).disabled = state.crests.length === 0;
   element<HTMLButtonElement>("clear").disabled = state.crests.length === 0;
   element<HTMLButtonElement>("reset").disabled = choiceQuery(state) === choiceQuery(START);
@@ -111,10 +116,11 @@ async function draw(): Promise<void> {
   const turn = ++drawing;
   loading.textContent = say("loading");
   try {
-    const made = await drawSvg(state, named(), chosen());
+    const made = await pictureOf(state, named(), chosen());
     if (turn !== drawing) return;
-    svg = made;
-    element("preview").innerHTML = made;
+    picture = made;
+    element("preview").innerHTML = svgOf(made);
+    element("preview").classList.toggle("checks", state.paper === "");
     loading.textContent = "";
   } catch {
     if (turn === drawing) loading.textContent = say("loadFailed");
@@ -191,25 +197,18 @@ next.addEventListener("click", () => {
   search.focus();
 });
 
-function save(blob: Blob, name: string): void {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 0);
+for (const format of ["svg", "png", "pdf"] satisfies Format[]) {
+  element(`save-${format}`).addEventListener("click", async () => {
+    if (!picture) return;
+    saved.textContent = "";
+    try {
+      const done = await save(format, picture, state.crests.slice(0, 3));
+      saved.textContent = !done ? say("tooBig") : format === "pdf" && picture.words ? say("savedNoWords") : say("saved");
+    } catch {
+      saved.textContent = say("saveFailed");
+    }
+  });
 }
-const fileName = () => `kamon-${state.crests.slice(0, 3).join("-") || "crest"}`;
-element("save-svg").addEventListener("click", () => save(new Blob([svg], { type: "image/svg+xml" }), `${fileName()}.svg`));
-element("save-png").addEventListener("click", async () => {
-  const image = new Image();
-  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  await image.decode();
-  const canvas = document.createElement("canvas");
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
-  canvas.getContext("2d")?.drawImage(image, 0, 0);
-  canvas.toBlob((blob) => blob && save(blob, `${fileName()}.png`), "image/png");
-});
 for (const [id, make, label] of [
   [
     "copy-character",

@@ -95,7 +95,7 @@ h2 {
   inline-size: 1em;
   white-space: nowrap;
   font:
-    3.5rem / 1.1 "Kamon Crests Names",
+    3.5rem / 1 "Kamon Crests Names",
     sans-serif;
   font-variant-ligatures: common-ligatures;
 }
@@ -338,4 +338,28 @@ h2 {
     max-width: 100%;
     font-size: min(224px, 70vw);
   }
+}
+
+.checks,
+.type-result.checks {
+  background: repeating-conic-gradient(#d8d5ca 0 25%, #fffdf5 0 50%) 0 0 / 16px 16px;
+}
+
+.save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.save-status {
+  flex-basis: 100%;
+  min-height: 2.8em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: end;
+  overflow-wrap: anywhere;
 }

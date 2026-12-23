@@ -124,3 +124,71 @@ test("a saved outline fills the same pixels as the font's glyph", async ({ page 
   });
   expect(difference).toBeLessThan(0.009);
 });
+
+async function saved(page: Page, region: string, format: "PNG" | "SVG" | "PDF"): Promise<{ name: string; data: Buffer }> {
+  const button = page.getByRole("region", { name: region }).getByRole("button", { name: `Save ${format}` });
+  const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
+  return { name: download.suggestedFilename(), data: await readFile((await download.path()) ?? "") };
+}
+
+/** The share of a PNG's pixels that are not transparent, and its size. */
+const inked = (page: Page, data: Buffer) =>
+  page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${base64}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext("2d");
+    context?.drawImage(image, 0, 0);
+    const pixels = context?.getImageData(0, 0, image.width, image.height).data ?? new Uint8ClampedArray();
+    let count = 0;
+    for (let index = 3; index < pixels.length; index += 4) if (pixels[index]) count++;
+    return { width: image.width, height: image.height, share: count / (image.width * image.height) };
+  }, data.toString("base64"));
+
+test("typed crests are saved from the demo as PNG, SVG and PDF, on dark paper and on none", async ({ page }) => {
+  await open(page, "/?lang=en&theme=light");
+  const tester = page.getByRole("region", { name: "Type a crest name" });
+  await expect(tester.getByRole("button", { name: "Save PDF" })).toBeDisabled();
+  await tester.getByRole("textbox").fill("mitsuba-aoi kikyo nothing");
+
+  const svg = await saved(page, "Type a crest name", "SVG");
+  expect(svg.name).toBe("kamon-font-regular-mitsuba-aoi-kikyo.svg");
+  expect(svg.data.toString().match(/<path /g)).toHaveLength(2);
+  expect(svg.data.toString()).toContain('fill="#fffdf5"');
+  await expect(tester.locator(".save-status")).toContainText("left out: nothing");
+
+  await tester.getByRole("button", { name: "Dark" }).click();
+  expect((await saved(page, "Type a crest name", "SVG")).data.toString()).toContain('fill="#101d29"');
+
+  await tester.getByRole("button", { name: "None" }).click();
+  const png = await inked(page, (await saved(page, "Type a crest name", "PNG")).data);
+  expect(png.height).toBeGreaterThanOrEqual(112);
+  expect(png.share).toBeGreaterThan(0.05);
+  expect(png.share).toBeLessThan(0.95);
+
+  const pdf = (await saved(page, "Type a crest name", "PDF")).data.toString("latin1");
+  expect(pdf.startsWith("%PDF-1.4")).toBe(true);
+  expect(pdf.match(/\nf Q/g)).toHaveLength(2);
+  expect(pdf).not.toContain(" re f");
+  expect(pdf).toMatch(/\/MediaBox \[0 0 [\d.]+ 42\]/);
+});
+
+test("the crest shown large is saved at its size, in Japanese on a phone too", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "/?lang=ja&theme=dark");
+  const button = page.locator("#stage-save").getByRole("button", { name: "PDF で保存" });
+  const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
+  expect((await readFile((await download.path()) ?? "")).toString("latin1")).toContain("/MediaBox [0 0 168 168]");
+  await expect(page.locator("#stage-save .save-status")).toHaveText("保存しました");
+});
+
+test("the builder saves a PDF and says that typed words are not in it", async ({ page }) => {
+  await open(page, "/builder.html?lang=en&theme=light&crests=mitsuba-aoi,kikyo&text=Yamada");
+  await expect(page.locator("#preview svg path")).toHaveCount(2);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Save PDF" }).click()]);
+  expect((await readFile((await download.path()) ?? "")).toString("latin1").match(/\nf Q/g)).toHaveLength(2);
+  await expect(page.locator("#save-status")).toContainText("not your words");
+});

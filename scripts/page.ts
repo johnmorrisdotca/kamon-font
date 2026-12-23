@@ -22,12 +22,12 @@ export const PAGES = {
     en: {
       name: "Kamon Font",
       what: "Builder for a row of crests",
-      description: "Set one crest or a row of crests with your own words, and save it as SVG or PNG.",
+      description: "Set one crest or a row of crests with your own words, and save it as SVG, PNG or PDF.",
     },
     ja: {
       name: "Kamon Font 家紋フォント",
       what: "家紋を並べるツール",
-      description: "家紋を一つ、またはいくつか並べ、言葉を添えて SVG や PNG で保存できます。",
+      description: "家紋を一つ、またはいくつか並べ、言葉を添えて SVG、PNG、PDF で保存できます。",
     },
   },
 };

@@ -14,6 +14,7 @@ export default defineConfig({
         "demo/catalogue.ts",
         "demo/crests.ts",
         "demo/choice.ts",
+        "demo/picture.ts",
       ],
       reporter: ["text"],
       thresholds: { statements: 86, branches: 83, functions: 86, lines: 92 },

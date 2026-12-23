@@ -21,6 +21,13 @@
           </figure>
           <div class="stage-controls">
             <p class="stage-chosen"><strong id="stage-name"></strong><br /><code id="stage-id"></code></p>
+            <div class="save-row" id="stage-save">
+              <span class="fam-label" data-say="saveLabel">Save</span>
+              <button type="button" class="fam-button" data-format="png" data-say-label="savePng" disabled>PNG</button>
+              <button type="button" class="fam-button" data-format="svg" data-say-label="saveSvg" disabled>SVG</button>
+              <button type="button" class="fam-button" data-format="pdf" data-say-label="savePdf" disabled>PDF</button>
+              <p class="save-status" role="status"></p>
+            </div>
             <label class="fam-row range"><span class="fam-label" data-say="size">Size</span><input type="range" id="stage-size" min="48" max="320" step="4" value="224" /><output id="stage-size-out"></output></label>
             <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
             <div class="fam-row"><span class="fam-label" data-say="ink">Crest colour</span><div class="fam-seg" id="stage-ink" role="group" data-say-label="ink"></div></div>
@@ -66,7 +73,20 @@
         <section class="tester" aria-labelledby="tester-title">
           <h2 id="tester-title" data-say="testerTitle">Type a crest name</h2>
           <label for="names" data-say="testerLabel">Crest IDs, separated by spaces</label>
+          <div class="save-row" id="tester-save">
+            <span class="fam-label" data-say="saveLabel">Save</span>
+            <button type="button" class="fam-button" data-format="png" data-say-label="savePng" disabled>PNG</button>
+            <button type="button" class="fam-button" data-format="svg" data-say-label="saveSvg" disabled>SVG</button>
+            <button type="button" class="fam-button" data-format="pdf" data-say-label="savePdf" disabled>PDF</button>
+            <p class="save-status" role="status"></p>
+          </div>
           <input id="names" type="text" placeholder="mitsuba-aoi" spellcheck="false" autocomplete="off" maxlength="480" />
+          <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+          <div class="fam-row"><span class="fam-label" data-say="paper">Background</span><div class="fam-seg" id="tester-paper" role="group" data-say-label="paper">
+            <button type="button" data-value="fffdf5" data-say="paperLight" aria-pressed="true">Light</button>
+            <button type="button" data-value="101d29" data-say="paperDark" aria-pressed="false">Dark</button>
+            <button type="button" data-value="" data-say="paperNone" aria-pressed="false">None</button>
+          </div></div>
           <div id="type-result" class="type-result" aria-live="polite">
             <p data-say="previewPlaceholder">Crests appear here as you type.</p>
           </div>
@@ -97,8 +117,8 @@
         </div>
         <h3 data-say="comes">What comes with it</h3>
         <dl class="comes">
-          <div><dt><a href="./" data-say="pageDemo">Demo</a></dt><dd data-say="comesDemo">Search every crest, try it large and copy it.</dd></div>
-          <div><dt><a href="builder.html" data-say="pageBuilder">Builder</a></dt><dd data-say="comesBuilder">A row of crests with your own words, saved as SVG or PNG.</dd></div>
+          <div><dt><a href="./" data-say="pageDemo">Demo</a></dt><dd data-say="comesDemo">Search every crest, try it large, copy it and save it as PNG, SVG or PDF.</dd></div>
+          <div><dt><a href="builder.html" data-say="pageBuilder">Builder</a></dt><dd data-say="comesBuilder">A row of crests with your own words, saved as SVG, PNG or PDF.</dd></div>
           <div><dt><a href="#downloads" data-say="downloadTitle">Download the font</a></dt><dd data-say="comesDownloads">The OTF for your computer, and web fonts with their CSS.</dd></div>
           <div><dt><a href="embed.html" data-say="pageEmbed">Embed page</a></dt><dd data-say="comesEmbed">A page that draws your choice inside an iframe.</dd></div>
           <div><dt><a href="docs/" data-say="pageDocs">Docs</a></dt><dd data-say="comesDocs">Guides in English and Japanese.</dd></div>

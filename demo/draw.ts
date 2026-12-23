@@ -1,5 +1,6 @@
-// The builder's picture: an SVG of the font's own outlines, fetched one crest family at a time.
-import { type Choice, escapeHtml, layout, type NamedCrest, TEXT_FONT, TEXT_SHARE } from "./choice.ts";
+// The font's own outlines, fetched one crest family at a time, and the builder's picture made from them.
+import { type Choice, layout, type NamedCrest, TEXT_FONT, TEXT_SHARE } from "./choice.ts";
+import type { Picture } from "./picture.ts";
 
 const families = new Map<string, Promise<Record<string, string>>>();
 
@@ -23,27 +24,20 @@ function textWidth(text: string, size: number): number {
   return context.measureText(text).width;
 }
 
-export async function drawSvg(
+export async function pictureOf(
   choice: Choice,
   named: readonly NamedCrest[],
   crests: readonly { id: string; family: string }[],
-): Promise<string> {
+): Promise<Picture> {
   const paths = await Promise.all(crests.map(async ({ id, family }) => (await outlines(family))[id] ?? ""));
   const place = layout(choice, textWidth(choice.text, Math.round(choice.size * TEXT_SHARE)));
-  const ink = choice.ink ? `#${choice.ink}` : "#000000";
-  const label = [...named.map((crest) => crest.label), choice.text].filter(Boolean).join(", ");
-  const scale = choice.size / 1000;
-  return [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${place.width}" height="${place.height}" viewBox="0 0 ${place.width} ${place.height}" role="img" aria-label="${escapeHtml(label)}">`,
-    choice.paper ? `<rect width="100%" height="100%" fill="#${choice.paper}"/>` : "",
-    `<g fill="${ink}">`,
-    ...paths.map((path, index) => {
-      const at = place.crests[index] ?? { x: 0, y: 0 };
-      return `<path transform="translate(${at.x} ${at.y}) scale(${scale})" d="${path}"/>`;
-    }),
-    place.text
-      ? `<text x="${place.text.x}" y="${place.text.y}" font-family="${escapeHtml(TEXT_FONT)}" font-size="${place.text.size}">${escapeHtml(choice.text)}</text>`
-      : "",
-    "</g></svg>",
-  ].join("");
+  return {
+    width: place.width,
+    height: place.height,
+    paper: choice.paper,
+    ink: choice.ink || (choice.paper ? "000000" : "14110f"),
+    title: [...named.map((crest) => crest.label), choice.text].filter(Boolean).join(", "),
+    glyphs: paths.map((path, index) => ({ path, ...(place.crests[index] ?? { x: 0, y: 0 }), size: choice.size })),
+    ...(place.text ? { words: { text: choice.text, ...place.text } } : {}),
+  };
 }

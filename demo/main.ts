@@ -11,6 +11,9 @@ import "./style.css";
 import { type CopyMode, type Crest, catalogue, copyText, byId as crestsById, findCrests } from "./catalogue.ts";
 import { type Choice, choiceQuery, embedCode, type NamedCrest, START } from "./choice.ts";
 import { choiceRow, copy, element, readable } from "./controls.ts";
+import { outlines, pictureOf } from "./draw.ts";
+import type { Picture } from "./picture.ts";
+import { type Format, save } from "./save.ts";
 import { type Counts, filledWords, INKS, type Language, PAPERS, SITE, type Word } from "./words.ts";
 
 declare function familyLanguage(options: { id: string; words: ReturnType<typeof filledWords>; onChange: (value: Language) => void }): {
@@ -58,6 +61,7 @@ let lang = familyLanguage({
     renderStage();
     renderPanel();
     linkDocs();
+    for (const note of document.querySelectorAll(".save-status")) note.textContent = "";
   },
 }).lang;
 
@@ -84,8 +88,9 @@ function renderStage(): void {
   stage.textContent = chosen.character;
   stage.setAttribute("aria-label", chosen.name[lang]);
   stage.style.fontSize = `${stageSize.value}px`;
-  stage.style.color = ink ? `#${ink}` : "";
+  stage.style.color = ink ? `#${ink}` : paper ? "" : "#14110f";
   element("stage-box").style.background = paper ? `#${paper}` : "";
+  element("stage-box").classList.toggle("checks", paper === "");
   element("stage-name").textContent = chosen.name[lang];
   element("stage-id").textContent = `${chosen.id} · U+${chosen.codepoint.toString(16).toUpperCase()}`;
   element("stage-size-out").textContent = `${stageSize.value} px`;
@@ -218,28 +223,111 @@ function card(crest: Crest): HTMLLIElement {
   return item;
 }
 
+let testerPaper = "fffdf5";
+const testerInk = () => (testerPaper === "101d29" ? "ffffff" : "14110f");
+const testerCrests = () => [...preview.querySelectorAll<HTMLElement>(".crest-ligature")];
+
 function renderPreview(): void {
   const tokens = names.value.trim().split(/\s+/).filter(Boolean);
+  preview.style.background = testerPaper ? `#${testerPaper}` : "";
+  preview.style.color = `#${testerInk()}`;
+  preview.classList.toggle("checks", testerPaper === "");
   if (tokens.length === 0) {
     const note = document.createElement("p");
     note.textContent = say("previewPlaceholder");
     preview.replaceChildren(note);
-    return;
+  } else {
+    preview.replaceChildren(
+      ...tokens.map((id) => {
+        const crest = crestsById.get(id);
+        const token = document.createElement("span");
+        token.textContent = id;
+        if (crest) {
+          token.className = "crest-ligature";
+          token.setAttribute("role", "img");
+          token.setAttribute("aria-label", crest.name[lang]);
+        }
+        return token;
+      }),
+    );
   }
-  preview.replaceChildren(
-    ...tokens.map((id) => {
-      const crest = crestsById.get(id);
-      const token = document.createElement("span");
-      token.textContent = id;
-      if (crest) {
-        token.className = "crest-ligature";
-        token.setAttribute("role", "img");
-        token.setAttribute("aria-label", crest.name[lang]);
-      }
-      return token;
-    }),
-  );
+  enable("tester-save", testerCrests().length > 0);
+  const missing = tokens.filter((id) => !crestsById.has(id));
+  status("tester-save").textContent = missing.length ? say("leftOut").replace("{names}", missing.join(", ")) : "";
 }
+
+const status = (row: string) => element(row).querySelector(".save-status") as HTMLElement;
+function enable(row: string, on: boolean): void {
+  for (const button of element(row).querySelectorAll("button")) button.disabled = !on;
+}
+
+// The stage's one crest, at the size and colours on the screen.
+async function stagePicture(): Promise<[Picture, string[]]> {
+  const crest = chosen;
+  const value = { ...choice(), size: Math.round(Number.parseFloat(getComputedStyle(stage).fontSize)) };
+  return [await pictureOf(value, named(value), [crest]), [crest.id]];
+}
+
+// The typed crests, each where the box has set it.
+async function testerPicture(): Promise<[Picture, string[]]> {
+  const set = testerCrests().flatMap((token) => {
+    const crest = crestsById.get(token.textContent ?? "");
+    return crest ? [{ crest, box: token.getBoundingClientRect() }] : [];
+  });
+  const left = Math.min(...set.map(({ box }) => box.left));
+  const top = Math.min(...set.map(({ box }) => box.top));
+  const paper = testerPaper;
+  const ink = testerInk();
+  const glyphs = await Promise.all(
+    set.map(async ({ crest, box }) => ({
+      path: (await outlines(crest.family))[crest.id] ?? "",
+      x: box.left - left,
+      y: box.top - top,
+      size: box.height,
+    })),
+  );
+  const picture = {
+    width: Math.ceil(Math.max(...set.map(({ box }) => box.right)) - left),
+    height: Math.ceil(Math.max(...set.map(({ box }) => box.bottom)) - top),
+    paper,
+    ink,
+    title: set.map(({ crest }) => crest.name[lang]).join(", "),
+    glyphs,
+  };
+  return [picture, set.map(({ crest }) => crest.id)];
+}
+
+for (const [row, make] of [
+  ["stage-save", stagePicture],
+  ["tester-save", testerPicture],
+] as const) {
+  element(row).addEventListener("click", async (event) => {
+    const format = (event.target as Element).closest("button")?.dataset.format as Format | undefined;
+    if (!format) return;
+    const note = status(row);
+    const left =
+      row === "tester-save"
+        ? names.value
+            .trim()
+            .split(/\s+/)
+            .filter((id) => id && !crestsById.has(id))
+        : [];
+    note.textContent = "";
+    try {
+      const [picture, words] = await make();
+      const done = await save(format, picture, words);
+      const out = left.length ? ` · ${say("leftOut").replace("{names}", left.join(", "))}` : "";
+      note.textContent = done ? `${say("saved")}${out}` : say("tooBig");
+    } catch {
+      note.textContent = say("saveFailed");
+    }
+  });
+}
+choiceRow(element("tester-paper"), (value) => {
+  testerPaper = value;
+  renderPreview();
+});
+enable("stage-save", true);
 
 search.addEventListener("input", () => {
   matches = findCrests(search.value);
