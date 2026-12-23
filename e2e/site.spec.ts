@@ -28,6 +28,7 @@ for (const width of WIDTHS) {
           await expect(page.locator("html")).toHaveAttribute("lang", lang);
           if (name === "builder") await expect(page.locator("#preview svg path")).toHaveCount(2);
           expect(await page.evaluate(() => document.documentElement.scrollWidth), `${name} ${lang}`).toBeLessThanOrEqual(width);
+          await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.then(() => undefined))));
           const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
           expect(violations, `${name} ${lang} ${theme}`).toEqual([]);
         }
