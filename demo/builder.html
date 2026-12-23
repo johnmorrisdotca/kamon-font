@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <!--family:header--><!--frame:header-->
+
+      <section class="builder" aria-labelledby="builder-title">
+        <h2 id="builder-title" class="fam-sr" data-say="pageBuilder">Builder</h2>
+        <div class="fam-panels preview-panel">
+          <h3 data-say="preview">Preview</h3>
+          <div class="preview-box" id="preview" data-testid="preview"></div>
+          <p class="fam-fine" id="load-status" role="status"></p>
+          <div class="fam-actions">
+            <button type="button" class="fam-button" data-primary="true" id="save-svg" data-say="saveSvg">Save SVG</button>
+            <button type="button" class="fam-button" id="save-png" data-say="savePng">Save PNG</button>
+            <button type="button" class="fam-button" id="copy-character" data-say="copyCharacter">Copy characters</button>
+            <button type="button" class="fam-button" id="copy-css" data-say="copyCss">Copy CSS</button>
+            <button type="button" class="fam-button" id="copy-html" data-say="copyHtml">Copy HTML</button>
+            <a class="fam-button" id="open-embed" href="embed.html" data-say="pageEmbed">Embed page</a>
+          </div>
+          <p class="copy-status" id="builder-status" role="status"></p>
+          <p class="fam-fine" data-say="builderNote">The crests are saved as outlines. Your words stay as text and use a font on the device that opens the file.</p>
+        </div>
+
+        <div class="fam-panels">
+          <h3 data-say="builderCrests">Crests in the row</h3>
+          <ul class="row-list" id="row" data-testid="row"></ul>
+          <p class="fam-fine" id="row-note" role="status"></p>
+          <div class="fam-row">
+            <label class="fam-label" for="text" data-say="builderText">Words beside the crests</label>
+            <input type="text" class="fam-field" id="text" maxlength="120" autocomplete="off" placeholder="山田家" />
+          </div>
+          <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+          <div class="fam-row"><span class="fam-label" data-say="builderPlace">Words go</span><div class="fam-seg" id="place" role="group" data-say-label="builderPlace">
+            <button type="button" data-value="left" data-say="placeLeft">Left</button>
+            <button type="button" data-value="right" data-say="placeRight">Right</button>
+            <button type="button" data-value="below" data-say="placeBelow">Below</button>
+          </div></div>
+          <label class="fam-row range"><span class="fam-label" data-say="size">Size</span><input type="range" id="size" min="16" max="512" step="4" /><output id="size-out"></output></label>
+          <label class="fam-row range"><span class="fam-label" data-say="gap">Spacing</span><input type="range" id="gap" min="0" max="100" step="2" /><output id="gap-out"></output></label>
+          <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+          <div class="fam-row"><span class="fam-label" data-say="ink">Crest colour</span><div class="fam-seg" id="ink" role="group" data-say-label="ink"></div><label class="other"><span data-say="custom">Other</span> <input type="color" id="ink-other" /></label></div>
+          <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+          <div class="fam-row"><span class="fam-label" data-say="paper">Background</span><div class="fam-seg" id="paper" role="group" data-say-label="paper"></div><label class="other"><span data-say="custom">Other</span> <input type="color" id="paper-other" /></label></div>
+          <div class="fam-actions">
+            <button type="button" class="fam-button" id="clear" data-say="builderClear">Clear</button>
+            <button type="button" class="fam-button" id="reset" data-say="reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="fam-panels add-panel">
+          <h3 data-say="builderAdd">Add a crest</h3>
+          <div class="fam-row">
+            <input type="search" class="fam-field" id="add-search" autocomplete="off" data-say-label="searchLabel" data-say-placeholder="searchPlaceholder" />
+            <span class="fam-muted" id="add-count" role="status"></span>
+          </div>
+          <ul class="add-grid" id="add-grid"></ul>
+          <nav class="pagination" id="add-pages" data-say-label="paginationLabel">
+            <button class="fam-button" id="previous" type="button" data-say="previous">Previous</button>
+            <span id="page-number"></span>
+            <button class="fam-button" id="next" type="button" data-say="next">Next</button>
+          </nav>
+        </div>
+      </section>
+
+      <!--frame:credits-->
+      <!--family:unreviewed-->
+      <!--family:footer-->
+    </main>
+    <!--family:script-->
+    <script type="module" src="./builder.ts"></script>
+  </body>
+</html>

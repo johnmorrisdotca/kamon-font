@@ -1,9 +1,42 @@
+// Every word the pages say, in English and Japanese. The build writes the English into the pages; the language picker switches them.
+// {count}, {families} and {version} are filled from the data at build time and in the page.
+
+export const REPO = "https://github.com/johnmorrisdotca/kamon-font";
+export const SITE = "https://johnmorrisdotca.github.io/kamon-font/";
+export const CRESTS_DEMO = "https://johnmorrisdotca.github.io/kamon-crests/";
+export const CRESTS_REPO = "https://github.com/johnmorrisdotca/kamon-crests";
+export const BOOK = "https://dl.ndl.go.jp/pid/780550";
+
 export const words = {
   en: {
     pitch: "Japanese family crests as a font for desktop and web.",
     name: "Kamon means family crest.",
     nameLink: "The name",
     foot: "Crest shapes from Kamon Crests.",
+    pageDemo: "Demo",
+    pageBuilder: "Builder",
+    pageEmbed: "Embed page",
+    pageDocs: "Docs",
+    pageCrests: "Kamon Crests",
+    stageTitle: "Try a crest",
+    stageLede: "Choose a crest in the catalogue below, then set its size and colours.",
+    downloadOtf: "Download the font (OTF)",
+    downloadWeb: "Download web fonts (ZIP)",
+    size: "Size",
+    ink: "Crest colour",
+    paper: "Background",
+    inkAuto: "Text",
+    inkSumi: "Black",
+    inkNavy: "Navy",
+    inkRed: "Red",
+    inkGold: "Gold",
+    inkWhite: "White",
+    paperNone: "None",
+    paperCream: "Cream",
+    paperWhite: "White",
+    paperNavy: "Navy",
+    reset: "Reset",
+    openBuilder: "Set it in the builder",
     testerTitle: "Type a crest name",
     testerLabel: "Crest IDs, separated by spaces",
     previewPlaceholder: "Crests appear here as you type.",
@@ -11,6 +44,8 @@ export const words = {
     downloadText: "Install the OTF on your computer, or use the WOFF2 on a website.",
     otfLabel: "Desktop · OTF",
     woffLabel: "Web · WOFF2",
+    zipLabel: "Web fonts and CSS · ZIP",
+    codepointsLabel: "Codepoints · JSON",
     guide: "Installation and usage",
     catalogueTitle: "Crest catalogue",
     searchLabel: "Search crests",
@@ -25,12 +60,80 @@ export const words = {
     paginationLabel: "Catalogue pages",
     previous: "Previous",
     next: "Next",
+    about: "About Kamon Font",
+    aboutWhat:
+      "Kamon Font holds {count} Japanese family crests from {families} crest families in one font. A kamon is the mark of a house, worn on formal clothes and carved on gravestones.",
+    aboutShapes: "All glyph outlines are conversions of drawings © John Morris, used under the MIT licence from Kamon Crests {version}.",
+    aboutBook:
+      "Kamon Crests includes drawings based on traditional geometric constructions and uses the public-domain Iroha-wake shinsen monchō (伊呂波分新撰紋帳), edited by Inoue Katsugorō, published by Kunshidō in Tokyo in 1892, in the National Diet Library Digital Collections.",
+    aboutNotice:
+      "The source of each drawing, including the few whose proportions were read from present-day pictures, is in the Kamon Crests notices.",
+    linkNotice: "Kamon Crests notices",
+    linkBook: "The 1892 book",
+    linkCrests: "Kamon Crests: the drawings as SVG",
+    comes: "What comes with it",
+    comesDemo: "Search every crest, try it large and copy it.",
+    comesBuilder: "A row of crests with your own words, saved as SVG or PNG.",
+    comesDownloads: "The OTF for your computer, and web fonts with their CSS.",
+    comesEmbed: "A page that draws your choice inside an iframe.",
+    comesDocs: "Guides in English and Japanese.",
+    comesNpm: "The npm package, from the first release.",
+    comesCrests: "The same crests as drawings, with their construction.",
+    embedLede: "Your choice as code. npm and the CDN work from the first release.",
+    embedPick: "Crest",
+    embedNote: "The embed page is for a site that cannot run script.",
+    builderCrests: "Crests in the row",
+    builderAdd: "Add a crest",
+    builderEmpty: "Add a crest from the list.",
+    builderRemove: "Remove",
+    builderClear: "Clear",
+    builderFull: "The row holds {most} crests.",
+    builderText: "Words beside the crests",
+    builderPlace: "Words go",
+    placeRight: "Right",
+    placeBelow: "Below",
+    placeLeft: "Left",
+    gap: "Spacing",
+    custom: "Other",
+    preview: "Preview",
+    saveSvg: "Save SVG",
+    savePng: "Save PNG",
+    copyCharacter: "Copy characters",
+    copyCss: "Copy CSS",
+    copyHtml: "Copy HTML",
+    builderNote: "The crests are saved as outlines. Your words stay as text and use a font on the device that opens the file.",
+    loading: "Loading the outlines…",
+    loadFailed: "Could not load the outlines. Reload the page.",
   },
   ja: {
     pitch: "日本の家紋をパソコンやウェブサイトで使えるフォントです。",
     name: "家紋は、家を表すしるしです。",
     nameLink: "名前について",
     foot: "家紋の図柄は Kamon Crests を使っています。",
+    pageDemo: "デモ",
+    pageBuilder: "ビルダー",
+    pageEmbed: "埋め込みページ",
+    pageDocs: "ドキュメント",
+    pageCrests: "Kamon Crests",
+    stageTitle: "家紋を試す",
+    stageLede: "下の一覧から家紋を選んで、大きさと色を決めます。",
+    downloadOtf: "フォントをダウンロード（OTF）",
+    downloadWeb: "ウェブ用フォントをダウンロード（ZIP）",
+    size: "大きさ",
+    ink: "家紋の色",
+    paper: "背景の色",
+    inkAuto: "文字色",
+    inkSumi: "黒",
+    inkNavy: "紺",
+    inkRed: "赤",
+    inkGold: "金",
+    inkWhite: "白",
+    paperNone: "なし",
+    paperCream: "クリーム",
+    paperWhite: "白",
+    paperNavy: "紺",
+    reset: "元に戻す",
+    openBuilder: "ビルダーで組む",
     testerTitle: "家紋の名前を入力",
     testerLabel: "家紋の ID（スペース区切り）",
     previewPlaceholder: "入力した家紋がここに表示されます。",
@@ -38,6 +141,8 @@ export const words = {
     downloadText: "パソコンには OTF をインストールし、ウェブサイトには WOFF2 を使えます。",
     otfLabel: "パソコン用 · OTF",
     woffLabel: "ウェブ用 · WOFF2",
+    zipLabel: "ウェブ用フォントと CSS · ZIP",
+    codepointsLabel: "コードポイント表 · JSON",
     guide: "インストールと使い方",
     catalogueTitle: "家紋一覧",
     searchLabel: "家紋を探す",
@@ -52,7 +157,79 @@ export const words = {
     paginationLabel: "一覧のページ",
     previous: "前へ",
     next: "次へ",
+    about: "Kamon Font について",
+    aboutWhat:
+      "Kamon Font は、{families}種類に分かれた日本の家紋{count}点を一つのフォントにまとめたものです。家紋は家を表すしるしで、礼服や墓石に使われます。",
+    aboutShapes: "家紋の輪郭はすべて、John Morris が著作権を持つ Kamon Crests {version} の図柄を、MIT ライセンスのもとで変換したものです。",
+    aboutBook:
+      "Kamon Crests は、伝統的な割付から作図した家紋のほか、著作権の保護期間が満了した『伊呂波分新撰紋帳』（井上勝五郎編、東京・薫志堂、明治25年、国立国会図書館デジタルコレクション）をもとにした図柄を収録しています。",
+    aboutNotice:
+      "図柄ごとの出典は Kamon Crests の出典一覧にあります。いまの画像から比率だけを読み取った少数の図柄も、そこに書いてあります。",
+    linkNotice: "Kamon Crests の出典一覧",
+    linkBook: "明治25年の紋帳",
+    linkCrests: "Kamon Crests：SVG の図柄",
+    comes: "ついてくるもの",
+    comesDemo: "すべての家紋を探して、大きく表示し、コピーできます。",
+    comesBuilder: "家紋を並べて言葉を添え、SVG か PNG で保存します。",
+    comesDownloads: "パソコン用の OTF と、CSS つきのウェブ用フォントです。",
+    comesEmbed: "選んだ内容を iframe の中に表示するページです。",
+    comesDocs: "英語と日本語のガイドです。",
+    comesNpm: "npm パッケージは最初のリリースから使えます。",
+    comesCrests: "同じ家紋の図柄と、作図の手順です。",
+    embedLede: "選んだ内容をコードにします。npm と CDN は最初のリリースから使えます。",
+    embedPick: "家紋",
+    embedNote: "埋め込みページは、スクリプトを動かせないサイト向けです。",
+    builderCrests: "並べる家紋",
+    builderAdd: "家紋を足す",
+    builderEmpty: "一覧から家紋を足してください。",
+    builderRemove: "外す",
+    builderClear: "すべて外す",
+    builderFull: "並べられる家紋は{most}点までです。",
+    builderText: "横に添える言葉",
+    builderPlace: "言葉の位置",
+    placeRight: "右",
+    placeBelow: "下",
+    placeLeft: "左",
+    gap: "間隔",
+    custom: "ほかの色",
+    preview: "仕上がり",
+    saveSvg: "SVG で保存",
+    savePng: "PNG で保存",
+    copyCharacter: "文字をコピー",
+    copyCss: "CSS をコピー",
+    copyHtml: "HTML をコピー",
+    builderNote: "家紋は輪郭の図形として保存します。言葉は文字のまま保存し、ファイルを開く機器のフォントで表示します。",
+    loading: "輪郭を読み込んでいます…",
+    loadFailed: "輪郭を読み込めませんでした。ページを読み込み直してください。",
   },
 };
 
 export type Language = keyof typeof words;
+
+export interface Counts {
+  count: number;
+  families: number;
+  version: string;
+}
+
+/** The words with the counts filled in, which come from the data and are never typed by hand. */
+export function filledWords({ count, families, version }: Counts): typeof words {
+  const values: Record<string, string> = { count: count.toLocaleString("en-CA"), families: String(families), version };
+  return JSON.parse(JSON.stringify(words).replace(/\{(count|families|version)\}/g, (_, key: string) => values[key] ?? ""));
+}
+export type Word = keyof typeof words.en;
+
+export const INKS = [
+  ["", "inkAuto"],
+  ["14110f", "inkSumi"],
+  ["101d29", "inkNavy"],
+  ["b3261e", "inkRed"],
+  ["8a6a12", "inkGold"],
+  ["ffffff", "inkWhite"],
+] as const;
+export const PAPERS = [
+  ["", "paperNone"],
+  ["fffdf5", "paperCream"],
+  ["ffffff", "paperWhite"],
+  ["101d29", "paperNavy"],
+] as const;
