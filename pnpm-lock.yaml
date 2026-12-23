@@ -15,11 +15,11 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/kamon-crests':
-        specifier: 1.20.0
-        version: 1.20.0
+        specifier: 1.25.0
+        version: 1.25.0
       '@johnmorrisdotca/kazoku-ui':
-        specifier: 1.9.0
-        version: 1.9.0(typescript@7.0.2)
+        specifier: 1.10.1
+        version: 1.10.1(typescript@7.0.2)
       '@playwright/test':
         specifier: 1.65.2
         version: 1.65.2
@@ -158,12 +158,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/kamon-crests@1.20.0':
-    resolution: {integrity: sha512-72gGtTmnLOcB83E26DEnv8Cb9NKizQHm7omGWRMGCcfNMy6zIgXEmyytk9u/Y6BCO+6Czef5PSHRYoCwWJdtMQ==}
+  '@johnmorrisdotca/kamon-crests@1.25.0':
+    resolution: {integrity: sha512-Y7FBW9a5pBL7Bb6ZawR+bPQ7spd7vvG2EXiqZ9lrTcXaOH0vA2OHHJyzx9AgnT5vSGbKt+Qs6vJ4v9hgmb+D6A==}
     engines: {node: '>=24'}
 
-  '@johnmorrisdotca/kazoku-ui@1.9.0':
-    resolution: {integrity: sha512-Q8Ee066wvrc521uUKaQZO2li/I1c2Ql0kr2t3NvzL++9F26bqrHuojvlgBlGNGFiInHy6thgyW9WRzAlUL+qNA==}
+  '@johnmorrisdotca/kazoku-ui@1.10.1':
+    resolution: {integrity: sha512-MRfI0C+yYnCuIdk37Dv3VEa5wabVXyi922Ngg7YpzwSbi+Hy6cJXMhoO4w3/ifq/WXF2V2lm0kWmcyedxGdmpw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -931,9 +931,9 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.10':
     optional: true
 
-  '@johnmorrisdotca/kamon-crests@1.20.0': {}
+  '@johnmorrisdotca/kamon-crests@1.25.0': {}
 
-  '@johnmorrisdotca/kazoku-ui@1.9.0(typescript@7.0.2)':
+  '@johnmorrisdotca/kazoku-ui@1.10.1(typescript@7.0.2)':
     optionalDependencies:
       typescript: 7.0.2
 
