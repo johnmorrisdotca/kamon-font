@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- The demo has the family's page frame, a large view of any crest in any size and colour, green download buttons for the OTF and the web fonts (ZIP), an About section and "Put it in your page".
+- New pages: a builder that saves a row of crests with words as SVG or PNG, and an embed page for an iframe.
+- A documentation site with guides in English and Japanese, and tested examples for a script tag, ES modules, TypeScript, React, Vue, Svelte, Angular, Vite, webpack and an iframe.
+- A new front page for the repository, with a citation file.
+- デモをファミリー共通のページの形にしました。家紋を好きな大きさと色で大きく表示でき、OTF とウェブ用フォント（ZIP）の緑のダウンロードボタン、説明、「自分のページに入れる」があります。
+- 家紋を並べて言葉を添え、SVG か PNG で保存するビルダーと、iframe 用の埋め込みページを加えました。
+- 英語と日本語のガイドがあるドキュメントサイトと、script タグ、ES モジュール、TypeScript、React、Vue、Svelte、Angular、Vite、webpack、iframe の確認済みの例を加えました。
+- リポジトリの説明ページを新しくし、引用の情報を加えました。
 - The demo now uses the Kamon Crests search, so it finds crests by motif in English and Japanese.
 - デモの検索に Kamon Crests の検索機能を使うようになりました。家紋の題材を日本語と英語で検索できます。
 - The README is in English and Japanese, with a table of its guides.
