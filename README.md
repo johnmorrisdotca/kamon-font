@@ -122,7 +122,7 @@ In a desktop app, install `KamonCrests.otf` and choose **Kamon Crests** in the f
 
 <a name="the-name"></a>
 
-## The name / 名前の由来
+## The name / 名前について
 
 Kamon (家紋, かもん) means a Japanese family crest.
 

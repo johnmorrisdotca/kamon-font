@@ -108,7 +108,7 @@ export const words = {
   ja: {
     pitch: "日本の家紋をパソコンやウェブサイトで使えるフォントです。",
     name: "家紋は、家を表すしるしです。",
-    nameLink: "名前の由来",
+    nameLink: "名前について",
     foot: "家紋の図柄は Kamon Crests を使っています。",
     pageDemo: "デモ",
     pageBuilder: "並べるツール",
