@@ -7,11 +7,11 @@
 - A documentation site with guides in English and Japanese, and tested examples for a script tag, ES modules, TypeScript, React, Vue, Svelte, Angular, Vite, webpack and an iframe.
 - A new front page for the repository, with a citation file.
 - デモをファミリー共通のページの形にしました。家紋を好きな大きさと色で大きく表示でき、OTF とウェブ用フォント（ZIP）の緑のダウンロードボタン、説明、「自分のページに入れる」があります。
-- 家紋を並べて言葉を添え、SVG か PNG で保存するビルダーと、iframe 用の埋め込みページを加えました。
-- 英語と日本語のガイドがあるドキュメントサイトと、script タグ、ES モジュール、TypeScript、React、Vue、Svelte、Angular、Vite、webpack、iframe の確認済みの例を加えました。
-- リポジトリの説明ページを新しくし、引用の情報を加えました。
+- 家紋を並べて言葉を添え、SVG か PNG で保存できる「並べるツール」と、iframe 用の埋め込みページを加えました。
+- 英語と日本語のガイドがあるドキュメントサイトと、script タグ、ES モジュール、TypeScript、React、Vue、Svelte、Angular、Vite、webpack、iframe のテスト済みの例を加えました。
+- リポジトリのトップページを新しくし、引用情報のファイルを加えました。
 - The demo now uses the Kamon Crests search, so it finds crests by motif in English and Japanese.
-- デモの検索に Kamon Crests の検索機能を使うようになりました。家紋の題材を日本語と英語で検索できます。
+- デモの検索に Kamon Crests の検索機能を使うようになりました。家紋を図柄から、日本語と英語で探せます。
 - The README is in English and Japanese, with a table of its guides.
 - README を英語と日本語で書き、ガイドの一覧を加えました。
 

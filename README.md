@@ -15,7 +15,7 @@
 
 <p align="center"><a href="https://johnmorrisdotca.github.io/kamon-font/"><strong>Open the demo →</strong></a> · <a href="https://johnmorrisdotca.github.io/kamon-font/builder.html">Builder</a> · <a href="https://johnmorrisdotca.github.io/kamon-font/embed.html">Embed page</a> · <a href="https://johnmorrisdotca.github.io/kamon-font/docs/">Docs</a></p>
 
-<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/kamon-font/?lang=ja"><strong>デモを開く →</strong></a> · <a href="https://johnmorrisdotca.github.io/kamon-font/builder.html?lang=ja">ビルダー</a> · <a href="https://johnmorrisdotca.github.io/kamon-font/embed.html?lang=ja">埋め込みページ</a> · <a href="https://johnmorrisdotca.github.io/kamon-font/docs/ja/">ドキュメント</a></p>
+<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/kamon-font/?lang=ja"><strong>デモを開く →</strong></a> · <a href="https://johnmorrisdotca.github.io/kamon-font/builder.html?lang=ja">並べるツール</a> · <a href="https://johnmorrisdotca.github.io/kamon-font/embed.html?lang=ja">埋め込みページ</a> · <a href="https://johnmorrisdotca.github.io/kamon-font/docs/ja/">ドキュメント</a></p>
 
 <p align="center"><img src="docs/images/demo-desk.png" alt="The demo on a desk: one crest shown large with its size and colour choices, above the crest catalogue." width="640"> <img src="docs/images/demo-phone.png" alt="The demo on a phone, in Japanese." width="190"></p>
 
@@ -23,18 +23,18 @@
 
 A kamon is the mark of a Japanese house, worn on formal clothes and carved on gravestones. Kamon Font puts the crests of [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) into one OpenType font, with a small web font for each crest family. Each crest is a character, and you can also type its name.
 
-家紋は日本の家を表すしるしで、礼服や墓石に使われます。Kamon Font は、[Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) の家紋を一つの OpenType フォントにまとめたもので、家紋の種類ごとの小さなウェブフォントもあります。家紋は一つずつ文字になっていて、名前を入力して表示することもできます。
+家紋は日本の家を表すしるしで、礼服に付けたり、墓石に彫ったりします。Kamon Font は、[Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) の家紋を一つの OpenType フォントにまとめたもので、家紋の種類ごとの小さなウェブフォントもあります。家紋は一つずつ文字になっていて、名前を入力して表示することもできます。
 
 All glyph outlines are conversions of drawings © John Morris, used under the MIT licence. The drawings include traditional geometric constructions and drawings that use a public-domain crest book of 1892 in the National Diet Library. See [NOTICE.md](NOTICE.md).
 
 家紋の輪郭はすべて、John Morris が著作権を持つ図柄を、MIT ライセンスのもとで変換したものです。図柄には、伝統的な割付から作図したものと、国立国会図書館にある明治25年の紋帳（著作権の保護期間が満了）をもとにしたものがあります。[NOTICE.md](NOTICE.md) をご覧ください。
 
-## What comes with it / ついてくるもの
+## What comes with it / 用意しているもの
 
 | What / もの | |
 | --- | --- |
 | [Demo / デモ](https://johnmorrisdotca.github.io/kamon-font/) | Search the crests, try one large and copy it.<br>家紋を探して、大きく表示し、コピーします。 |
-| [Builder / ビルダー](https://johnmorrisdotca.github.io/kamon-font/builder.html) | A row of crests with your words, saved as SVG or PNG.<br>家紋を並べて言葉を添え、SVG か PNG で保存します。 |
+| [Builder / 並べるツール](https://johnmorrisdotca.github.io/kamon-font/builder.html) | A row of crests with your words, saved as SVG or PNG.<br>家紋を並べて言葉を添え、SVG か PNG で保存します。 |
 | Desktop font / パソコン用フォント | `KamonCrests.otf`<br>OpenType のフォントファイルです。 |
 | Web fonts / ウェブ用フォント | One WOFF2 for each crest family, a full WOFF2 and their CSS.<br>種類ごとの WOFF2、全家紋入りの WOFF2 と、CSS です。 |
 | [Embed page / 埋め込みページ](https://johnmorrisdotca.github.io/kamon-font/embed.html) | Your choice inside an iframe.<br>選んだ家紋を iframe の中に表示します。 |
@@ -49,7 +49,7 @@ Open the [demo](https://johnmorrisdotca.github.io/kamon-font/), choose a crest a
 
 npm and the jsDelivr CDN work from the first release. After that, this page needs no build step.
 
-npm と jsDelivr の CDN は、最初のリリースから使えます。リリース後は、次のページはビルドなしで動きます。
+npm と jsDelivr の CDN は、最初のリリースから使えます。リリース後は、次の HTML がビルドなしで動きます。
 
 ```html
 <!doctype html>
@@ -97,10 +97,10 @@ In a desktop app, install `KamonCrests.otf` and choose **Kamon Crests** in the f
 
 | Guide / ガイド | What it covers / 内容 |
 | --- | --- |
-| [Getting started / はじめに](docs/guides/getting-started.md) · [日本語](docs/guides/ja/getting-started.md) | Put a crest on a page or type one.<br>ページに家紋を表示し、アプリで入力します。 |
+| [Getting started / はじめに](docs/guides/getting-started.md) · [日本語](docs/guides/ja/getting-started.md) | Put a crest on a page or type one.<br>ページに家紋を表示するか、アプリで入力します。 |
 | [Install on a computer / パソコンにインストール](docs/guides/install-on-a-computer.md) · [日本語](docs/guides/ja/install-on-a-computer.md) | The OTF on macOS, Windows, Linux and in apps.<br>macOS、Windows、Linux と各アプリで OTF を使います。 |
 | [Use on the web / ウェブで使う](docs/guides/use-on-the-web.md) · [日本語](docs/guides/ja/use-on-the-web.md) | CSS, modules, codepoints and TypeScript.<br>CSS、モジュール、コードポイント、TypeScript。 |
-| [Search by motif / 題材で探す](docs/guides/search-by-motif.md) · [日本語](docs/guides/ja/search-by-motif.md) | Find crests by what they show.<br>描かれているものから家紋を探します。 |
+| [Search by motif / 図柄で探す](docs/guides/search-by-motif.md) · [日本語](docs/guides/ja/search-by-motif.md) | Find crests by what they show.<br>描かれているものから家紋を探します。 |
 | [Ligatures / 合字](docs/guides/ligatures.md) · [日本語](docs/guides/ja/ligatures.md) | Type a crest’s name to draw it.<br>家紋の名前を入力して表示します。 |
 | [Accessibility / アクセシビリティ](docs/guides/accessibility.md) · [日本語](docs/guides/ja/accessibility.md) | Names for screen readers.<br>スクリーンリーダー向けの名前の付け方。 |
 | [Frameworks / フレームワーク](docs/guides/frameworks.md) · [日本語](docs/guides/ja/frameworks.md) | React, Vue, Svelte and Angular.<br>React、Vue、Svelte、Angular。 |
@@ -114,7 +114,7 @@ In a desktop app, install `KamonCrests.otf` and choose **Kamon Crests** in the f
 ## Who it is for / こんな方に
 
 - **Designers and print shops:** crests you can type, scale and colour in a desktop app, or save as SVG outlines.
-  <br>**デザイナーや印刷に関わる方へ**。アプリで家紋を入力し、大きさや色を変えられます。SVG の輪郭としても保存できます。
+  <br>**デザイナーや印刷に関わる方へ**。パソコンのアプリで家紋を入力し、大きさや色を変えられます。SVG の輪郭としても保存できます。
 - **Web developers:** a stylesheet and a character, loading only the crest families on the page.
   <br>**ウェブ開発者へ**。スタイルシートと文字だけで使えます。読み込むのは、ページにある種類のフォントだけです。
 - **Families, teachers and students:** find your crest or learn what it shows, in English or Japanese.
@@ -122,7 +122,7 @@ In a desktop app, install `KamonCrests.otf` and choose **Kamon Crests** in the f
 
 <a name="the-name"></a>
 
-## The name / 名前について
+## The name / 名前の由来
 
 Kamon (家紋, かもん) means a Japanese family crest.
 
@@ -132,7 +132,7 @@ Kamon (家紋, かもん) means a Japanese family crest.
 
 MIT. The drawings come from Kamon Crests, which credits the 1892 crest book in the National Diet Library and its other sources. See [NOTICE.md](NOTICE.md) and [how to cite](CITATION.cff).
 
-MIT ライセンスです。図柄は Kamon Crests のもので、Kamon Crests では国立国会図書館にある明治25年の紋帳などを出典として挙げています。[NOTICE.md](NOTICE.md) と[引用の情報](CITATION.cff)をご覧ください。
+MIT ライセンスです。図柄は Kamon Crests のもので、Kamon Crests では国立国会図書館にある明治25年の紋帳などを出典として挙げています。[NOTICE.md](NOTICE.md) と[引用のしかた](CITATION.cff)をご覧ください。
 
 ## The family / ファミリー
 

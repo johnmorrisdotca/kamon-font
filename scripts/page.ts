@@ -26,8 +26,8 @@ export const PAGES = {
     },
     ja: {
       name: "Kamon Font 家紋フォント",
-      what: "家紋を並べるビルダー",
-      description: "家紋を一つ、または並べて言葉を添え、SVG や PNG で保存できます。",
+      what: "家紋を並べるツール",
+      description: "家紋を一つ、またはいくつか並べ、言葉を添えて SVG や PNG で保存できます。",
     },
   },
 };

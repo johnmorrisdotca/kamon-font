@@ -83,7 +83,7 @@ mount(KamonCrest, { target: document.getElementById("app"), props: { id: "mitsub
 
 ## Angular
 
-全体のスタイルで、スタイルシートを読み込みます。
+グローバルスタイルで、スタイルシートを読み込みます。
 
 ```css
 @import "@johnmorrisdotca/kamon-font/index.css";

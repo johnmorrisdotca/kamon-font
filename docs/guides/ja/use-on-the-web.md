@@ -9,7 +9,7 @@ npm と CDN は、最初のリリースから使えます。
 
 ## script タグで使う
 
-このページにビルドは要りません。CSS とコードポイント表を jsDelivr から読み込みます。
+次の HTML は、ビルドなしで動きます。CSS とコードポイント表を jsDelivr から読み込みます。
 
 ```html
 <!doctype html>
@@ -27,7 +27,7 @@ npm と CDN は、最初のリリースから使えます。
 </script>
 ```
 
-## 自分のサーバーから配信する
+## 自分のサーバーから配る
 
 パッケージの `fonts` フォルダーをページの隣に置くか、[デモ](https://johnmorrisdotca.github.io/kamon-font/)のウェブ用フォントの ZIP を展開します。`fonts/index.css` には家紋の種類ごとの小さなフォントがあり、`unicode-range` によって、ブラウザーはページにある種類だけを読み込みます。`&#xE000;` は `mitsuba-aoi` です。
 
