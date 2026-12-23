@@ -2,6 +2,9 @@
   --intro-room: auto;
   --intro-room-wide: auto;
   --muted: #686c65;
+  --control: oklab(from var(--surface) calc(max(l, min(0.992, l + clamp(0, (l - 0.9) * 9, 0.02))) + clamp(0, (0.5 - l) * 9, 0.045)) a b);
+  --tray: oklab(from var(--page) calc(l - clamp(0, (l - 0.5) * 9, 0.055) + clamp(0, (0.5 - l) * 9, 0.07)) a b);
+  --raise: oklab(from var(--surface) calc(max(l, min(0.992, l + clamp(0, (l - 0.9) * 9, 0.02))) + clamp(0, (0.5 - l) * 9, 0.14)) a b);
 }
 
 .intro-grid {
@@ -30,6 +33,7 @@ h2 {
   margin: 0;
 }
 
+.tester,
 .downloads,
 .catalogue {
   background: var(--surface);
@@ -77,8 +81,9 @@ h2 {
   overflow: auto;
   overflow-wrap: anywhere;
   padding: 6px 10px;
+  border: 1px solid var(--rule);
   border-radius: 8px;
-  background: var(--felt-deep);
+  background: var(--page);
 }
 
 .type-result p {
