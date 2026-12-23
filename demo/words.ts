@@ -110,7 +110,8 @@ export const words = {
     copyCharacter: "Copy characters",
     copyCss: "Copy CSS",
     copyHtml: "Copy HTML",
-    builderNote: "The crests are saved as outlines. In SVG, your words stay as text and use a font on the device that opens the file. The PDF does not include them.",
+    builderNote:
+      "The crests are saved as outlines. In SVG, your words stay as text and use a font on the device that opens the file. The PDF does not include them.",
     loading: "Loading the outlines…",
     loadFailed: "Could not load the outlines. Reload the page.",
   },
@@ -216,7 +217,8 @@ export const words = {
     copyCharacter: "文字をコピー",
     copyCss: "CSS をコピー",
     copyHtml: "HTML をコピー",
-    builderNote: "家紋は輪郭の図形として保存します。SVG では言葉は文字のまま保存し、ファイルを開く機器のフォントで表示します。PDF に言葉は入りません。",
+    builderNote:
+      "家紋は輪郭の図形として保存します。SVG では言葉は文字のまま保存し、ファイルを開く機器のフォントで表示します。PDF に言葉は入りません。",
     loading: "輪郭を読み込んでいます…",
     loadFailed: "輪郭を読み込めませんでした。ページを読み込み直してください。",
   },
