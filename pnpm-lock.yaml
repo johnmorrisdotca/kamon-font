@@ -30,8 +30,8 @@ importers:
         specifier: 1.20.0
         version: 1.20.0
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.14.0
-        version: 1.14.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@7.0.2)
+        specifier: ^1.14.1
+        version: 1.14.1(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@7.0.2)
       '@playwright/test':
         specifier: 1.65.2
         version: 1.65.2
@@ -407,8 +407,8 @@ packages:
     resolution: {integrity: sha512-72gGtTmnLOcB83E26DEnv8Cb9NKizQHm7omGWRMGCcfNMy6zIgXEmyytk9u/Y6BCO+6Czef5PSHRYoCwWJdtMQ==}
     engines: {node: '>=24'}
 
-  '@johnmorrisdotca/kazoku-ui@1.14.0':
-    resolution: {integrity: sha512-SVHE4t7LSQQcQsdA0QTQISG+KDc9VJFd3BSRw+6g6+dlK6BH/t9EwywhqgsHtdtV4JkPmdB73oMXzS/IHrDJoQ==}
+  '@johnmorrisdotca/kazoku-ui@1.14.1':
+    resolution: {integrity: sha512-Et+DJejxSfyP5+pMY41hSp6F+Hy+58rby1omDCd9xL8tzIQ99EK73ttxhMWh2vyAQniArbTfb9FhcB+SF8g6mA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1795,7 +1795,7 @@ snapshots:
 
   '@johnmorrisdotca/kamon-crests@1.20.0': {}
 
-  '@johnmorrisdotca/kazoku-ui@1.14.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@7.0.2)':
+  '@johnmorrisdotca/kazoku-ui@1.14.1(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@7.0.2)':
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.4.2
