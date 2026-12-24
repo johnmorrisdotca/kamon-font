@@ -1,6 +1,7 @@
+/* The header has room for the longer language, so it keeps one height in both. */
 :root {
-  --intro-room: auto;
-  --intro-room-wide: auto;
+  --intro-room: 6.75rem;
+  --intro-room-wide: 5.25rem;
   --muted: #686c65;
 }
 
