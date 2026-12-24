@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = Number(process.env.KAMON_TEST_PORT ?? 9003);
-if (!Number.isInteger(port) || port < 9003 || port > 9026) throw new Error("KAMON_TEST_PORT must be within 9003–9026");
+const port = Number(process.env.KAMON_TEST_PORT ?? 9301);
+if (!Number.isInteger(port) || port < 9301 || port > 9324) throw new Error("KAMON_TEST_PORT must be within 9301–9324");
 const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({

@@ -1,0 +1,20 @@
+{
+  "title": "Kamon Font",
+  "kana": "家紋フォント",
+  "job": "Japanese family crests as an installable OpenType font",
+  "pitch": {
+    "en": "Japanese family crests as an installable OpenType font and small web fonts, one for each crest family.",
+    "ja": "日本の家紋を、パソコンにインストールできる OpenType フォントと、家紋の種類ごとの小さなウェブフォントにしました。"
+  },
+  "name": {
+    "en": "Kamon is the Japanese word 家紋 for a family crest.",
+    "ja": "「家紋」（かもん）は、家を表すしるしです。"
+  },
+  "entries": {
+    "./codepoints": {
+      "en": "The character and codepoint of each crest",
+      "ja": "家紋ごとの文字とコードポイント",
+      "platform": "neutral"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: transparent;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+}
+kazoku-page-credits {
+  display: block;
+  padding: 0 8px 6px;
+}
+main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  max-width: 100%;
+}
+#row[data-place="below"] {
+  flex-direction: column;
+}
+#row[data-place="left"] #words {
+  order: -1;
+}
+#crests {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  font:
+    var(--size) / 1 "Kamon Crests",
+    sans-serif;
+  word-break: break-all;
+  max-width: 100%;
+}
+#words {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-size: calc(var(--size) * 0.4);
+}
+#crests[hidden],
+#words[hidden] {
+  display: none;
+}
+body[data-paper="light"] kazoku-page-credits {
+  color-scheme: light;
+  --kazoku-muted: #4a4d47;
+  --kazoku-ink: #14110f;
+  color: #14110f;
+}
+body[data-paper="dark"] kazoku-page-credits {
+  color-scheme: dark;
+  --kazoku-muted: #dfe3e8;
+  --kazoku-ink: #ffffff;
+  color: #ffffff;
+}
