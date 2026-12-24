@@ -137,10 +137,10 @@ MIT ライセンスです。図柄は Kamon Crests のもので、Kamon Crests �
 ## The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
-Kamon Font is one of forty-eight packages, each made for the same site, each at
+Kamon Font is one of forty-nine packages, each made for the same site, each at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). Each is MIT unless it says otherwise.
 
-Kamon Font は、同じサイトのために作られた 48 個のパッケージの一つです。どのパッケージも上の2か所のいずれかにあります。特に書かれていなければ、ライセンスは MIT です。
+Kamon Font は、同じサイトのために作られた 49 個のパッケージの一つです。どのパッケージも上の2か所のいずれかにあります。特に書かれていなければ、ライセンスは MIT です。
 
 **Games — board / ボードゲーム**
 
@@ -259,8 +259,12 @@ Kamon Font は、同じサイトのために作られた 48 個のパッケー�
 
 - [Asanova](https://github.com/johnmorrisdotca/asanova) (アサノヴァ), [demo](https://johnmorrisdotca.github.io/asanova/): a single-case Latin and kana display font.
   欧文大文字とかなの見出し用書体。
-- [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ): a wide Latin and kana display font.
+- [Kamon Font](https://github.com/johnmorrisdotca/kamon-font) (家紋フォント), [demo](https://johnmorrisdotca.github.io/kamon-font/): Japanese family crests as a font. Not on npm yet.
+  日本の家紋を収録したフォント。npm ではまだ公開していません。
+- [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ), [demo](https://johnmorrisdotca.github.io/michroma-jp/): a wide Latin and kana display font.
   横長の欧文・かな書体。
+- [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター): an open-source glyph editor.
+  オープンソースの文字エディター。
 
 **Developer tools / 開発ツール**
 
@@ -270,7 +274,7 @@ Kamon Font は、同じサイトのために作られた 48 個のパッケー�
   チケットとテレメトリーのクライアント。
 
 
-**This package is Kamon Font.** The demos of all forty-eight share one header and footer, so each links the rest.
+**This package is Kamon Font.** The demos of all forty-nine share one header and footer, so each links the rest.
 
-**このパッケージは Kamon Font です。** 48 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
+**このパッケージは Kamon Font です。** 49 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
 <!-- family:end -->
