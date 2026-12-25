@@ -6,8 +6,8 @@
 - The search also finds a crest by its code point or character and by other romaji spellings (mitudomoe as well as mitsudomoe), and offers the nearest words after a slip.
 - The demo shows how to install the font on Mac, Windows and Linux, starting with your own system.
 
-- デモの家紋一覧に、家紋の大きさを変えるスライダー、全画面表示、2点の家紋を左右に並べて比べる表示を加えました。入力欄にも全画面表示のボタンを付けました。
-- 検索で、コードポイントや文字そのもの、別のローマ字つづり（mitsudomoe の代わりに mitudomoe など）でも家紋が見つかります。打ち間違えたときは、近い言葉を提案します。
+- デモの家紋一覧で、家紋の大きさを変えたり、好きな2点を左右に並べて比べたりできるようになりました。家紋一覧も入力欄も、全画面で見られます。
+- 検索で、コードポイントや文字そのもの、別のローマ字つづり（mitsudomoe の代わりに mitudomoe など）でも家紋を探せるようになりました。打ち間違えると、近い言葉を候補に出します。
 - デモに Mac、Windows、Linux へのインストール手順を加えました。お使いのシステムの手順が最初に表示されます。
 
 ## [0.1.0] - 2026-12-25
