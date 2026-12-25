@@ -8,7 +8,7 @@ import type { EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/e
 import "../fonts/index.css";
 import "../fonts/ligatures.css";
 import "./style.css";
-import { type CopyMode, type Crest, catalogue, copyText, byId as crestsById, findCrests } from "./catalogue.ts";
+import { type CopyMode, type Crest, catalogue, copyText, byId as crestsById, findCrests, nearWords } from "./catalogue.ts";
 import { type Choice, choiceQuery, embedCode, type NamedCrest, START } from "./choice.ts";
 import { choiceRow, copy, element, readable } from "./controls.ts";
 import { outlines, pictureOf } from "./draw.ts";
@@ -50,6 +50,10 @@ let chosen = crestsById.get(START.crests[0] ?? "") ?? (catalogue[0] as Crest);
 let ink = "";
 let paper = "";
 let ready = false;
+let comparing = false;
+let side: "left" | "right" = "right";
+const sides = { left: chosen, right: chosen };
+let near: string[] = [];
 let lang = familyLanguage({
   id: "kamon-font",
   words,
@@ -60,6 +64,8 @@ let lang = familyLanguage({
     renderPreview();
     renderStage();
     renderPanel();
+    renderCompare();
+    renderNear();
     linkDocs();
     for (const note of document.querySelectorAll(".save-status")) note.textContent = "";
   },
@@ -175,8 +181,46 @@ panel.addEventListener("kazoku-embedchange", (event) => {
 
 function choose(crest: Crest): void {
   chosen = crest;
+  if (comparing) sides[side] = crest;
+  renderCompare();
   renderStage();
   renderPanel();
+}
+
+function renderCompare(): void {
+  element("compare").hidden = !comparing;
+  element("compare").parentElement?.classList.toggle("comparing", comparing);
+  for (const [index, figure] of [...element("compare").querySelectorAll("figure")].entries()) {
+    const crest = index === 0 ? sides.left : sides.right;
+    const glyph = figure.querySelector(".compare-glyph") as HTMLElement;
+    glyph.textContent = crest.character;
+    glyph.setAttribute("aria-label", crest.name[lang]);
+    (figure.querySelector("figcaption span") as HTMLElement).textContent = crest.name[lang];
+    (figure.querySelector("code") as HTMLElement).textContent = crest.id;
+  }
+}
+
+function renderNear(): void {
+  element("near").hidden = near.length === 0;
+  element("near").replaceChildren(
+    say("near"),
+    ...near.map((word) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "fam-button";
+      button.textContent = word;
+      return button;
+    }),
+  );
+}
+
+function filter(): void {
+  matches = findCrests(search.value);
+  near = nearWords(search.value, matches.length);
+  page = 0;
+  copyStatus.replaceChildren();
+  renderGrid();
+  renderNear();
 }
 
 function renderGrid(): void {
@@ -329,12 +373,68 @@ choiceRow(element("tester-paper"), (value) => {
 });
 enable("stage-save", true);
 
-search.addEventListener("input", () => {
-  matches = findCrests(search.value);
-  page = 0;
-  copyStatus.replaceChildren();
-  renderGrid();
+search.addEventListener("input", filter);
+element("near").addEventListener("click", (event) => {
+  const word = (event.target as Element).closest("button")?.textContent;
+  if (!word) return;
+  search.value = word;
+  filter();
+  search.focus();
 });
+
+const cellSize = element<HTMLInputElement>("cell-size");
+function renderCells(): void {
+  grid.style.setProperty("--cell", `${cellSize.value}px`);
+  element("cell-size-out").textContent = `${cellSize.value} px`;
+}
+cellSize.addEventListener("input", renderCells);
+choiceRow(element("mode"), (value) => {
+  if (comparing === (value === "two")) return;
+  comparing = value === "two";
+  if (comparing) {
+    sides.left = chosen;
+    // The right side starts with another crest, so that there are two to look at.
+    if (sides.right === chosen) sides.right = matches.find((crest) => crest !== chosen) ?? chosen;
+    side = "right";
+    pressSide(side);
+  }
+  renderCompare();
+});
+const pressSide = choiceRow(element("side"), (value) => {
+  side = value as typeof side;
+});
+
+// Full screen: the part of the page itself moves into the dialog, with all its controls, and goes back when it closes.
+const full = element<HTMLDialogElement>("full");
+const mark = document.createComment("");
+let opened: { part: HTMLElement; button: HTMLButtonElement } | undefined;
+for (const button of document.querySelectorAll<HTMLButtonElement>("[data-full]")) {
+  button.addEventListener("click", () => {
+    const part = button.closest("section") as HTMLElement;
+    opened = { part, button };
+    full.setAttribute("aria-label", part.querySelector("h2")?.textContent ?? "");
+    part.replaceWith(mark);
+    element("full-body").append(part);
+    full.showModal();
+    element("full-body").scrollTop = 0;
+  });
+}
+element("full-close").addEventListener("click", () => full.close());
+full.addEventListener("close", () => {
+  if (!opened) return;
+  mark.replaceWith(opened.part);
+  opened.button.focus();
+});
+
+// How to install the font, starting with the visitor's own system.
+function showSystem(value: string): void {
+  for (const step of document.querySelectorAll<HTMLElement>("[data-system]")) step.hidden = step.dataset.system !== value;
+}
+const pressSystem = choiceRow(element("system"), showSystem);
+const agent = navigator.userAgent;
+const own = /Windows/.test(agent) ? "windows" : /Linux|X11|CrOS/.test(agent) && !/Android/.test(agent) ? "linux" : "mac";
+pressSystem(own);
+showSystem(own);
 for (const radio of document.querySelectorAll<HTMLInputElement>("input[name=copy]")) {
   radio.addEventListener("change", () => {
     copyMode = radio.value as CopyMode;
@@ -353,6 +453,7 @@ next.addEventListener("click", () => {
   search.focus();
 });
 names.addEventListener("input", renderPreview);
+renderCells();
 renderGrid();
 renderPreview();
 renderStage();

@@ -57,16 +57,41 @@
             </div>
           </fieldset>
         </div>
-        <div class="catalogue-status">
-          <p id="result-count" role="status"></p>
-          <p id="copy-status" role="status"></p>
+        <div class="fam-row catalogue-view">
+          <label class="fam-row range"><span class="fam-label" data-say="cellSize">Crest size</span><input type="range" id="cell-size" min="40" max="160" step="4" value="56" /><output id="cell-size-out"></output></label>
+          <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+          <div class="fam-seg" id="mode" role="group" data-say-label="chosen">
+            <button type="button" data-value="one" data-say="oneCrest" aria-pressed="true">One</button>
+            <button type="button" data-value="two" data-say="compare" aria-pressed="false">Compare two</button>
+          </div>
+          <button type="button" class="fam-button" data-full="catalogue" data-say="full" data-testid="full-crests">Full screen</button>
         </div>
-        <ul class="crest-grid" id="crest-grid"></ul>
-        <nav class="pagination" id="pagination" aria-label="Catalogue pages" data-say-label="paginationLabel">
-          <button class="fam-button" id="previous" type="button" data-say="previous">Previous</button>
-          <span id="page-number"></span>
-          <button class="fam-button" id="next" type="button" data-say="next">Next</button>
-        </nav>
+        <div class="catalogue-split">
+          <div class="compare" id="compare" data-testid="compare" hidden>
+            <div class="compare-pair">
+              <figure data-testid="compare-left"><span class="compare-glyph" role="img"></span><figcaption><span></span><code></code></figcaption></figure>
+              <figure data-testid="compare-right"><span class="compare-glyph" role="img"></span><figcaption><span></span><code></code></figcaption></figure>
+            </div>
+            <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+            <div class="fam-seg" id="side" role="group" data-say-label="side">
+              <button type="button" data-value="left" data-say="left" aria-pressed="false">Left</button>
+              <button type="button" data-value="right" data-say="right" aria-pressed="true">Right</button>
+            </div>
+          </div>
+          <div class="catalogue-list">
+            <div class="catalogue-status">
+              <p id="result-count" role="status"></p>
+              <p id="copy-status" role="status"></p>
+            </div>
+            <p class="near" id="near" data-testid="near" role="status" hidden></p>
+            <ul class="crest-grid" id="crest-grid"></ul>
+            <nav class="pagination" id="pagination" aria-label="Catalogue pages" data-say-label="paginationLabel">
+              <button class="fam-button" id="previous" type="button" data-say="previous">Previous</button>
+              <span id="page-number"></span>
+              <button class="fam-button" id="next" type="button" data-say="next">Next</button>
+            </nav>
+          </div>
+        </div>
       </section>
 
       <div class="intro-grid">
@@ -87,6 +112,7 @@
             <button type="button" data-value="101d29" data-say="paperDark" aria-pressed="false">Dark</button>
             <button type="button" data-value="" data-say="paperNone" aria-pressed="false">None</button>
           </div></div>
+          <button type="button" class="fam-button full-button" data-full="tester" data-say="full" data-testid="full-type">Full screen</button>
           <div id="type-result" class="type-result" aria-live="polite">
             <p data-say="previewPlaceholder">Crests appear here as you type.</p>
           </div>
@@ -100,6 +126,22 @@
             <a class="fam-button" download href="KamonCrests-web.zip" data-say="zipLabel">Web fonts and CSS · ZIP</a>
             <a class="fam-button" download href="codepoints.json" data-say="codepointsLabel">Codepoints · JSON</a>
           </div>
+          <h3 data-say="install">Install it on your computer</h3>
+          <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+          <div class="fam-seg" id="system" role="group" data-say-label="install">
+            <button type="button" data-value="mac" aria-pressed="true">Mac</button>
+            <button type="button" data-value="windows" aria-pressed="false">Windows</button>
+            <button type="button" data-value="linux" aria-pressed="false">Linux</button>
+          </div>
+          <ol class="steps" data-testid="steps">
+            <li data-say="stepDownload">Download KamonCrests.otf with the button above.</li>
+            <li data-system="mac" data-say="stepMac">Open KamonCrests.otf. In Font Book, press Install.</li>
+            <li data-system="windows" data-say="stepWindows" hidden>Right-click KamonCrests.otf and choose Install. On Windows 11 it may be under Show more options.</li>
+            <li data-system="linux" hidden><span data-say="stepLinux">Open a terminal in the folder with the OTF file and run:</span><pre><code>mkdir -p ~/.local/share/fonts
+cp KamonCrests.otf ~/.local/share/fonts/
+fc-cache -f</code></pre></li>
+            <li data-say="stepUse">Close your program and open it again, then choose Kamon Crests in its font list.</li>
+          </ol>
           <a class="guide" id="guide" href="docs/guides/install-on-a-computer.html" data-say="guide">Installation and usage</a>
         </section>
       </div>
@@ -132,6 +174,11 @@
           <p slot="lede" id="embed-lede"></p>
         </kazoku-embed-panel>
       </section>
+
+      <dialog class="full" id="full" data-testid="full">
+        <button type="button" class="fam-button" id="full-close" data-say="close">Close</button>
+        <div id="full-body"></div>
+      </dialog>
 
       <!--frame:credits-->
       <!--family:unreviewed-->
