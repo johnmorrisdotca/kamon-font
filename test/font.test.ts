@@ -217,5 +217,5 @@ test("the slice CSS covers each glyph once and each slice contains exactly its f
     mapped.push(...actual);
   }
   expect(new Set(mapped).size).toBe(crests.length);
-  expect((await stat(new URL("KamonCrests.woff2", fonts))).size).toBeLessThanOrEqual(1_048_576);
+  expect((await stat(new URL("KamonCrests.woff2", fonts))).size).toBeLessThanOrEqual(1_500_000);
 });

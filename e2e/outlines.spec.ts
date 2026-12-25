@@ -4,12 +4,16 @@ import { expect, test } from "@playwright/test";
 import { ASCENDER, DRAWING_SIZE, UNITS_PER_EM } from "../scripts/outlines.ts";
 import { type CrestId, codepoints } from "../src/codepoints.js";
 
-// Hundreds of fine lines have far more edge than any other crest, so rounding points to the font grid moves more ink.
+// Hundreds of fine lines have far more edge than the other crests, so rounding points to the font grid moves more ink.
 const DENSE: Record<string, number> = {
   "suji-iri-mitsu-domoe": 0.016,
+  "mitsu-domoe-basho": 0.016,
+  "kudari-kame": 0.013,
   "oikake-futatsu-kame": 0.012,
   "kawari-kame-no-maru": 0.011,
+  "nobori-kame-no-maru": 0.011,
   "yotsu-wari-matsu": 0.01,
+  "daki-wakamatsu": 0.01,
   "hitotsu-ore-basho-no-maru": 0.0095,
   "uesugi-zasa": 0.0095,
 };

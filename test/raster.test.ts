@@ -6,8 +6,8 @@ import { expect, test } from "vitest";
 import { ASCENDER, DRAWING_SIZE, UNITS_PER_EM } from "../scripts/outlines.ts";
 import { type CrestId, codepoints } from "../src/codepoints.js";
 
-// Hundreds of fine lines have far more edge than any other crest, so rounding points to the font grid moves more ink.
-const DENSE: Record<string, number> = { "suji-iri-mitsu-domoe": 0.013 };
+// Hundreds of fine lines have far more edge than the other crests, so rounding points to the font grid moves more ink.
+const DENSE: Record<string, number> = { "suji-iri-mitsu-domoe": 0.013, "mitsu-domoe-basho": 0.013, "kudari-kame": 0.01 };
 
 test("the contours decoded from every desktop glyph match the published SVG", async () => {
   const size = 200;

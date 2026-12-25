@@ -11,9 +11,14 @@ export async function readCodepoints(): Promise<CodepointMap> {
   return JSON.parse(await readFile(mapFile, "utf8"));
 }
 
-export function validateCodepoints(current: CodepointMap, previous: CodepointMap = {}): void {
+/** `renamed` gives a renamed crest's new ID: its codepoint goes with it, so text that is already typed keeps showing the same crest. */
+export function validateCodepoints(
+  current: CodepointMap,
+  previous: CodepointMap = {},
+  renamed: Readonly<Record<string, string>> = {},
+): void {
   for (const [id, codepoint] of Object.entries(previous)) {
-    if (current[id] !== codepoint) throw new Error(`Assigned codepoint changed or disappeared: ${id}`);
+    if ((current[id] ?? current[renamed[id] ?? ""]) !== codepoint) throw new Error(`Assigned codepoint changed or disappeared: ${id}`);
   }
   const entries = Object.entries(current).sort((a, b) => a[1] - b[1]);
   entries.forEach(([id, codepoint], index) => {
@@ -24,14 +29,18 @@ export function validateCodepoints(current: CodepointMap, previous: CodepointMap
   });
 }
 
-export function assignCodepoints(previous: CodepointMap, ids: readonly string[]): CodepointMap {
+export function assignCodepoints(
+  previous: CodepointMap,
+  ids: readonly string[],
+  renamed: Readonly<Record<string, string>> = {},
+): CodepointMap {
   validateCodepoints(previous);
-  const map = { ...previous };
+  const map = Object.fromEntries(Object.entries(previous).map(([id, codepoint]) => [renamed[id] ?? id, codepoint]));
   let next = PUA_START + Object.keys(previous).length;
   for (const id of ids) {
     if (!Object.hasOwn(map, id)) map[id] = next++;
   }
-  validateCodepoints(map, previous);
+  validateCodepoints(map, previous, renamed);
   return map;
 }
 

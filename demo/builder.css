@@ -1,0 +1,123 @@
+.builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "preview preview"
+    "options add";
+  gap: 16px;
+  align-items: start;
+  margin-top: 12px;
+}
+.builder > .fam-panels {
+  display: grid;
+  gap: 10px;
+  padding: clamp(12px, 2vw, 20px);
+}
+.builder h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.preview-panel {
+  grid-area: preview;
+}
+.add-panel {
+  grid-area: add;
+}
+.preview-box {
+  display: grid;
+  place-items: center;
+  height: clamp(150px, 30vh, 280px);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fffdf5;
+}
+.preview-box.checks {
+  background: repeating-conic-gradient(#d8d5ca 0 25%, #fffdf5 0 50%) 0 0 / 16px 16px;
+}
+.preview-box svg {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+.copy-status {
+  min-height: 1.4em;
+  margin: 0;
+}
+.copy-status textarea {
+  display: block;
+  width: 100%;
+}
+.row-list,
+.add-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row-list {
+  height: 148px;
+  overflow: auto;
+  align-content: start;
+}
+.row-crest,
+.add-crest {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 6px 2px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--ink);
+  cursor: pointer;
+}
+.row-crest:hover,
+.add-crest:hover {
+  border-color: var(--ink);
+}
+.add-crest .crest-glyph,
+.row-crest .crest-glyph {
+  font-size: 2.75rem;
+}
+.range input {
+  width: min(220px, 40vw);
+  min-height: var(--control-height);
+  accent-color: var(--primary);
+}
+.range output {
+  min-width: 4.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.other {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-height);
+}
+.other input {
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 3px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--control-radius);
+  background: var(--control);
+  cursor: pointer;
+}
+#text,
+#add-search {
+  flex: 1 1 12rem;
+}
+@media (max-width: 760px) {
+  .builder {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "preview"
+      "options"
+      "add";
+  }
+}
