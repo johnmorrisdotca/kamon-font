@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- The demo's catalogue has a crest size slider, a Full screen button and a view that compares any two crests, left and right. The type tester has a Full screen button too.
+- The search also finds a crest by its code point or character and by other romaji spellings (mitudomoe as well as mitsudomoe), and offers the nearest words after a slip.
+- The demo shows how to install the font on Mac, Windows and Linux, starting with your own system.
+
+- デモの家紋一覧に、家紋の大きさを変えるスライダー、全画面表示、2点の家紋を左右に並べて比べる表示を加えました。入力欄にも全画面表示のボタンを付けました。
+- 検索で、コードポイントや文字そのもの、別のローマ字つづり（mitsudomoe の代わりに mitudomoe など）でも家紋が見つかります。打ち間違えたときは、近い言葉を提案します。
+- デモに Mac、Windows、Linux へのインストール手順を加えました。お使いのシステムの手順が最初に表示されます。
+
 ## [0.1.0] - 2026-12-25
 
 - The first release: all 1,482 Japanese family crests in Kamon Crests 1.30.0, as a desktop OTF, a full WOFF2 (1.33 MB) and 174 small web font files, so that a page loads only the crests it shows.
