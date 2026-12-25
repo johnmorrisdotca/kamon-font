@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { MANIFEST } from "@johnmorrisdotca/kamon-crests/manifest";
+import { MANIFEST, RENAMED_IDS } from "@johnmorrisdotca/kamon-crests/manifest";
 import { describe, expect, test } from "vitest";
 import { assignCodepoints, type CodepointMap, readCodepoints, unicodeRange, validateCodepoints } from "../scripts/codepoint-map.ts";
 
@@ -10,7 +10,7 @@ describe("Private Use Area assignments", () => {
     const base = process.env.CODEPOINTS_BASE ?? "HEAD";
     const path = execFileSync("git", ["ls-tree", "--name-only", base, "--", "codepoints.json"], { encoding: "utf8" }).trim();
     const previous: CodepointMap = path ? JSON.parse(execFileSync("git", ["show", `${base}:codepoints.json`], { encoding: "utf8" })) : {};
-    expect(() => validateCodepoints(current, previous)).not.toThrow();
+    expect(() => validateCodepoints(current, previous, RENAMED_IDS)).not.toThrow();
     for (const { id } of MANIFEST) expect(current[id], id).toBeGreaterThanOrEqual(0xe000);
   });
 
@@ -21,6 +21,18 @@ describe("Private Use Area assignments", () => {
       "new-one": 0xe002,
       "new-two": 0xe003,
     });
+  });
+
+  test("a renamed crest keeps its codepoint under its new ID", () => {
+    const renamed = { old: "better" };
+    expect(assignCodepoints({ old: 0xe000, kept: 0xe001 }, ["better", "kept", "new-one"], renamed)).toEqual({
+      better: 0xe000,
+      kept: 0xe001,
+      "new-one": 0xe002,
+    });
+    expect(() => validateCodepoints({ better: 0xe001, kept: 0xe000 }, { old: 0xe000, kept: 0xe001 }, renamed)).toThrow(
+      "changed or disappeared",
+    );
   });
 
   test("rejects changed, removed, reused and out-of-sequence assignments", () => {

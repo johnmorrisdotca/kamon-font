@@ -11,7 +11,7 @@ description: "フォントの作り方と、家紋の図柄の出典です。"
 
 Kamon Crests は、伝統的な割付から作図した家紋のほか、著作権の保護期間が満了した『伊呂波分新撰紋帳』（井上勝五郎編、東京・薫志堂、明治25年）をもとにした図柄を収録しています。国立国会図書館デジタルコレクション、請求記号 特59-56。[書誌・本文](https://dl.ndl.go.jp/pid/780550)
 
-図柄ごとの出典は、[Kamon Crests の出典一覧](https://github.com/johnmorrisdotca/kamon-crests/blob/v1.20.0/NOTICE.md)にあります。現代の画像から比率だけを読み取った少数の図柄も、そこに書いてあります。
+図柄ごとの出典は、[Kamon Crests の出典一覧](https://github.com/johnmorrisdotca/kamon-crests/blob/v1.30.0/NOTICE.md)にあります。現代の画像から比率だけを読み取った少数の図柄も、そこに書いてあります。
 
 ## 輪郭
 
@@ -21,10 +21,10 @@ Kamon Crests は、伝統的な割付から作図した家紋のほか、著作�
 
 | ファイル | およそのサイズ |
 | --- | ---: |
-| パソコン用 OTF | 1.67 MB |
-| 全家紋入り WOFF2 | 0.89 MB |
-| 最大の種類別 WOFF2 | 43 KB |
-| 種類別 WOFF2 の平均 | 6.7 KB |
+| パソコン用 OTF | 2.46 MB |
+| 全家紋入り WOFF2 | 1.33 MB |
+| 最大の種類別 WOFF2 | 66 KB |
+| 種類別 WOFF2 の平均 | 9.1 KB |
 
 ビルド時に正確なサイズを表示します。
 

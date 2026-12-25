@@ -11,7 +11,7 @@ All glyph outlines are conversions of drawings © John Morris, used under the MI
 
 Kamon Crests includes drawings based on traditional geometric constructions and uses the public-domain *Iroha-wake shinsen monchō* (伊呂波分新撰紋帳), edited by Inoue Katsugorō (井上勝五郎), published by Kunshidō (薫志堂) in Tokyo in 1892. National Diet Library Digital Collections, call number 特59-56. [Catalogue and digitized book](https://dl.ndl.go.jp/pid/780550)
 
-The exact source and credit for each drawing, including the few whose proportions were read from present-day pictures, are in the [Kamon Crests notices](https://github.com/johnmorrisdotca/kamon-crests/blob/v1.20.0/NOTICE.md).
+The exact source and credit for each drawing, including the few whose proportions were read from present-day pictures, are in the [Kamon Crests notices](https://github.com/johnmorrisdotca/kamon-crests/blob/v1.30.0/NOTICE.md).
 
 ## The outlines
 
@@ -21,10 +21,10 @@ The build expands strokes, combines overlaps and turns SVG fills into closed non
 
 | File | About |
 | --- | ---: |
-| Desktop OTF | 1.67 MB |
-| Full WOFF2 | 0.89 MB |
-| Largest family WOFF2 | 43 KB |
-| Mean of the family WOFF2 files | 6.7 KB |
+| Desktop OTF | 2.46 MB |
+| Full WOFF2 | 1.33 MB |
+| Largest family WOFF2 | 66 KB |
+| Mean of the family WOFF2 files | 9.1 KB |
 
 The build prints the exact sizes.
 

@@ -61,7 +61,7 @@ export const words = {
       "Kamon Font holds {count} Japanese family crests from {families} crest families in one font. A kamon is the mark of a house, worn on formal clothes and carved on gravestones.",
     aboutShapes: "All glyph outlines are conversions of drawings © John Morris, used under the MIT licence from Kamon Crests {version}.",
     aboutBook:
-      "Kamon Crests includes drawings based on traditional geometric constructions and uses the public-domain Iroha-wake shinsen monchō (伊呂波分新撰紋帳), edited by Inoue Katsugorō, published by Kunshidō in Tokyo in 1892, in the National Diet Library Digital Collections.",
+      "Kamon Crests includes drawings based on traditional geometric constructions and uses the public-domain Iroha-wake shinsen monchō (伊呂波分新撰紋帳), edited by Inoue Katsugorō, published by Kunshidō in Tokyo in 1892, in the National Diet Library Digital Collections. A few drawings come from a second public-domain book there, Meiji shinsen Iroha-wake monchō taizen (明治新撰伊呂波分紋帳大全), edited by Arai Tōjirō, published by Fūshōdō in Tokyo in 1891.",
     aboutNotice:
       "The source of each drawing, including the few whose proportions were read from present-day pictures, is in the Kamon Crests notices.",
     linkNotice: "Kamon Crests notices",
@@ -160,7 +160,7 @@ export const words = {
       "Kamon Font は、{families}種類に分かれた日本の家紋{count}点を一つのフォントにまとめたものです。家紋は家を表すしるしで、礼服に付けたり、墓石に彫ったりします。",
     aboutShapes: "家紋の輪郭はすべて、John Morris が著作権を持つ Kamon Crests {version} の図柄を、MIT ライセンスのもとで変換したものです。",
     aboutBook:
-      "Kamon Crests は、伝統的な割付から作図した家紋のほか、著作権の保護期間が満了した『伊呂波分新撰紋帳』（井上勝五郎編、東京・薫志堂、明治25年、国立国会図書館デジタルコレクション）をもとにした図柄を収録しています。",
+      "Kamon Crests は、伝統的な割付から作図した家紋のほか、著作権の保護期間が満了した『伊呂波分新撰紋帳』（井上勝五郎編、東京・薫志堂、明治25年、国立国会図書館デジタルコレクション）をもとにした図柄を収録しています。一部の図柄は、同じく保護期間が満了した『明治新撰伊呂波分紋帳大全』（新井藤治郎編、東京・風祥堂、明治24年）をもとにしています。",
     aboutNotice:
       "図柄ごとの出典は Kamon Crests の出典一覧にあります。現代の画像から比率だけを読み取った少数の図柄も、そこに書いてあります。",
     linkNotice: "Kamon Crests の出典一覧",

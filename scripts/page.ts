@@ -33,8 +33,8 @@ export const PAGES = {
 };
 
 export const credits = (version: string) => ({
-  en: `Crest drawings © John Morris (MIT), from Kamon Crests ${version}, whose sources include a public-domain crest book of 1892 in the National Diet Library.`,
-  ja: `家紋の図柄は John Morris が著作権を持つ Kamon Crests ${version}（MIT ライセンス）のものです。出典には、国立国会図書館にある明治25年の紋帳（著作権の保護期間が満了）も含まれます。`,
+  en: `Crest drawings © John Morris (MIT), from Kamon Crests ${version}, whose sources include two public-domain crest books, of 1892 and 1891, in the National Diet Library.`,
+  ja: `家紋の図柄は John Morris が著作権を持つ Kamon Crests ${version}（MIT ライセンス）のものです。出典には、国立国会図書館にある明治25年と明治24年の紋帳（どちらも著作権の保護期間が満了）も含まれます。`,
 });
 
 const LINKS = [

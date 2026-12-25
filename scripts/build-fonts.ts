@@ -1,5 +1,5 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { MANIFEST } from "@johnmorrisdotca/kamon-crests/manifest";
+import { MANIFEST, RENAMED_IDS } from "@johnmorrisdotca/kamon-crests/manifest";
 import { compress } from "wawoff2";
 import { assignCodepoints, mapFile, readCodepoints, unicodeRange, validateCodepoints } from "./codepoint-map.ts";
 import { type CrestOutline, FONT_FAMILY, makeFont } from "./font.ts";
@@ -19,6 +19,7 @@ if (process.argv.includes("--assign")) {
   const assigned = assignCodepoints(
     previous,
     catalogue.map(({ id }) => id),
+    RENAMED_IDS,
   );
   await writeFile(mapFile, `${JSON.stringify(assigned, null, 2)}\n`);
 } else {

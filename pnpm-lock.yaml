@@ -27,8 +27,8 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/kamon-crests':
-        specifier: 1.20.0
-        version: 1.20.0
+        specifier: 1.30.0
+        version: 1.30.0
       '@johnmorrisdotca/kazoku-ui':
         specifier: ^1.17.1
         version: 1.17.1(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@7.0.2)
@@ -403,8 +403,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/kamon-crests@1.20.0':
-    resolution: {integrity: sha512-72gGtTmnLOcB83E26DEnv8Cb9NKizQHm7omGWRMGCcfNMy6zIgXEmyytk9u/Y6BCO+6Czef5PSHRYoCwWJdtMQ==}
+  '@johnmorrisdotca/kamon-crests@1.30.0':
+    resolution: {integrity: sha512-bCxpyu1DGrcA8yh+D11w/uI6C68QyumBBbn2DMR5KWp5Haz5MhPzG7+xDjpy1pKJ70jDC53MDLZlK1MOURQLFA==}
     engines: {node: '>=24'}
 
   '@johnmorrisdotca/kazoku-ui@1.17.1':
@@ -1793,7 +1793,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@johnmorrisdotca/kamon-crests@1.20.0': {}
+  '@johnmorrisdotca/kamon-crests@1.30.0': {}
 
   '@johnmorrisdotca/kazoku-ui@1.17.1(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@7.0.2)':
     optionalDependencies:

@@ -26,7 +26,7 @@ test("the grid searches in English, Japanese and romaji, and copies all three fo
   await expect(page.getByText("No matching crests.")).toBeVisible();
   await search.clear();
   await page.getByRole("button", { name: "Next", exact: true }).click();
-  await expect(page.locator("#page-number")).toHaveText("2 / 21");
+  await expect(page.locator("#page-number")).toHaveText(`2 / ${Math.ceil(Object.keys(codepoints).length / 60)}`);
   await page.getByRole("button", { name: "Previous", exact: true }).click();
 
   const button = page.getByRole("button", { name: "Three hollyhock leaves mitsuba-aoi" });

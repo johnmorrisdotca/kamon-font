@@ -16,6 +16,8 @@
 - デモの検索に Kamon Crests の検索機能を使うようになりました。家紋を図柄から、日本語と英語で探せます。
 - The README is in English and Japanese, with a table of its guides.
 - README を英語と日本語で書き、ガイドの一覧を加えました。
+- Added 234 crests by moving to Kamon Crests 1.30.0: 1,482 in all. Existing codepoints are unchanged, and the 108 crests that got a better ID keep their codepoints under the new one. The full WOFF2 is now 1.33 MB.
+- Kamon Crests 1.30.0 に合わせて、家紋を234点追加しました。全部で1,482点です。これまでのコードポイントは変わりません。ID が新しくなった108点も、同じコードポイントのままです。全家紋入りの WOFF2 は 1.33 MB になりました。
 
 ## [0.1.0]
 

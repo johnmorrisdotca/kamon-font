@@ -25,9 +25,9 @@ A kamon is the mark of a Japanese house, worn on formal clothes and carved on gr
 
 家紋は日本の家を表すしるしで、礼服に付けたり、墓石に彫ったりします。Kamon Font は、[Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) の家紋を一つの OpenType フォントにまとめたもので、家紋の種類ごとの小さなウェブフォントもあります。家紋は一つずつ文字になっていて、名前を入力して表示することもできます。
 
-All glyph outlines are conversions of drawings © John Morris, used under the MIT licence. The drawings include traditional geometric constructions and drawings that use a public-domain crest book of 1892 in the National Diet Library. See [NOTICE.md](NOTICE.md).
+All glyph outlines are conversions of drawings © John Morris, used under the MIT licence. The drawings include traditional geometric constructions and drawings that use two public-domain crest books, of 1892 and 1891, in the National Diet Library. See [NOTICE.md](NOTICE.md).
 
-家紋の輪郭はすべて、John Morris が著作権を持つ図柄を、MIT ライセンスのもとで変換したものです。図柄には、伝統的な割付から作図したものと、国立国会図書館にある明治25年の紋帳（著作権の保護期間が満了）をもとにしたものがあります。[NOTICE.md](NOTICE.md) をご覧ください。
+家紋の輪郭はすべて、John Morris が著作権を持つ図柄を、MIT ライセンスのもとで変換したものです。図柄には、伝統的な割付から作図したものと、国立国会図書館にある明治25年と明治24年の紋帳（どちらも著作権の保護期間が満了）をもとにしたものがあります。[NOTICE.md](NOTICE.md) をご覧ください。
 
 ## What comes with it / 用意しているもの
 
@@ -130,9 +130,9 @@ Kamon (家紋, かもん) means a Japanese family crest.
 
 ## Licence / ライセンス
 
-MIT. The drawings come from Kamon Crests, which credits the 1892 crest book in the National Diet Library and its other sources. See [NOTICE.md](NOTICE.md) and [how to cite](CITATION.cff).
+MIT. The drawings come from Kamon Crests, which credits the 1892 and 1891 crest books in the National Diet Library and its other sources. See [NOTICE.md](NOTICE.md) and [how to cite](CITATION.cff).
 
-MIT ライセンスです。図柄は Kamon Crests のもので、Kamon Crests では国立国会図書館にある明治25年の紋帳などを出典として挙げています。[NOTICE.md](NOTICE.md) と[引用のしかた](CITATION.cff)をご覧ください。
+MIT ライセンスです。図柄は Kamon Crests のもので、Kamon Crests では国立国会図書館にある明治25年と明治24年の紋帳などを出典として挙げています。[NOTICE.md](NOTICE.md) と[引用のしかた](CITATION.cff)をご覧ください。
 
 ## The family / ファミリー
 
