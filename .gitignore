@@ -9,3 +9,7 @@ playwright-report/
 .cache/
 fonts/
 src/codepoints.json
+demo/public/
+site/
+.usage/
+.docs-examples/

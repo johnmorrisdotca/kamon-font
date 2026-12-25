@@ -1,32 +1,48 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- family head -->
+    <!--family:head-->
+    <link rel="icon" href="data:," />
   </head>
   <body>
-    <!-- family header -->
     <main>
-      <div class="intro-grid">
-        <section class="tester fam-felt" aria-labelledby="tester-title">
-          <h2 id="tester-title" data-say="testerTitle">Type a crest name</h2>
-          <label for="names" data-say="testerLabel">Crest IDs, separated by spaces</label>
-          <input id="names" type="text" placeholder="mitsuba-aoi" spellcheck="false" autocomplete="off" maxlength="480" />
-          <div id="type-result" class="type-result" aria-live="polite">
-            <p data-say="previewPlaceholder">Crests appear here as you type.</p>
+      <!--family:header--><!--frame:header-->
+
+      <section class="stage fam-panels" aria-labelledby="stage-title">
+        <h2 id="stage-title"><span lang="en">Try a crest</span> / <span lang="ja">家紋を試す</span></h2>
+        <p class="stage-lede" data-say="stageLede">Choose a crest in the catalogue below, then set its size and colours.</p>
+        <div class="fam-actions">
+          <a class="fam-button" data-primary="true" id="stage-otf" download="KamonCrests.otf" href="../fonts/KamonCrests.otf" data-say="downloadOtf" data-testid="download-otf">Download the font (OTF)</a>
+          <a class="fam-button" data-primary="true" download href="KamonCrests-web.zip" data-say="downloadWeb" data-testid="download-web">Download web fonts (ZIP)</a>
+        </div>
+        <div class="stage-split">
+          <figure class="stage-box" id="stage-box">
+            <span class="stage-crest" id="stage-crest" role="img" data-testid="stage-crest"></span>
+          </figure>
+          <div class="stage-controls">
+            <p class="stage-chosen"><strong id="stage-name"></strong><br /><code id="stage-id"></code></p>
+            <div class="save-row" id="stage-save">
+              <span class="fam-label" data-say="saveLabel">Save</span>
+              <button type="button" class="fam-button" data-format="png" data-say-label="savePng" disabled>PNG</button>
+              <button type="button" class="fam-button" data-format="svg" data-say-label="saveSvg" disabled>SVG</button>
+              <button type="button" class="fam-button" data-format="pdf" data-say-label="savePdf" disabled>PDF</button>
+              <p class="save-status" role="status"></p>
+            </div>
+            <label class="fam-row range"><span class="fam-label" data-say="size">Size</span><input type="range" id="stage-size" min="48" max="320" step="4" value="224" /><output id="stage-size-out"></output></label>
+            <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+            <div class="fam-row"><span class="fam-label" data-say="ink">Crest colour</span><div class="fam-seg" id="stage-ink" role="group" data-say-label="ink"></div></div>
+            <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+            <div class="fam-row"><span class="fam-label" data-say="paper">Background</span><div class="fam-seg" id="stage-paper" role="group" data-say-label="paper"></div></div>
+            <div class="fam-actions">
+              <a class="fam-button" id="stage-builder" href="builder.html" data-say="openBuilder">Set it in the builder</a>
+              <button type="button" class="fam-button" id="stage-reset" data-say="reset" disabled>Reset</button>
+            </div>
           </div>
-        </section>
-        <section class="downloads" aria-labelledby="download-title">
-          <h2 id="download-title" data-say="downloadTitle">Download the font</h2>
-          <p data-say="downloadText">Install the OTF on your computer, or use the WOFF2 on a website.</p>
-          <div class="download-links">
-            <a class="fam-button" id="otf" download="KamonCrests.otf" href="../fonts/KamonCrests.otf" data-say="otfLabel">Desktop · OTF</a>
-            <a class="fam-button" id="woff2" download="KamonCrests.woff2" href="../fonts/KamonCrests.woff2" data-say="woffLabel">Web · WOFF2</a>
-          </div>
-          <a class="guide" href="https://github.com/johnmorrisdotca/kamon-font#install-on-your-computer--パソコンにインストール" data-say="guide">Installation and usage</a>
-        </section>
-      </div>
+        </div>
+      </section>
+
       <section class="catalogue" aria-labelledby="catalogue-title">
-        <h2 id="catalogue-title" data-say="catalogueTitle">Crest catalogue</h2>
+        <h2 id="catalogue-title"><span lang="en">Crest catalogue</span> / <span lang="ja">家紋一覧</span></h2>
         <div class="catalogue-controls">
           <div class="search-field">
             <label for="search" data-say="searchLabel">Search crests</label>
@@ -52,9 +68,76 @@
           <button class="fam-button" id="next" type="button" data-say="next">Next</button>
         </nav>
       </section>
+
+      <div class="intro-grid">
+        <section class="tester" aria-labelledby="tester-title">
+          <h2 id="tester-title"><span lang="en">Type a crest name</span> / <span lang="ja">家紋の名前を入力</span></h2>
+          <label for="names" data-say="testerLabel">Crest IDs, separated by spaces</label>
+          <div class="save-row" id="tester-save">
+            <span class="fam-label" data-say="saveLabel">Save</span>
+            <button type="button" class="fam-button" data-format="png" data-say-label="savePng" disabled>PNG</button>
+            <button type="button" class="fam-button" data-format="svg" data-say-label="saveSvg" disabled>SVG</button>
+            <button type="button" class="fam-button" data-format="pdf" data-say-label="savePdf" disabled>PDF</button>
+            <p class="save-status" role="status"></p>
+          </div>
+          <input id="names" type="text" placeholder="mitsuba-aoi" spellcheck="false" autocomplete="off" maxlength="480" />
+          <!-- biome-ignore lint/a11y/useSemanticElements: the family's row of choices is a group of buttons -->
+          <div class="fam-row"><span class="fam-label" data-say="paper">Background</span><div class="fam-seg" id="tester-paper" role="group" data-say-label="paper">
+            <button type="button" data-value="fffdf5" data-say="paperLight" aria-pressed="true">Light</button>
+            <button type="button" data-value="101d29" data-say="paperDark" aria-pressed="false">Dark</button>
+            <button type="button" data-value="" data-say="paperNone" aria-pressed="false">None</button>
+          </div></div>
+          <div id="type-result" class="type-result" aria-live="polite">
+            <p data-say="previewPlaceholder">Crests appear here as you type.</p>
+          </div>
+        </section>
+        <section class="downloads" id="downloads" aria-labelledby="download-title">
+          <h2 id="download-title"><span lang="en">Download the font</span> / <span lang="ja">フォントをダウンロード</span></h2>
+          <p data-say="downloadText">Install the OTF on your computer, or use the WOFF2 on a website.</p>
+          <div class="fam-actions download-links">
+            <a class="fam-button" id="otf" download="KamonCrests.otf" href="../fonts/KamonCrests.otf" data-say="otfLabel">Desktop · OTF</a>
+            <a class="fam-button" id="woff2" download="KamonCrests.woff2" href="../fonts/KamonCrests.woff2" data-say="woffLabel">Web · WOFF2</a>
+            <a class="fam-button" download href="KamonCrests-web.zip" data-say="zipLabel">Web fonts and CSS · ZIP</a>
+            <a class="fam-button" download href="codepoints.json" data-say="codepointsLabel">Codepoints · JSON</a>
+          </div>
+          <a class="guide" id="guide" href="docs/guides/install-on-a-computer.html" data-say="guide">Installation and usage</a>
+        </section>
+      </div>
+
+      <section class="more about" id="about" aria-labelledby="about-title">
+        <h2 id="about-title"><span lang="en">About Kamon Font</span> / <span lang="ja">Kamon Font について</span></h2>
+        <p data-say="aboutWhat"></p>
+        <p data-say="aboutShapes"></p>
+        <p data-say="aboutBook">Kamon Crests includes drawings based on traditional geometric constructions and uses the public-domain Iroha-wake shinsen monchō (伊呂波分新撰紋帳), edited by Inoue Katsugorō, published by Kunshidō in Tokyo in 1892, in the National Diet Library Digital Collections.</p>
+        <p data-say="aboutNotice">The source of each drawing, including the few whose proportions were read from present-day pictures, is in the Kamon Crests notices.</p>
+        <div class="fam-actions">
+          <a class="fam-button" href="{{CRESTS_DEMO}}" data-say="linkCrests">Kamon Crests: the drawings as SVG</a>
+          <a class="fam-button" href="{{CRESTS_REPO}}/blob/v{{CRESTS_VERSION}}/NOTICE.md" data-say="linkNotice">Kamon Crests notices</a>
+          <a class="fam-button" href="{{BOOK}}" data-say="linkBook">The 1892 book</a>
+        </div>
+        <h3><span lang="en">What comes with it</span> / <span lang="ja">用意しているもの</span></h3>
+        <dl class="comes">
+          <div><dt><a href="./" data-say="pageDemo">Demo</a></dt><dd data-say="comesDemo">Search every crest, try it large, copy it and save it as PNG, SVG or PDF.</dd></div>
+          <div><dt><a href="builder.html" data-say="pageBuilder">Builder</a></dt><dd data-say="comesBuilder">A row of crests with your own words, saved as SVG, PNG or PDF.</dd></div>
+          <div><dt><a href="#downloads" data-say="downloadTitle">Download the font</a></dt><dd data-say="comesDownloads">The OTF for your computer, and web fonts with their CSS.</dd></div>
+          <div><dt><a href="embed.html" data-say="pageEmbed">Embed page</a></dt><dd data-say="comesEmbed">A page that draws your choice inside an iframe.</dd></div>
+          <div><dt><a href="docs/" data-say="pageDocs">Docs</a></dt><dd data-say="comesDocs">Guides in English and Japanese.</dd></div>
+          <div><dt><a href="{{REPO}}#install--%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB">npm</a></dt><dd data-say="comesNpm">The npm package, from the first release.</dd></div>
+          <div><dt><a href="{{CRESTS_DEMO}}" data-say="pageCrests">Kamon Crests</a></dt><dd data-say="comesCrests">The same crests as drawings, with their construction.</dd></div>
+        </dl>
+      </section>
+
+      <section class="more" id="embed" aria-label="Embed">
+        <kazoku-embed-panel id="panel" heading kinds="html module react vue angular svelte iframe" docs-href="docs/guides/embed-in-an-iframe.html" sizes="64 128 192 256" size="128">
+          <p slot="lede" id="embed-lede"></p>
+        </kazoku-embed-panel>
+      </section>
+
+      <!--frame:credits-->
+      <!--family:unreviewed-->
+      <!--family:footer-->
     </main>
-    <!-- family footer -->
-    <!-- family script -->
+    <!--family:script-->
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

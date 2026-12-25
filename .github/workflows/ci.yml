@@ -43,6 +43,23 @@ jobs:
         env:
           KAMON_TEST_PORT: "9301"
         run: pnpm test:demo
+  usage:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:demo
+      - name: Every way to use the font, from the package as npm packs it
+        run: pnpm test:usage
   package:
     runs-on: ${{ matrix.os }}
     strategy:

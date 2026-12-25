@@ -1,16 +1,7 @@
-import { MANIFEST } from "@johnmorrisdotca/kamon-crests/manifest";
 import { findCrests as findRecords } from "@johnmorrisdotca/kamon-crests/search";
-import { type CrestCodepoint, codepoints } from "../src/codepoints.js";
+import { byId, type Crest, catalogue } from "./crests.ts";
 
-export const catalogue = MANIFEST.flatMap((entry) => {
-  const glyph = (codepoints as Readonly<Record<string, CrestCodepoint | undefined>>)[entry.id];
-  if (!glyph) return [];
-  return [{ ...glyph, id: entry.id, name: entry.name }];
-});
-
-const byId = new Map(catalogue.map((crest) => [crest.id, crest]));
-
-export type Crest = (typeof catalogue)[number];
+export { byId, type Crest, catalogue };
 export type CopyMode = "character" | "codepoint" | "css";
 
 export function findCrests(text: string): Crest[] {

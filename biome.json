@@ -29,6 +29,13 @@
     }
   },
   "files": {
-    "includes": ["**", "!codepoints.json", "!src/codepoints.json", "!pnpm-lock.yaml"]
+    "includes": [
+      "**",
+      "!codepoints.json",
+      "!src/codepoints.json",
+      "!pnpm-lock.yaml",
+      "!scripts/check-standard.mjs",
+      "!examples/**/*.svelte"
+    ]
   }
 }

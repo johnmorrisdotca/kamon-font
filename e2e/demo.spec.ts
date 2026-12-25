@@ -8,7 +8,7 @@ const firstHex = firstCodepoint.toString(16).toUpperCase();
 
 async function ready(page: Page): Promise<void> {
   await page.goto("/?lang=en&theme=light");
-  await expect(page.getByRole("heading", { name: "Kamon Font" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("button", { name: "Three hollyhock leaves mitsuba-aoi" })).toBeVisible();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
@@ -72,7 +72,7 @@ test("the full fonts are downloadable and the first grid page fetches only its s
 test("the grid and type tester have stable screenshots", async ({ page }) => {
   test.skip(process.platform !== "linux", "Screenshot baselines use the Linux browser image from CI.");
   await ready(page);
-  await page.getByRole("searchbox").fill("aoi");
+  await page.getByRole("searchbox", { name: "Search crests" }).fill("aoi");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expect(page.getByRole("region", { name: "Crest catalogue" })).toHaveScreenshot("crest-grid.png");
   const tester = page.getByRole("region", { name: "Type a crest name" });
@@ -109,7 +109,7 @@ test("the Japanese UI fits on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/?lang=ja&theme=light");
   await expect(page.getByRole("searchbox", { name: "家紋を探す" })).toBeVisible();
-  await page.getByRole("searchbox").fill("三つ葉葵");
+  await page.getByRole("searchbox", { name: "家紋を探す" }).fill("三つ葉葵");
   await expect(page.getByRole("button", { name: "三つ葉葵 mitsuba-aoi" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
