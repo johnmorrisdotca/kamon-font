@@ -5,7 +5,7 @@ order: 3
 description: "CSS を CDN、自分のサーバー、モジュールから読み込み、家紋の名前で文字を調べます。"
 ---
 
-npm と CDN は、最初のリリースから使えます。
+フォントは npm と jsDelivr の CDN で使えます。
 
 ## script タグで使う
 
@@ -15,13 +15,13 @@ npm と CDN は、最初のリリースから使えます。
 <!doctype html>
 <meta charset="utf-8">
 <title>A family crest from a CDN</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.0/fonts/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.1/fonts/index.css">
 <style>
   .crest { font-family: "Kamon Crests", sans-serif; font-size: 8rem; }
 </style>
 <span class="crest" id="crest" role="img" aria-label="Three hollyhock leaves"></span>
 <script type="module">
-  import { codepoints } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.0/dist/codepoints.js";
+  import { codepoints } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.1/dist/codepoints.js";
 
   document.getElementById("crest").textContent = codepoints["mitsuba-aoi"].character;
 </script>

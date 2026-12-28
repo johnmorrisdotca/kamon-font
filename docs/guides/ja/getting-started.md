@@ -7,7 +7,7 @@ description: "ウェブページに家紋を表示する方法と、パソコン
 
 Kamon Font は、日本の家紋を文字として収録したフォントです。家紋にはそれぞれ `mitsuba-aoi` のような名前と、専用の文字があります。図柄は [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) のものです。
 
-npm と jsDelivr の CDN は、最初のリリースから使えます。それまでは、[デモ](https://johnmorrisdotca.github.io/kamon-font/)からフォントを入手してください。
+フォントは npm と jsDelivr の CDN で使えます。[デモ](https://johnmorrisdotca.github.io/kamon-font/)からダウンロードすることもできます。
 
 ## ウェブページに家紋を表示する
 
@@ -17,13 +17,13 @@ npm と jsDelivr の CDN は、最初のリリースから使えます。それ�
 <!doctype html>
 <meta charset="utf-8">
 <title>A family crest from a CDN</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.0/fonts/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.1/fonts/index.css">
 <style>
   .crest { font-family: "Kamon Crests", sans-serif; font-size: 8rem; }
 </style>
 <span class="crest" id="crest" role="img" aria-label="Three hollyhock leaves"></span>
 <script type="module">
-  import { codepoints } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.0/dist/codepoints.js";
+  import { codepoints } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.1/dist/codepoints.js";
 
   document.getElementById("crest").textContent = codepoints["mitsuba-aoi"].character;
 </script>

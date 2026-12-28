@@ -7,7 +7,7 @@ const firstCodepoint = codepoints[firstCrest].codepoint;
 const firstHex = firstCodepoint.toString(16).toUpperCase();
 
 async function ready(page: Page): Promise<void> {
-  await page.goto("/?lang=en&theme=light");
+  await page.goto("/?lang=en&theme=light#letters");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("button", { name: "Three hollyhock leaves mitsuba-aoi" })).toBeVisible();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -55,6 +55,7 @@ test("the full fonts are downloadable and the first grid page fetches only its s
   expect(urls.some((url) => url.includes("/slices/aoi.woff2"))).toBe(true);
   expect(urls.length).toBeLessThan(30);
   expect(urls.some((url) => url.endsWith("/KamonCrests.woff2"))).toBe(false);
+  await page.locator('[data-family-tabs] a[role="tab"][href="#download"]').click();
   for (const [name, format, signature] of [
     ["Desktop · OTF", "otf", "OTTO"],
     ["Web · WOFF2", "woff2", "wOF2"],
@@ -75,6 +76,7 @@ test("the grid and type tester have stable screenshots", async ({ page }) => {
   await page.getByRole("searchbox", { name: "Search crests" }).fill("aoi");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expect(page.getByRole("region", { name: "Crest catalogue" })).toHaveScreenshot("crest-grid.png");
+  await page.locator('[data-family-tabs] a[role="tab"][href="#type"]').click();
   const tester = page.getByRole("region", { name: "Type a crest name" });
   await page.getByRole("textbox", { name: "Crest IDs, separated by spaces" }).fill("mitsuba-aoi asa-no-ha kikyo");
   const crests = tester.getByRole("img");
@@ -96,7 +98,7 @@ test("the grid and type tester have stable screenshots", async ({ page }) => {
 test("English and Japanese demos have no axe violations in either theme", async ({ page }) => {
   for (const lang of ["en", "ja"]) {
     for (const theme of ["light", "dark"]) {
-      await page.goto(`/?lang=${lang}&theme=${theme}`);
+      await page.goto(`/?lang=${lang}&theme=${theme}#letters`);
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.locator(".crest-card").first()).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -107,7 +109,7 @@ test("English and Japanese demos have no axe violations in either theme", async 
 
 test("the Japanese UI fits on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  await page.goto("/?lang=ja&theme=light");
+  await page.goto("/?lang=ja&theme=light#letters");
   await expect(page.getByRole("searchbox", { name: "家紋を探す" })).toBeVisible();
   await page.getByRole("searchbox", { name: "家紋を探す" }).fill("三つ葉葵");
   await expect(page.getByRole("button", { name: "三つ葉葵 mitsuba-aoi" })).toBeVisible();

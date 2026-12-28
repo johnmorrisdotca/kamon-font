@@ -1,14 +1,11 @@
-/* The header has room for the longer language, so it keeps one height in both. */
 :root {
-  --intro-room: 6.75rem;
-  --intro-room-wide: 5.25rem;
   --muted: #686c65;
 }
 
 .intro-grid {
   margin-top: 16px;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 16px;
 }
@@ -180,15 +177,8 @@ h2 {
   width: 100%;
   min-height: 100%;
   padding: 10px 6px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--page);
   text-align: center;
   overflow-wrap: anywhere;
-}
-
-.crest-card:hover {
-  border-color: var(--ink);
 }
 
 .crest-glyph {
@@ -233,7 +223,7 @@ h2 {
 .stage {
   display: grid;
   gap: 10px;
-  margin-block: 12px 16px;
+  margin-block: 0 16px;
   padding: clamp(12px, 2vw, 24px);
 }
 
@@ -253,7 +243,7 @@ h2 {
 .stage-box {
   display: grid;
   place-items: center;
-  height: 340px;
+  height: clamp(240px, 33vh, 340px);
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--rule);

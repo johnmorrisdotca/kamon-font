@@ -1,6 +1,13 @@
 // The demo's pages inside the family's header, credit line and footer, with the English written in from demo/words.ts.
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
-import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import {
+  FAMILY_SCRIPT,
+  familyFooter,
+  familyHead,
+  familyHeader,
+  familyUnreviewed,
+  withFamilyTabs,
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { escapeHtml } from "../demo/choice.ts";
 import { BOOK, type Counts, CRESTS_DEMO, CRESTS_REPO, filledWords, REPO } from "../demo/words.ts";
 import { FAMILY_ID } from "./family.ts";
@@ -52,19 +59,20 @@ export function buildPage(file: string, html: string, counts: Counts): string {
   const texts = PAGES[file === "builder.html" ? "builder" : "index"];
   const english = filledWords(counts).en as Record<string, string>;
   const values: Record<string, string> = { REPO, CRESTS_DEMO, CRESTS_REPO, BOOK, CRESTS_VERSION: counts.version };
-  return html
+  const page = html
+    .replace("<!--frame:header-->", "<!--family:header-->")
+    .replace("<!--frame:credits-->", "<!--family:footer-->")
     .replace("<!--family:head-->", () =>
       familyHead({ id: FAMILY_ID, title: `${texts.en.name}: ${texts.en.what}`, description: texts.en.description }),
     )
     .replace("<!--family:header-->", () => familyHeader({ id: FAMILY_ID, links: LINKS, current: file }))
-    .replace("<!--frame:header-->", () => pageHeaderHtml(texts, { meta: true }))
-    .replace("<!--frame:credits-->", () => pageCreditsHtml(line, { href: repoNotice }))
     .replace("<!--family:unreviewed-->", () => familyUnreviewed({ id: FAMILY_ID }))
-    .replace("<!--family:footer-->", () => familyFooter({ id: FAMILY_ID }))
+    .replace("<!--family:footer-->", () => familyFooter({ id: FAMILY_ID, credits: line.en, creditsJa: line.ja, creditsHref: repoNotice }))
     .replace("<!--family:script-->", () => `<script>${FAMILY_SCRIPT}</script>`)
     .replace(/(<(\w+)\b[^>]*\bdata-say="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (whole, open: string, _tag, key: string, close: string) => {
       const word = english[key];
       return word === undefined ? whole : `${open}${escapeHtml(word)}${close}`;
     })
     .replace(/\{\{(\w+)\}\}/g, (whole, key: string) => values[key] ?? whole);
+  return file === "index.html" ? withFamilyTabs(page, { id: FAMILY_ID }) : page;
 }

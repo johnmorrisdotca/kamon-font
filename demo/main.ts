@@ -242,7 +242,7 @@ function card(crest: Crest): HTMLLIElement {
   const item = document.createElement("li");
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "crest-card";
+  button.className = "fam-chip crest-card";
   const glyph = document.createElement("span");
   glyph.className = "crest-glyph";
   glyph.setAttribute("aria-hidden", "true");

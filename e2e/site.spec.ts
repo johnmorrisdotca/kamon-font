@@ -12,7 +12,8 @@ const WIDTHS = [1440, 390];
 
 async function open(page: Page, address: string): Promise<void> {
   await page.goto(address);
-  await expect(page.locator("kazoku-page-credits")).toBeVisible();
+  const credits = address.startsWith("/embed.html") ? "kazoku-page-credits" : "footer.fam-foot";
+  await expect(page.locator(credits)).toBeVisible();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
 
@@ -43,7 +44,9 @@ test("a crest chosen in the catalogue is shown large, in the chosen colours", as
   await expect(page.getByTestId("download-otf")).toHaveAttribute("download", "KamonCrests.otf");
   const zip = await page.request.get(new URL((await page.getByTestId("download-web").getAttribute("href")) ?? "", page.url()).href);
   expect((await zip.body()).subarray(0, 2).toString()).toBe("PK");
+  await page.locator('[data-family-tabs] a[role="tab"][href="#letters"]').click();
   await page.getByRole("button", { name: "Hemp leaf asa-no-ha", exact: true }).click();
+  await page.locator('[data-family-tabs] a[role="tab"][href="#type"]').click();
   const crest = page.getByTestId("stage-crest");
   await expect(crest).toHaveAttribute("aria-label", "Hemp leaf");
   await page.getByRole("group", { name: "Background" }).getByRole("button", { name: "Navy" }).click();
@@ -54,6 +57,7 @@ test("a crest chosen in the catalogue is shown large, in the chosen colours", as
 
 test("the embed panel writes code for every way a page is made", async ({ page }) => {
   await open(page, "/?lang=en&theme=light");
+  await page.locator('[data-family-tabs] a[role="tab"][href="#download"]').click();
   const panel = page.locator("kazoku-embed-panel");
   for (const [tab, holds] of [
     ["HTML", "cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@"],

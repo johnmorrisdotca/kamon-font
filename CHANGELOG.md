@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-28
+
 - The demo's catalogue has a crest size slider, a Full screen button and a view that compares any two crests, left and right. The type tester has a Full screen button too.
 - The search also finds a crest by its code point or character and by other romaji spellings (mitudomoe as well as mitsudomoe), and offers the nearest words after a slip.
 - The demo shows how to install the font on Mac, Windows and Linux, starting with your own system.
@@ -9,6 +11,7 @@
 - デモの家紋一覧で、家紋の大きさを変えたり、好きな2点を左右に並べて比べたりできるようになりました。家紋一覧も入力欄も、全画面で見られます。
 - 検索で、コードポイントや文字そのもの、別のローマ字つづり（mitsudomoe の代わりに mitudomoe など）でも家紋を探せるようになりました。打ち間違えると、近い言葉を候補に出します。
 - デモに Mac、Windows、Linux へのインストール手順を加えました。お使いのシステムの手順が最初に表示されます。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [0.1.0] - 2026-12-25
 
