@@ -5,7 +5,7 @@ order: 3
 description: "Load the CSS from a CDN, your own server or a module, and look up characters by crest name."
 ---
 
-npm and the CDN work from the first release.
+The fonts are on npm and on the jsDelivr CDN.
 
 ## With a script tag
 
@@ -15,13 +15,13 @@ This page needs no build step. It loads the CSS and the codepoint table from jsD
 <!doctype html>
 <meta charset="utf-8">
 <title>A family crest from a CDN</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.0/fonts/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.1/fonts/index.css">
 <style>
   .crest { font-family: "Kamon Crests", sans-serif; font-size: 8rem; }
 </style>
 <span class="crest" id="crest" role="img" aria-label="Three hollyhock leaves"></span>
 <script type="module">
-  import { codepoints } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.0/dist/codepoints.js";
+  import { codepoints } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.1/dist/codepoints.js";
 
   document.getElementById("crest").textContent = codepoints["mitsuba-aoi"].character;
 </script>

@@ -70,18 +70,10 @@
   width: 100%;
   min-height: 64px;
   padding: 6px 2px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--page);
-  color: var(--ink);
-  cursor: pointer;
-}
-.row-crest:hover,
-.add-crest:hover {
-  border-color: var(--ink);
 }
 .add-crest .crest-glyph,
 .row-crest .crest-glyph {
+  font-family: "Kamon Crests", sans-serif;
   font-size: 2.75rem;
 }
 .range input {

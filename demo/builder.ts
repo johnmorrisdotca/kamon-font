@@ -86,7 +86,7 @@ function render(): void {
     ...chosen().map((crest, index) => {
       const item = document.createElement("li");
       const remove = button("", () => set({ crests: state.crests.filter((_, at) => at !== index) }));
-      remove.className = "row-crest";
+      remove.className = "fam-chip row-crest";
       remove.setAttribute("aria-label", `${say("builderRemove")} · ${crest.name[lang]}`);
       const glyph = document.createElement("span");
       glyph.className = "crest-glyph";
@@ -135,7 +135,7 @@ function renderAdd(): void {
       const add = button("", () => {
         if (state.crests.length < MOST_CRESTS) set({ crests: [...state.crests, crest.id] });
       });
-      add.className = "add-crest";
+      add.className = "fam-chip add-crest";
       add.setAttribute("aria-label", `${crest.name[lang]} ${crest.id}`);
       add.title = crest.name[lang];
       const glyph = document.createElement("span");

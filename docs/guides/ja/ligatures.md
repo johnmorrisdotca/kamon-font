@@ -13,7 +13,7 @@ description: "mitsuba-aoi のような家紋の名前を入力すると、家紋
 <!doctype html>
 <meta charset="utf-8">
 <title>Family crests typed by name</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.0/fonts/ligatures.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kamon-font@0.1.1/fonts/ligatures.css">
 <style>
   .crest-name {
     font-family: "Kamon Crests Names", sans-serif;

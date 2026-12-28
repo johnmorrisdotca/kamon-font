@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 async function open(page: Page, lang = "en"): Promise<void> {
-  await page.goto(`/?lang=${lang}&theme=light`);
+  await page.goto(`/?lang=${lang}&theme=light#letters`);
   await expect(page.locator(".crest-card").first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
@@ -80,7 +80,9 @@ for (const [button, home] of [
 ] as const) {
   test(`${button}: the part fills the window with its controls, opens at its top and goes back`, async ({ page }) => {
     await open(page);
+    await page.locator('[data-family-tabs] a[role="tab"][href="#type"]').click();
     await page.locator("#names").fill("mitsuba-aoi kikyo");
+    if (button === "full-crests") await page.locator('[data-family-tabs] a[role="tab"][href="#letters"]').click();
     await page.getByTestId(button).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
@@ -101,6 +103,7 @@ for (const [button, home] of [
 
 test("each system shows its own install steps, the visitor's own first", async ({ browser, page }) => {
   await open(page);
+  await page.locator('[data-family-tabs] a[role="tab"][href="#download"]').click();
   for (const [system, words] of [
     ["Mac", "Font Book"],
     ["Windows", "Right-click"],
@@ -118,6 +121,7 @@ test("each system shows its own install steps, the visitor's own first", async (
     const context = await browser.newContext({ userAgent });
     const own = await context.newPage();
     await open(own);
+    await own.locator('[data-family-tabs] a[role="tab"][href="#download"]').click();
     await expect(own.getByRole("button", { name: system, exact: true })).toHaveAttribute("aria-pressed", "true");
     await context.close();
   }
@@ -125,7 +129,7 @@ test("each system shows its own install steps, the visitor's own first", async (
 
 test("the new controls speak Japanese, pass axe in the dark theme and fit a phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  await page.goto("/?lang=ja&theme=dark");
+  await page.goto("/?lang=ja&theme=dark#letters");
   await page.locator("#search").fill("buterfly");
   await expect(page.getByTestId("near")).toContainText("もしかして");
   await page.getByRole("button", { name: "2点を比べる" }).click();
